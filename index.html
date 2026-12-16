@@ -415,19 +415,12 @@ canvas#cv{position:absolute;inset:0;display:block;width:100%;height:100%}
 }
 .ccbar .cchip b{font-size:6.5px;margin-left:2px}
 .ccbar .cchip.on{background:linear-gradient(180deg,#ffe071,#ffb302);color:#160800;border-color:#ffe071;box-shadow:0 0 14px rgba(255,179,2,.65)}
-.nickrow{display:flex;align-items:center;gap:6px;margin-top:9px}
-.nickrow label{font-family:var(--ps);font-size:5.5px;letter-spacing:.1em;color:#ffb4d2;flex:0 0 auto}
 .nickInput{
   flex:1;min-width:0;padding:7px 8px;border-radius:8px;outline:none;
   background:rgba(255,255,255,.07);border:1px solid rgba(255,46,136,.4);
   color:#fff;font-family:var(--ps);font-size:8px;letter-spacing:.04em;
 }
 .nickInput::placeholder{color:rgba(255,244,218,.35)}
-.nicksave{
-  flex:0 0 auto;border:0;border-radius:8px;padding:8px 9px;cursor:pointer;
-  background:linear-gradient(180deg,#ffe071,#ffb302);color:#160800;
-  font-family:var(--ps);font-size:7px;letter-spacing:.05em;
-}
 .myline{margin-top:7px;font-family:var(--ps);font-size:7px;line-height:1.7;letter-spacing:.05em;color:rgba(255,244,218,.5)}
 .myline.on{color:#9ef4ff}
 .myline em{font-style:normal;color:#ffb4d2}
@@ -589,11 +582,7 @@ canvas#cv{position:absolute;inset:0;display:block;width:100%;height:100%}
 .csend{min-height:44px;font-family:var(--ui);font-weight:900;font-size:13px;padding:12px;
   border-radius:11px;letter-spacing:.02em}
 .cerr{font-family:var(--ui);font-size:12.5px}
-.nickrow{gap:7px;margin-top:10px}
-.nickrow label{font-family:var(--ui);font-weight:800;font-size:13px;letter-spacing:.03em}
 .nickInput{min-height:44px;font-family:var(--ui);font-weight:700;font-size:14px;padding:11px;border-radius:11px}
-.nicksave{min-height:44px;font-family:var(--ui);font-weight:900;font-size:14px;padding:12px 16px;
-  border-radius:11px;letter-spacing:.02em}
 .myline{font-family:var(--ui);font-size:12px;line-height:1.7}
 .cmt .cnm{font-family:var(--ui);font-size:12px;font-weight:700}
 .cmt .ctime{font-size:11px}
@@ -661,7 +650,6 @@ canvas#cv{position:absolute;inset:0;display:block;width:100%;height:100%}
   .blist{max-height:min(15vh,116px)}
   #oList{max-height:min(11vh,88px)}
   .bempty{padding:11px 6px}
-  .nickrow{margin-top:8px}
   .again{margin-top:10px;padding:13px 10px;font-size:15px}
   .revive{min-height:52px;font-size:13px;padding:11px 10px}
   .revive.counting{font-size:22px}
@@ -700,8 +688,7 @@ canvas#cv{position:absolute;inset:0;display:block;width:100%;height:100%}
   .blist{max-height:min(13vh,96px)}
   .bempty{padding:8px 5px;font-size:13px}
   .bempty b{font-size:14px}
-  .nickrow{margin-top:6px}
-  .cinput,.csend,.nickInput,.nicksave{min-height:40px;font-size:13px}
+  .cinput,.csend,.nickInput{min-height:40px;font-size:13px}
   .sharebtn,.ytlink{min-height:42px;font-size:13px;padding:10px 14px;margin-top:6px}
   .help-card{padding:15px 12px 12px}
   .help-card h2{font-size:17px;padding:0 48px;margin-bottom:10px}
@@ -729,7 +716,6 @@ canvas#cv{position:absolute;inset:0;display:block;width:100%;height:100%}
   .bhead em{margin:0 auto}
   .ccbar .cchip{min-height:40px;font-size:15px;padding:7px 10px}
   .ccbar .cchip b{font-size:12px}
-  .nickrow label{font-size:12px}
   .help-card h2{font-size:16px}
   .quote{font-size:16.5px}
   .again{font-size:13.5px}
@@ -784,8 +770,6 @@ canvas#cv{position:absolute;inset:0;display:block;width:100%;height:100%}
   30%,50%,70%{transform:translateX(-6px)}
   40%,60%{transform:translateX(6px)}
 }
-/* the board's own NICK row is replaced by the card above on the title screen */
-#title .board .nickrow{display:none}
 
 /* ---- game-over auto-save receipt ---- */
 .autosave{
@@ -900,11 +884,6 @@ canvas#cv{position:absolute;inset:0;display:block;width:100%;height:100%}
         </div>
         <div class="cerr" data-cerr></div>
         <div class="blist"></div>
-        <div class="nickrow">
-          <label data-i18n="nick">NICK</label>
-          <input class="nickInput" id="nickInput" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="your name" data-i18n-ph="nickPh">
-          <button class="nicksave" data-i18n="save">SAVE</button>
-        </div>
       </div>
       <button type="button" class="sharebtn no-tap" data-share data-i18n="shareBtn">📢 Share with Friends</button>
       <a class="ytlink" href="https://www.youtube.com/@twistlab.studio" target="_blank" rel="noopener noreferrer" data-i18n="ytLink">📺 Twist Lab YouTube</a>
@@ -950,11 +929,6 @@ canvas#cv{position:absolute;inset:0;display:block;width:100%;height:100%}
         </div>
         <div class="cerr" data-cerr></div>
         <div class="blist" id="oList"></div>
-        <div class="nickrow">
-          <label data-i18n="nick">NICK</label>
-          <input class="nickInput" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="your name" data-i18n-ph="nickPh">
-          <button class="nicksave" data-i18n="save">SAVE</button>
-        </div>
       </div>
 
       <a class="revive no-tap" id="reviveBtn" href="https://www.youtube.com/@twistlab.studio?sub_confirmation=1"
@@ -9666,20 +9640,22 @@ applyLanguage(currentLang);
       if (inp) sendComment(inp);
     });
   });
-  document.querySelectorAll('.nickInput').forEach(el => {
-    el.value = nickname;
-    el.addEventListener('change', () => setNick(el.value, true));
-    el.addEventListener('keydown', e => {
-      if (e.key === 'Enter') { e.preventDefault(); setNick(el.value, true); el.blur(); }
+  /* the nickname is set on the title card only; the ranking boards just read it.
+     A commit only talks to the server when the name actually changed, so tapping
+     start with the same name does not send it twice (once for the tap, once for
+     the blur that follows it). */
+  const nickTitleEl = $('nickTitle');
+  if (nickTitleEl) {
+    nickTitleEl.value = nickname;
+    const commitTitleNick = () => {
+      const typed = typedNick();
+      if (typed && typed !== nickname) setNick(typed, true);
+    };
+    nickTitleEl.addEventListener('change', commitTitleNick);
+    nickTitleEl.addEventListener('keydown', e => {
+      if (e.key === 'Enter') { e.preventDefault(); commitTitleNick(); nickTitleEl.blur(); }
     });
-  });
-  document.querySelectorAll('.nicksave').forEach(b => {
-    b.addEventListener('click', () => {
-      const inp = b.parentElement.querySelector('.nickInput');
-      setNick(inp ? inp.value : nickname, true);
-      sfx.cheese();
-    });
-  });
+  }
   buildChips();
   paintBoards();
   refreshBoard();
