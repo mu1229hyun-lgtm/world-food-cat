@@ -682,6 +682,59 @@ canvas#cv{position:absolute;inset:0;display:block;width:100%;height:100%}
   .help-sec p{font-size:15px;line-height:1.5}
   .help-ok{min-height:50px}
 }
+
+/* ---- very short phones (<=600px tall): keep labels legible, drop the tagline ---- */
+@media(max-height:600px){
+  .neon{font-size:16px;line-height:1.2}
+  .meltline{display:none}
+  .bestline{font-size:12.5px;margin-top:5px}
+  .ccbar{margin-top:6px;padding:7px 8px 6px;border-radius:14px}
+  .ccbar .clbl{font-size:11.5px}
+  .ccbar .cchip{min-height:40px;font-size:16px;padding:7px 11px}
+  .ccbar .cchip b{font-size:12.5px}
+  .cta{margin-top:6px;padding:11px 20px;font-size:15px;border-radius:14px}
+  .helpBtn{min-height:40px;padding:8px 18px;font-size:13px}
+  .board{margin-top:6px;padding:7px 8px 8px}
+  .bhead{margin-bottom:6px}
+  .btab{min-height:36px;font-size:11.5px;padding:7px 6px}
+  .blist{max-height:min(13vh,96px)}
+  .bempty{padding:8px 5px;font-size:13px}
+  .bempty b{font-size:14px}
+  .nickrow{margin-top:6px}
+  .cinput,.csend,.nickInput,.nicksave{min-height:40px;font-size:13px}
+  .sharebtn,.ytlink{min-height:42px;font-size:13px;padding:10px 14px;margin-top:6px}
+  .help-card{padding:15px 12px 12px}
+  .help-card h2{font-size:17px;padding:0 48px;margin-bottom:10px}
+  .help-sec{padding:10px 11px 11px}
+  .help-sec p{font-size:14px;line-height:1.45}
+  .help-x{width:42px;height:42px;font-size:20px;top:8px;right:8px}
+  .help-ok{min-height:46px;font-size:15px}
+  #over .card{padding:12px 12px 11px}
+  .avatar{width:50px;height:50px}
+  .died{font-size:12.5px;margin-top:6px}
+  .quote{font-size:17px;margin-top:7px}
+  .scoreline{margin-top:7px}
+  .scoreline span{font-size:24px}
+  .rankline{font-size:12px;padding:6px 11px;margin-top:7px}
+  .nextrank{font-size:12px;margin-top:5px}
+  .again{font-size:14px;padding:12px 8px;margin-top:9px}
+  .revive{min-height:48px;font-size:12.5px}
+}
+
+/* ---- very narrow phones (<=344px wide): keep the three tabs on one row ---- */
+@media(max-width:344px){
+  .bhead{justify-content:center}
+  .btabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;flex:1 1 100%}
+  .btab{font-size:10.5px;padding:7px 3px;min-height:36px}
+  .bhead em{margin:0 auto}
+  .ccbar .cchip{min-height:40px;font-size:15px;padding:7px 10px}
+  .ccbar .cchip b{font-size:12px}
+  .nickrow label{font-size:12px}
+  .help-card h2{font-size:16px}
+  .quote{font-size:16.5px}
+  .again{font-size:13.5px}
+  .ytlink,.sharebtn{font-size:12.5px}
+}
 </style>
 </head>
 <body>
