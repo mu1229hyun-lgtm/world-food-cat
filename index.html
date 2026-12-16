@@ -699,6 +699,8 @@ const I18N = {
   "trMX1": "로켓 머슬카",
   "trBR0": "슈퍼 트로피 스트라이커",
   "trBR1": "카니발 제트기",
+  "trIN0": "테자스 전투기",
+  "trIN1": "크리켓 슈퍼 스트라이커",
   "transSub0": "8초 무적 — 앞길을 가로막는 건 다 부숴!",
   "transSub1": "8초 — 눈앞의 장애물 전부 분쇄",
   "evBackHeroMain": "원래 모습으로 😌",
@@ -865,6 +867,8 @@ const I18N = {
   "trMX1": "ROCKET MUSCLE CAR",
   "trBR0": "SUPER TROPHY STRIKER",
   "trBR1": "CARNIVAL JET",
+  "trIN0": "HAL TEJAS FIGHTER",
+  "trIN1": "CRICKET SUPER STRIKER",
   "transSub0": "8s unstoppable — smash everything in the way!",
   "transSub1": "8s — burn every obstacle ahead",
   "evBackHeroMain": "BACK TO NORMAL 😌",
@@ -1031,6 +1035,8 @@ const I18N = {
   "trMX1": "ロケットマッスルカー",
   "trBR0": "スーパートロフィーストライカー",
   "trBR1": "カーニバルジェット",
+  "trIN0": "テジャス戦闘機",
+  "trIN1": "クリケット・スーパーストライカー",
   "transSub0": "8秒無敵 — 道をふさぐものは全部粉砕！",
   "transSub1": "8秒 — 目の前の障害物をすべて焼き払え",
   "evBackHeroMain": "元に戻った 😌",
@@ -1197,6 +1203,8 @@ const I18N = {
   "trMX1": "火箭肌肉车",
   "trBR0": "超级金杯前锋",
   "trBR1": "狂欢喷气机",
+  "trIN0": "光辉战机",
+  "trIN1": "板球超级击球手",
   "transSub0": "8 秒无敌 — 挡路的全部撞碎！",
   "transSub1": "8 秒 — 烧尽前方障碍",
   "evBackHeroMain": "恢复原样 😌",
@@ -1363,6 +1371,8 @@ const I18N = {
   "trMX1": "MÚSCULO COHETE",
   "trBR0": "DELANTERO TROFEO",
   "trBR1": "JET CARNAVAL",
+  "trIN0": "CAZA HAL TEJAS",
+  "trIN1": "CRICKET SÚPER BATEADOR",
   "transSub0": "8 s invencible: ¡destroza todo lo que esté delante!",
   "transSub1": "8 s — quema todos los obstáculos",
   "evBackHeroMain": "DE VUELTA A LA NORMALIDAD 😌",
@@ -1529,6 +1539,8 @@ const I18N = {
   "trMX1": "MUSCLE CAR FUSÉE",
   "trBR0": "AVANT-CENTRE TROPHÉE",
   "trBR1": "JET CARNAVAL",
+  "trIN0": "CHASSEUR HAL TEJAS",
+  "trIN1": "CRICKET SUPER FRAPPEUR",
   "transSub0": "8 s d'invincibilité — écrase tout sur ton passage !",
   "transSub1": "8 s — brûle tous les obstacles devant",
   "evBackHeroMain": "RETOUR À LA NORMALE 😌",
@@ -1695,6 +1707,8 @@ const I18N = {
   "trMX1": "RAKETEN-MUSCLE-CAR",
   "trBR0": "TROPHÄEN-STÜRMER",
   "trBR1": "KARNEVALSJET",
+  "trIN0": "HAL-TEJAS-JÄGER",
+  "trIN1": "CRICKET-SUPERSCHLÄGER",
   "transSub0": "8 s unbesiegbar — zerschmettere alles im Weg!",
   "transSub1": "8 s — verbrenne jedes Hindernis",
   "evBackHeroMain": "ZURÜCK ZUR NORMALITÄT 😌",
@@ -1861,6 +1875,8 @@ const I18N = {
   "trMX1": "MUSCLE CAR FOGUETE",
   "trBR0": "ATACANTE TROFÉU",
   "trBR1": "JATO CARNAVALESCO",
+  "trIN0": "CAÇA HAL TEJAS",
+  "trIN1": "CRICKET SUPER BATEDOR",
   "transSub0": "8 s invencível — destrua tudo no caminho!",
   "transSub1": "8 s — queime todos os obstáculos à frente",
   "evBackHeroMain": "DE VOLTA AO NORMAL 😌",
@@ -2108,7 +2124,7 @@ if (!nickname) { nickname = randomNick(); lsSet(KEY_NICK, nickname); }
 /* ---------------- country hero themes ---------------- */
 const THEME_BY_COUNTRY = {
   KR: 'kr', JP: 'jp', CN: 'cn', TW: 'cn', ES: 'mx', MX: 'mx',
-  FR: 'fr', DE: 'de', BR: 'br'
+  FR: 'fr', DE: 'de', BR: 'br', IN: 'in'
 };
 function themeOf(code) { return THEME_BY_COUNTRY[String(code || '').toUpperCase()] || 'us'; }
 const THEME_INFO = {
@@ -2119,11 +2135,12 @@ const THEME_INFO = {
   mx: { puddle: '#3fae54', glow: 'rgba(255,200,90,.9)' },
   fr: { puddle: '#f0c96b', glow: 'rgba(255,210,120,.9)' },
   de: { puddle: '#b5651d', glow: 'rgba(255,170,100,.9)' },
-  br: { puddle: '#1f9d55', glow: 'rgba(255,225,90,.9)' }
+  br: { puddle: '#1f9d55', glow: 'rgba(255,225,90,.9)' },
+  in: { puddle: '#ff9933', glow: 'rgba(255,180,70,.9)' }
 };
 let theme = themeOf(country);
 function themeInfo() { return THEME_INFO[theme] || THEME_INFO.us; }
-const BG_BY_COUNTRY = { KR: 'kr', GB: 'gb', CA: 'ca', AU: 'ca', JP: 'jp', CN: 'cn', TW: 'cn', ES: 'mx', MX: 'mx', FR: 'fr', DE: 'de', BR: 'br' };
+const BG_BY_COUNTRY = { KR: 'kr', GB: 'gb', CA: 'ca', AU: 'ca', JP: 'jp', CN: 'cn', TW: 'cn', ES: 'mx', MX: 'mx', FR: 'fr', DE: 'de', BR: 'br', IN: 'in' };
 function bgThemeOf(code) { return BG_BY_COUNTRY[String(code || '').toUpperCase()] || 'us'; }
 let bgTheme = bgThemeOf(country);
 
@@ -2950,7 +2967,215 @@ function bgBR(g) {
   bgWash(g); bgVignette(g);
 }
 
-const BG_DRAW = { us: bgUS, kr: bgKR, gb: bgGB, ca: bgCA, jp: bgJP, cn: bgCN, mx: bgMX, fr: bgFR, de: bgDE, br: bgBR };
+/* IN — Taj Mahal dome & minarets + neon night reflection */
+function bgIN(g) {
+  const hz = Math.round(H * 0.64), span = hz - ceilBand;
+  bgSky(g, [[0, '#090a2e'], [0.42, '#21164f'], [0.68, '#471c5c'], [1, '#10061c']]);
+  bgStars(g, 66, '#ffe9d2', hz * 0.84);
+  bgMoon(g, W * 0.16, ceilBand + span * 0.18, 13, '#fff1c8', 'rgba(255,210,150,.34)');
+  bgSkyline(g, hz, span * 0.05, span * 0.14, '#130e36', 'rgba(255,190,120,.7)', 9.4);
+
+  const cx = W * 0.5;
+  const baseY = hz - span * 0.02;
+  const body = '#1d1a4e', marble = '#2c2a6c';
+  const gold = '#ffb14d', cyan = '#5de8ff', pink = '#ff6bcb';
+  const plinth = span * 0.045;
+  const bw = W * 0.38, bh = span * 0.22;
+  const byTop = baseY - plinth - bh;
+  const dW = W * 0.135, domeH = span * 0.30;
+  const dBase = byTop;
+
+  /* marble plinth */
+  g.save();
+  g.fillStyle = '#16123c';
+  g.fillRect(cx - W * 0.45, baseY - plinth, W * 0.90, plinth);
+  g.strokeStyle = gold; g.shadowColor = gold; g.shadowBlur = 10; g.lineWidth = 1.8;
+  g.beginPath(); g.moveTo(cx - W * 0.45, baseY - plinth); g.lineTo(cx + W * 0.45, baseY - plinth); g.stroke();
+  g.restore();
+
+  /* minarets flanking the dome */
+  const minaret = (mx, mTop, mw) => {
+    const mBot = baseY - plinth;
+    g.save();
+    g.fillStyle = body;
+    g.fillRect(mx - mw / 2, mTop, mw, mBot - mTop);
+    g.strokeStyle = cyan; g.shadowColor = cyan; g.shadowBlur = 9; g.lineWidth = 1.5;
+    g.strokeRect(mx - mw / 2, mTop, mw, mBot - mTop);
+    [0.34, 0.62].forEach(f => {
+      const by = mTop + (mBot - mTop) * f;
+      g.fillStyle = marble;
+      g.fillRect(mx - mw * 0.95, by, mw * 1.9, Math.max(2.6, span * 0.014));
+      g.strokeStyle = pink; g.shadowColor = pink; g.shadowBlur = 8;
+      g.beginPath(); g.moveTo(mx - mw * 0.95, by); g.lineTo(mx + mw * 0.95, by); g.stroke();
+    });
+    g.fillStyle = marble;
+    g.beginPath(); g.arc(mx, mTop, mw * 0.85, Math.PI, TAU); g.fill();
+    g.strokeStyle = gold; g.shadowColor = gold; g.shadowBlur = 9; g.lineWidth = 1.4;
+    g.beginPath(); g.arc(mx, mTop, mw * 0.85, Math.PI, TAU); g.stroke();
+    g.beginPath(); g.moveTo(mx, mTop - mw * 0.85); g.lineTo(mx, mTop - mw * 2.1); g.stroke();
+    g.restore();
+  };
+  const mwOuter = Math.max(7, W * 0.022);
+  minaret(cx - W * 0.325, hz - span * 0.72, mwOuter);
+  minaret(cx + W * 0.325, hz - span * 0.72, mwOuter);
+
+  /* main mausoleum block */
+  g.save();
+  const mb = g.createLinearGradient(0, byTop, 0, baseY);
+  mb.addColorStop(0, '#332f76'); mb.addColorStop(0.55, '#221f58'); mb.addColorStop(1, '#141138');
+  g.fillStyle = mb;
+  g.fillRect(cx - bw / 2, byTop, bw, bh);
+  g.strokeStyle = cyan; g.shadowColor = cyan; g.shadowBlur = 10; g.lineWidth = 1.6;
+  g.strokeRect(cx - bw / 2, byTop, bw, bh);
+  g.strokeStyle = 'rgba(255,255,255,.12)'; g.shadowBlur = 0; g.shadowColor = 'transparent'; g.lineWidth = 1;
+  g.strokeRect(cx - bw / 2 + 5, byTop + 5, bw - 10, bh - 6);
+  /* central great arch (iwan) */
+  const aw = bw * 0.30, ah = bh * 0.80;
+  g.fillStyle = '#0d0a2a';
+  g.beginPath();
+  g.moveTo(cx - aw / 2, baseY);
+  g.lineTo(cx - aw / 2, baseY - ah * 0.55);
+  g.quadraticCurveTo(cx - aw / 2, baseY - ah * 0.82, cx, baseY - ah);
+  g.quadraticCurveTo(cx + aw / 2, baseY - ah * 0.82, cx + aw / 2, baseY - ah * 0.55);
+  g.lineTo(cx + aw / 2, baseY);
+  g.closePath(); g.fill();
+  g.strokeStyle = gold; g.shadowColor = gold; g.shadowBlur = 12; g.lineWidth = 1.8; g.stroke();
+  /* glowing inner doorway */
+  g.fillStyle = 'rgba(255,177,77,.22)'; g.shadowBlur = 0;
+  g.beginPath();
+  g.moveTo(cx - aw * 0.28, baseY);
+  g.lineTo(cx - aw * 0.28, baseY - ah * 0.50);
+  g.quadraticCurveTo(cx - aw * 0.28, baseY - ah * 0.70, cx, baseY - ah * 0.84);
+  g.quadraticCurveTo(cx + aw * 0.28, baseY - ah * 0.70, cx + aw * 0.28, baseY - ah * 0.50);
+  g.lineTo(cx + aw * 0.28, baseY);
+  g.closePath(); g.fill();
+  /* side arches */
+  g.strokeStyle = pink; g.shadowColor = pink; g.shadowBlur = 8; g.lineWidth = 1.4;
+  [-1, 1].forEach(sx => {
+    const ax = cx + sx * bw * 0.33, a2 = bw * 0.13, h2 = bh * 0.46;
+    g.fillStyle = '#100d30';
+    g.beginPath();
+    g.moveTo(ax - a2 / 2, baseY); g.lineTo(ax - a2 / 2, baseY - h2 * 0.55);
+    g.quadraticCurveTo(ax - a2 / 2, baseY - h2 * 0.85, ax, baseY - h2);
+    g.quadraticCurveTo(ax + a2 / 2, baseY - h2 * 0.85, ax + a2 / 2, baseY - h2 * 0.55);
+    g.lineTo(ax + a2 / 2, baseY); g.closePath(); g.fill(); g.stroke();
+  });
+  /* roof parapet */
+  g.fillStyle = '#2c2a6c'; g.shadowBlur = 0;
+  g.fillRect(cx - bw / 2 - 3, byTop - 3, bw + 6, 4);
+  g.restore();
+
+  /* small chhatri domes on the roof */
+  const chhatri = (x, y, w) => {
+    g.save();
+    g.fillStyle = body;
+    g.fillRect(x - w * 0.8, y - w * 0.7, w * 1.6, w * 0.7);
+    g.beginPath(); g.arc(x, y - w * 0.7, w, Math.PI, TAU); g.fill();
+    g.strokeStyle = gold; g.shadowColor = gold; g.shadowBlur = 8; g.lineWidth = 1.3;
+    g.beginPath(); g.arc(x, y - w * 0.7, w, Math.PI, TAU); g.stroke();
+    g.beginPath(); g.moveTo(x, y - w * 1.7); g.lineTo(x, y - w * 2.3); g.stroke();
+    g.restore();
+  };
+  const chW = W * 0.036;
+  chhatri(cx - bw * 0.41, byTop - 2, chW);
+  chhatri(cx + bw * 0.41, byTop - 2, chW);
+
+  /* central onion dome */
+  g.save();
+  const dg = g.createLinearGradient(0, dBase - domeH, 0, dBase);
+  dg.addColorStop(0, '#4b46a0'); dg.addColorStop(0.5, '#2e2b70'); dg.addColorStop(1, '#191646');
+  g.fillStyle = dg;
+  g.beginPath();
+  g.moveTo(cx - dW, dBase);
+  g.bezierCurveTo(cx - dW * 1.06, dBase - domeH * 0.34, cx - dW * 0.66, dBase - domeH * 0.55, cx - dW * 0.30, dBase - domeH * 0.72);
+  g.bezierCurveTo(cx - dW * 0.12, dBase - domeH * 0.81, cx - dW * 0.03, dBase - domeH * 0.88, cx, dBase - domeH);
+  g.bezierCurveTo(cx + dW * 0.03, dBase - domeH * 0.88, cx + dW * 0.12, dBase - domeH * 0.81, cx + dW * 0.30, dBase - domeH * 0.72);
+  g.bezierCurveTo(cx + dW * 0.66, dBase - domeH * 0.55, cx + dW * 1.06, dBase - domeH * 0.34, cx + dW, dBase);
+  g.closePath(); g.fill();
+  g.strokeStyle = gold; g.shadowColor = gold; g.shadowBlur = 14; g.lineWidth = 2; g.stroke();
+  /* dome ribs */
+  g.strokeStyle = 'rgba(255,255,255,.14)'; g.shadowBlur = 0; g.shadowColor = 'transparent'; g.lineWidth = 1.2;
+  [-0.5, 0, 0.5].forEach(f => {
+    g.beginPath(); g.moveTo(cx + f * dW * 0.2, dBase - domeH * 0.98);
+    g.quadraticCurveTo(cx + f * dW * 1.2, dBase - domeH * 0.55, cx + f * dW * 0.92, dBase);
+    g.stroke();
+  });
+  /* lotus cap + finial + crescent */
+  g.fillStyle = '#2c2a6c';
+  rr(g, cx - dW * 0.16, dBase - domeH - 6, dW * 0.32, 8, 3); g.fill();
+  g.strokeStyle = gold; g.shadowColor = gold; g.shadowBlur = 12; g.lineWidth = 2;
+  g.beginPath(); g.moveTo(cx, dBase - domeH - 4); g.lineTo(cx, dBase - domeH - span * 0.13); g.stroke();
+  g.fillStyle = gold;
+  g.beginPath(); g.arc(cx, dBase - domeH - span * 0.06, 3, 0, TAU); g.fill();
+  g.beginPath(); g.arc(cx, dBase - domeH - span * 0.15, 5.5, Math.PI * 0.15, Math.PI * 0.85); g.stroke();
+  g.restore();
+
+  /* reflecting pool with mirrored Taj + neon ripples */
+  g.save();
+  g.beginPath(); g.rect(0, hz, W, Math.max(0, floorY - hz)); g.clip();
+  const wg = g.createLinearGradient(0, hz, 0, floorY);
+  wg.addColorStop(0, 'rgba(26,22,86,.88)');
+  wg.addColorStop(0.55, 'rgba(12,10,48,.92)');
+  wg.addColorStop(1, 'rgba(4,3,18,.95)');
+  g.fillStyle = wg; g.fillRect(0, hz, W, floorY - hz);
+  /* mirrored dome */
+  const ry0 = hz + span * 0.09;
+  g.save();
+  g.globalAlpha = 0.36;
+  g.beginPath();
+  g.moveTo(cx - dW, ry0);
+  g.bezierCurveTo(cx - dW * 1.06, ry0 + domeH * 0.34, cx - dW * 0.66, ry0 + domeH * 0.55, cx - dW * 0.30, ry0 + domeH * 0.72);
+  g.bezierCurveTo(cx - dW * 0.12, ry0 + domeH * 0.81, cx - dW * 0.03, ry0 + domeH * 0.88, cx, ry0 + domeH);
+  g.bezierCurveTo(cx + dW * 0.03, ry0 + domeH * 0.88, cx + dW * 0.12, ry0 + domeH * 0.81, cx + dW * 0.30, ry0 + domeH * 0.72);
+  g.bezierCurveTo(cx + dW * 0.66, ry0 + domeH * 0.55, cx + dW * 1.06, ry0 + domeH * 0.34, cx + dW, ry0);
+  g.closePath();
+  const rg = g.createLinearGradient(0, ry0, 0, ry0 + domeH);
+  rg.addColorStop(0, 'rgba(255,177,77,.8)');
+  rg.addColorStop(0.5, 'rgba(93,232,255,.55)');
+  rg.addColorStop(1, 'rgba(255,107,203,.25)');
+  g.fillStyle = rg; g.fill();
+  g.strokeStyle = 'rgba(120,230,255,.65)'; g.lineWidth = 2; g.shadowColor = cyan; g.shadowBlur = 14; g.stroke();
+  g.restore();
+  /* mirrored minarets */
+  g.save();
+  g.globalAlpha = 0.3;
+  [cx - W * 0.325, cx + W * 0.325].forEach(mx => {
+    g.fillStyle = '#8a8cf0';
+    g.fillRect(mx - mwOuter / 2, hz + 3, mwOuter, span * 0.40);
+    g.strokeStyle = cyan; g.shadowColor = cyan; g.shadowBlur = 8; g.lineWidth = 1.4;
+    g.strokeRect(mx - mwOuter / 2, hz + 3, mwOuter, span * 0.40);
+  });
+  g.restore();
+  /* neon ripples */
+  for (let i = 0; i < 6; i++) {
+    const yy = hz + span * 0.07 + i * span * 0.06;
+    g.save();
+    g.globalAlpha = 0.5 - i * 0.06;
+    g.strokeStyle = i % 2 ? cyan : pink; g.shadowColor = g.strokeStyle; g.shadowBlur = 10; g.lineWidth = 2.2;
+    g.beginPath();
+    for (let x = -10; x <= W + 10; x += 14) {
+      const wob = Math.sin(x * 0.09 + i * 1.4) * 2.6;
+      if (x === -10) g.moveTo(x, yy + wob); else g.lineTo(x, yy + wob);
+    }
+    g.stroke();
+    g.restore();
+  }
+  /* golden shimmer column under the dome */
+  g.save();
+  for (let i = 0; i < 7; i++) {
+    const yy = hz + span * 0.06 + i * span * 0.055;
+    const wv = dW * (1.4 - i * 0.12);
+    g.globalAlpha = 0.55 - i * 0.06;
+    g.strokeStyle = gold; g.shadowColor = gold; g.shadowBlur = 10; g.lineWidth = 2.4;
+    g.beginPath(); g.moveTo(cx - wv * 0.5, yy); g.lineTo(cx + wv * 0.5, yy); g.stroke();
+  }
+  g.restore();
+  g.restore();
+
+  bgWash(g); bgVignette(g);
+}
+
+const BG_DRAW = { us: bgUS, kr: bgKR, gb: bgGB, ca: bgCA, jp: bgJP, cn: bgCN, mx: bgMX, fr: bgFR, de: bgDE, br: bgBR, in: bgIN };
 
 function buildBG() {
   bg.width = Math.round(W * DPR);
@@ -3726,9 +3951,119 @@ function drawHeroBR(g, o) {
   heroFace(g, o, { whisker: 'rgba(110,80,5,.45)', mouth: '#43180a', tongue: '#ff6f92', shade: 'dark' });
 }
 
+/* IN — turban / golden maharaja cat */
+function drawHeroIN(g, o) {
+  /* festive tail with a gold ring */
+  heroTail(g, '#c9820e', '#ffb93b');
+  g.fillStyle = '#ffd451';
+  g.beginPath(); g.arc(-44, -8, 4.4, 0, TAU); g.fill();
+  g.fillStyle = '#138808';
+  g.beginPath(); g.arc(-44, -8, 1.9, 0, TAU); g.fill();
+
+  heroSneakers(g, '#fff3d6', '#d4a94a', '#ff9933');
+  heroEars(g, '#e8912a', '#ffb0a0');
+
+  /* body — royal maroon sherwani with green sash and gold trim */
+  const bgrad = g.createLinearGradient(0, -30, 0, 50);
+  bgrad.addColorStop(0, '#d61f4a'); bgrad.addColorStop(0.55, '#a81238'); bgrad.addColorStop(1, '#6d0a24');
+  g.fillStyle = bgrad;
+  g.beginPath(); g.ellipse(0, 10, 34, 37, 0, 0, TAU); g.fill();
+  g.strokeStyle = 'rgba(70,5,20,.5)'; g.lineWidth = 2.2; g.stroke();
+  g.save();
+  g.beginPath(); g.ellipse(0, 10, 33, 36, 0, 0, TAU); g.clip();
+  /* diagonal green sash */
+  g.fillStyle = '#138808';
+  g.beginPath(); g.moveTo(-36, 22); g.lineTo(36, 2); g.lineTo(36, 14); g.lineTo(-36, 34); g.closePath(); g.fill();
+  g.fillStyle = '#ffd451';
+  g.beginPath(); g.moveTo(-36, 26); g.lineTo(36, 6); g.lineTo(36, 8.5); g.lineTo(-36, 28.5); g.closePath(); g.fill();
+  /* gold collar + buttons */
+  g.fillStyle = '#ffd451';
+  g.beginPath(); g.ellipse(0, -2, 36, 9, 0, 0, TAU); g.fill();
+  g.fillStyle = '#c98f0e';
+  for (let i = 0; i < 4; i++) { g.beginPath(); g.arc(-6, 8 + i * 7.4, 2, 0, TAU); g.fill(); }
+  g.restore();
+
+  /* pearl mala necklace with emerald pendant */
+  g.save();
+  for (let i = 0; i <= 8; i++) {
+    const a = Math.PI * 0.10 + (i / 8) * Math.PI * 0.80;
+    const px = -Math.cos(a) * 26, py = 3 + Math.sin(a) * 17;
+    g.fillStyle = '#fff6e0';
+    g.beginPath(); g.arc(px, py, 2.6, 0, TAU); g.fill();
+    g.strokeStyle = 'rgba(160,120,40,.5)'; g.lineWidth = 0.8; g.stroke();
+  }
+  g.fillStyle = '#138808';
+  g.beginPath(); g.arc(0, 22, 4.4, 0, TAU); g.fill();
+  g.fillStyle = '#ffd451';
+  g.beginPath(); g.arc(0, 22, 1.8, 0, TAU); g.fill();
+  g.restore();
+
+  /* raised arm with a golden diya (lamp) */
+  heroArm(g, '#7c0d28', '#a81238', '#e8912a');
+  g.save(); g.translate(42, -28);
+  g.fillStyle = '#ffd451'; g.shadowColor = '#ffb300'; g.shadowBlur = 12;
+  g.beginPath(); g.moveTo(-10, 0); g.quadraticCurveTo(0, 12, 10, 0); g.closePath(); g.fill();
+  g.shadowBlur = 0;
+  g.fillStyle = '#c98f0e';
+  g.beginPath(); g.ellipse(0, 0, 10, 2.6, 0, 0, TAU); g.fill();
+  g.fillStyle = '#ffb300'; g.shadowColor = '#ff8a00'; g.shadowBlur = 14;
+  g.beginPath(); g.moveTo(0, -1); g.quadraticCurveTo(-5.5, -8, 0, -16); g.quadraticCurveTo(5.5, -8, 0, -1); g.fill();
+  g.fillStyle = '#fff6c8';
+  g.beginPath(); g.moveTo(0, -3); g.quadraticCurveTo(-2.6, -8, 0, -12); g.quadraticCurveTo(2.6, -8, 0, -3); g.fill();
+  g.shadowBlur = 0;
+  g.restore();
+
+  /* head — warm golden cat */
+  const hgrad = g.createRadialGradient(-10, -42, 3, 0, -26, 38);
+  hgrad.addColorStop(0, '#ffd68a'); hgrad.addColorStop(0.55, '#f2a23f'); hgrad.addColorStop(1, '#c27016');
+  g.fillStyle = hgrad;
+  g.beginPath(); g.arc(0, -26, 31, 0, TAU); g.fill();
+  g.strokeStyle = 'rgba(120,70,10,.42)'; g.lineWidth = 2.2; g.stroke();
+  g.fillStyle = 'rgba(255,255,255,.22)';
+  g.beginPath(); g.ellipse(-13, -47, 9, 4.6, -0.5, 0, TAU); g.fill();
+
+  /* royal turban — saffron wrap, gold band, emerald jewel, peacock feather */
+  g.save(); g.translate(0, -52);
+  const tg = g.createLinearGradient(0, -30, 0, 6);
+  tg.addColorStop(0, '#ffb347'); tg.addColorStop(0.55, '#ff8a1e'); tg.addColorStop(1, '#c95a0a');
+  g.fillStyle = tg;
+  g.beginPath();
+  g.moveTo(-33, 2);
+  g.quadraticCurveTo(-40, -18, -18, -24);
+  g.quadraticCurveTo(-6, -33, 6, -27);
+  g.quadraticCurveTo(26, -30, 30, -14);
+  g.quadraticCurveTo(38, -6, 32, 2);
+  g.quadraticCurveTo(0, -6, -33, 2);
+  g.closePath(); g.fill();
+  g.strokeStyle = 'rgba(120,60,5,.5)'; g.lineWidth = 2; g.stroke();
+  /* wrapped folds */
+  g.strokeStyle = 'rgba(120,60,5,.4)'; g.lineWidth = 2;
+  g.beginPath(); g.moveTo(-28, -8); g.quadraticCurveTo(-6, -22, 22, -16); g.stroke();
+  g.beginPath(); g.moveTo(-30, 0); g.quadraticCurveTo(0, -14, 30, -4); g.stroke();
+  /* gold band */
+  g.fillStyle = '#ffd451';
+  g.beginPath(); g.moveTo(-32, -1); g.quadraticCurveTo(0, -11, 32, -1); g.lineTo(32, 4); g.quadraticCurveTo(0, -6, -32, 4); g.closePath(); g.fill();
+  g.strokeStyle = '#c98f0e'; g.lineWidth = 1.2; g.stroke();
+  /* emerald sarpech jewel */
+  g.fillStyle = '#138808';
+  g.beginPath(); g.arc(0, -12, 5, 0, TAU); g.fill();
+  g.fillStyle = '#ffd451'; g.beginPath(); g.arc(0, -12, 2.4, 0, TAU); g.fill();
+  /* peacock feather */
+  g.save(); g.translate(4, -20); g.rotate(0.22);
+  g.strokeStyle = '#1f8a5b'; g.lineWidth = 2;
+  g.beginPath(); g.moveTo(0, 6); g.quadraticCurveTo(2, -8, 0, -20); g.stroke();
+  g.fillStyle = '#1b9e77'; g.beginPath(); g.ellipse(0, -22, 6.5, 9, 0, 0, TAU); g.fill();
+  g.fillStyle = '#3ef2c8'; g.beginPath(); g.ellipse(0, -22, 3.6, 6, 0, 0, TAU); g.fill();
+  g.fillStyle = '#1b2b8a'; g.beginPath(); g.ellipse(0, -22, 1.8, 3.2, 0, 0, TAU); g.fill();
+  g.restore();
+  g.restore();
+
+  heroFace(g, o, { whisker: 'rgba(120,70,10,.45)', mouth: '#43180a', tongue: '#ff6f92', shade: 'dark' });
+}
+
 const HERO_DRAW = {
   us: drawHeroUS, kr: drawHeroKR, jp: drawHeroJP, cn: drawHeroCN,
-  mx: drawHeroMX, fr: drawHeroFR, de: drawHeroDE, br: drawHeroBR
+  mx: drawHeroMX, fr: drawHeroFR, de: drawHeroDE, br: drawHeroBR, in: drawHeroIN
 };
 
 function drawCat(g, cx, cy, s, o) {
@@ -4157,6 +4492,87 @@ function drawTrophyItem(g, r) {
   g.fillStyle = 'rgba(255,255,255,.55)';
   g.beginPath(); g.ellipse(-r * 0.32, -r * 0.44, r * 0.1, r * 0.24, 0.2, 0, TAU); g.fill();
 }
+function drawSamosaItem(g, r) {
+  const gr = g.createLinearGradient(0, -r, 0, r);
+  gr.addColorStop(0, '#ffe08a'); gr.addColorStop(0.5, '#f0ad3c'); gr.addColorStop(1, '#b96e12');
+  g.fillStyle = gr;
+  g.beginPath();
+  g.moveTo(0, -r * 0.98);
+  g.quadraticCurveTo(r * 0.66, r * 0.12, r * 0.98, r * 0.72);
+  g.quadraticCurveTo(0, r * 1.02, -r * 0.98, r * 0.72);
+  g.quadraticCurveTo(-r * 0.66, r * 0.12, 0, -r * 0.98);
+  g.closePath(); g.fill();
+  g.strokeStyle = 'rgba(120,70,10,.55)'; g.lineWidth = 1.6; g.stroke();
+  /* central seam */
+  g.strokeStyle = 'rgba(130,75,15,.5)'; g.lineWidth = 1.4;
+  g.beginPath(); g.moveTo(0, -r * 0.88); g.quadraticCurveTo(-r * 0.06, r * 0.1, -r * 0.14, r * 0.86); g.stroke();
+  /* crimped edge along the base */
+  g.strokeStyle = 'rgba(130,75,15,.55)'; g.lineWidth = 1.3;
+  for (let i = -3; i <= 3; i++) {
+    const x = i * r * 0.24;
+    g.beginPath(); g.moveTo(x - r * 0.05, r * 0.82 - Math.abs(i) * r * 0.035); g.lineTo(x + r * 0.05, r * 0.94 - Math.abs(i) * r * 0.035); g.stroke();
+  }
+  /* crispy bubbles */
+  g.fillStyle = 'rgba(255,240,190,.55)';
+  [[-r * 0.3, r * 0.3, 0.1], [r * 0.34, r * 0.42, 0.08], [-r * 0.08, r * 0.6, 0.06], [r * 0.18, -r * 0.05, 0.07]].forEach(p => {
+    g.beginPath(); g.arc(p[0], p[1], r * p[2], 0, TAU); g.fill();
+  });
+  /* filling peeking out */
+  g.fillStyle = '#7a4a12';
+  g.beginPath(); g.arc(r * 0.3, r * 0.66, r * 0.12, 0, TAU); g.fill();
+  g.fillStyle = '#3fae54';
+  g.beginPath(); g.arc(r * 0.36, r * 0.6, r * 0.06, 0, TAU); g.fill();
+  g.fillStyle = '#ffe9a8';
+  g.beginPath(); g.arc(-r * 0.32, r * 0.62, r * 0.08, 0, TAU); g.fill();
+  /* steam */
+  g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = 1.6; g.lineCap = 'round';
+  g.beginPath(); g.moveTo(-r * 0.2, -r * 0.72); g.quadraticCurveTo(-r * 0.4, -r * 0.95, -r * 0.14, -r * 1.12); g.stroke();
+  g.beginPath(); g.moveTo(r * 0.2, -r * 0.64); g.quadraticCurveTo(0, -r * 0.9, r * 0.24, -r * 1.06); g.stroke();
+}
+function drawCurryItem(g, r) {
+  /* curry surface behind the rim */
+  g.fillStyle = '#c9460c';
+  g.beginPath(); g.ellipse(0, -r * 0.16, r * 0.94, r * 0.5, 0, 0, TAU); g.fill();
+  /* bowl */
+  const bg2 = g.createLinearGradient(0, -r * 0.1, 0, r);
+  bg2.addColorStop(0, '#ffffff'); bg2.addColorStop(1, '#c7d0e0');
+  g.fillStyle = bg2;
+  g.beginPath();
+  g.moveTo(-r * 0.98, -r * 0.12);
+  g.quadraticCurveTo(-r * 0.88, r * 0.98, 0, r * 1.0);
+  g.quadraticCurveTo(r * 0.88, r * 0.98, r * 0.98, -r * 0.12);
+  g.closePath(); g.fill();
+  g.strokeStyle = 'rgba(90,100,130,.5)'; g.lineWidth = 1.5; g.stroke();
+  /* blue band on the bowl */
+  g.fillStyle = '#2f63d8';
+  g.beginPath(); g.moveTo(-r * 0.92, r * 0.24); g.quadraticCurveTo(0, r * 0.5, r * 0.92, r * 0.24);
+  g.lineTo(r * 0.86, r * 0.46); g.quadraticCurveTo(0, r * 0.72, -r * 0.86, r * 0.46); g.closePath(); g.fill();
+  /* curry */
+  const cg = g.createLinearGradient(0, -r * 0.8, 0, r * 0.1);
+  cg.addColorStop(0, '#ffb347'); cg.addColorStop(0.6, '#ff7a1e'); cg.addColorStop(1, '#c9460c');
+  g.fillStyle = cg;
+  g.beginPath(); g.ellipse(0, -r * 0.16, r * 0.95, r * 0.52, 0, 0, TAU); g.fill();
+  g.strokeStyle = 'rgba(140,55,5,.5)'; g.lineWidth = 1.4; g.stroke();
+  /* cream swirl */
+  g.strokeStyle = 'rgba(255,248,230,.9)'; g.lineWidth = r * 0.13; g.lineCap = 'round';
+  g.beginPath(); g.ellipse(-r * 0.18, -r * 0.2, r * 0.42, r * 0.2, -0.25, 0.3, Math.PI * 1.55); g.stroke();
+  /* chickpeas / veggies */
+  g.fillStyle = '#ffe2a0';
+  [[0.34, -0.34], [-0.42, -0.04], [0.2, 0.02], [-0.08, -0.44]].forEach(p => {
+    g.beginPath(); g.arc(p[0] * r, p[1] * r, r * 0.12, 0, TAU); g.fill();
+  });
+  /* coriander leaves */
+  g.fillStyle = '#2f9e44';
+  [[0.0, -0.26], [0.3, -0.12], [-0.5, -0.24]].forEach((p, i) => {
+    g.save(); g.translate(p[0] * r, p[1] * r); g.rotate(i * 1.1 - 0.5);
+    g.beginPath(); g.ellipse(0, 0, r * 0.16, r * 0.08, 0, 0, TAU); g.fill(); g.restore();
+  });
+  /* steam curls */
+  g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = 1.8; g.lineCap = 'round';
+  g.beginPath(); g.moveTo(-r * 0.28, -r * 0.62); g.quadraticCurveTo(-r * 0.48, -r * 0.82, -r * 0.22, -r * 0.98); g.stroke();
+  g.beginPath(); g.moveTo(r * 0.18, -r * 0.58); g.quadraticCurveTo(-r * 0.02, -r * 0.78, r * 0.24, -r * 0.94); g.stroke();
+}
+
 function drawThemeItem(g, r, t, variant) {
   g.save();
   g.rotate(Math.sin(t * 3) * 0.13);
@@ -4168,6 +4584,7 @@ function drawThemeItem(g, r, t, variant) {
   else if (theme === 'fr') { if (v) drawMacaronItem(g, r); else drawCroissantItem(g, r); }
   else if (theme === 'de') { drawPretzelItem(g, r); }
   else if (theme === 'br') { if (v) drawTrophyItem(g, r); else drawSoccerItem(g, r); }
+  else if (theme === 'in') { if (v) drawCurryItem(g, r); else drawSamosaItem(g, r); }
   else { if (v) drawCheeseWedge(g, r); else drawBurgerItem(g, r); }
   g.restore();
 }
@@ -4734,17 +5151,184 @@ function tfBR1(g, o) {
     plumes: ['#1f9d55', '#ffe14d', '#ff5d8f', '#2f63d8', '#1f9d55']
   });
 }
+function tfIN0(g, o) {
+  /* HAL Tejas — grey delta fighter with tricolor wing bands and Ashoka Chakra */
+  tfFighter(g, o, {
+    main: '#7c8a9c', mid: '#b6c2d2', dark: '#3c4757', canopy: '#8ff2ff',
+    roundel: ['#ff9933', '#ffffff', '#138808'], stripe: '#ff9933', canard: false,
+    f1: '#ffe9b0', f2: '#ff7a2e'
+  });
+  const cols = ['#ff9933', '#ffffff', '#138808'];
+  /* upper wing tricolor bands */
+  g.save();
+  g.beginPath(); g.moveTo(16, -4); g.lineTo(-14, -36); g.lineTo(-32, -33); g.lineTo(-12, -3); g.closePath(); g.clip();
+  cols.forEach((c, i) => {
+    g.save(); g.translate(-22 + i * 5.2, -34.5 + i * 2.4); g.rotate(0.16);
+    g.fillStyle = c; g.globalAlpha = 0.95; g.fillRect(-14, 0, 28, 3.4);
+    g.restore();
+  });
+  g.restore();
+  /* lower wing tricolor bands */
+  g.save();
+  g.beginPath(); g.moveTo(16, 6); g.lineTo(-14, 36); g.lineTo(-32, 33); g.lineTo(-12, 6); g.closePath(); g.clip();
+  cols.forEach((c, i) => {
+    g.save(); g.translate(-22 + i * 5.2, 34.5 - i * 2.4); g.rotate(-0.16);
+    g.fillStyle = c; g.globalAlpha = 0.95; g.fillRect(-14, -3.4, 28, 3.4);
+    g.restore();
+  });
+  g.restore();
+  /* glowing Ashoka Chakra on the nose */
+  g.save();
+  const chx = 35, chy = -3, chr = 5.2;
+  g.strokeStyle = '#2f4bff'; g.shadowColor = '#3a6bff'; g.shadowBlur = 8; g.lineWidth = 1.2;
+  g.beginPath(); g.arc(chx, chy, chr, 0, TAU); g.stroke();
+  for (let i = 0; i < 12; i++) {
+    const a = i * Math.PI / 6;
+    g.beginPath(); g.moveTo(chx, chy); g.lineTo(chx + Math.cos(a) * chr, chy + Math.sin(a) * chr); g.stroke();
+  }
+  g.restore();
+  /* tail fin tricolor tip */
+  g.save();
+  g.strokeStyle = '#ff9933'; g.lineWidth = 2.2; g.lineCap = 'round'; g.shadowColor = '#ff9933'; g.shadowBlur = 6;
+  g.beginPath(); g.moveTo(-36, -27); g.lineTo(-42, -30); g.stroke();
+  g.strokeStyle = '#ffffff'; g.beginPath(); g.moveTo(-33, -26.5); g.lineTo(-38, -28.5); g.stroke();
+  g.strokeStyle = '#138808'; g.beginPath(); g.moveTo(-30, -26); g.lineTo(-34, -27.5); g.stroke();
+  g.restore();
+}
+function tfIN1(g, o) {
+  /* Cricket Super Striker — India-blue jersey, helmet, raised bat and flaming red ball */
+  const t = o.t || 0;
+  g.save();
+  /* golden aura rays */
+  g.strokeStyle = 'rgba(255,180,60,.5)'; g.lineWidth = 2;
+  for (let i = 0; i < 6; i++) {
+    const a = i * TAU / 6 + t * 0.5;
+    g.beginPath(); g.moveTo(Math.cos(a) * 44, Math.sin(a) * 44); g.lineTo(Math.cos(a) * 54, Math.sin(a) * 54); g.stroke();
+  }
+  /* batting pads */
+  g.fillStyle = '#f6f1e2';
+  rr(g, -19, 24, 17, 23, 6); g.fill();
+  rr(g, 2, 24, 17, 23, 6); g.fill();
+  g.strokeStyle = 'rgba(120,110,90,.45)'; g.lineWidth = 1.4;
+  rr(g, -19, 24, 17, 23, 6); g.stroke();
+  rr(g, 2, 24, 17, 23, 6); g.stroke();
+  g.strokeStyle = '#9aa7ba'; g.lineWidth = 2;
+  [30, 39].forEach(y => { g.beginPath(); g.moveTo(-18, y); g.lineTo(-3, y); g.moveTo(3, y); g.lineTo(18, y); g.stroke(); });
+  /* shoes */
+  g.fillStyle = '#1d3fa8';
+  rr(g, -21, 44, 20, 8, 4); g.fill();
+  rr(g, 1, 44, 20, 8, 4); g.fill();
+
+  /* torso — India blue jersey with tricolor chest band */
+  const bg2 = g.createLinearGradient(0, -18, 0, 26);
+  bg2.addColorStop(0, '#2f63d8'); bg2.addColorStop(0.6, '#1d3fa8'); bg2.addColorStop(1, '#10246a');
+  g.fillStyle = bg2;
+  rr(g, -21, -18, 42, 44, 11); g.fill();
+  g.strokeStyle = 'rgba(8,20,70,.55)'; g.lineWidth = 1.6; g.stroke();
+  g.save(); g.beginPath(); rr(g, -21, -18, 42, 44, 11); g.clip();
+  g.fillStyle = '#ff9933'; g.fillRect(-22, 12, 44, 4.5);
+  g.fillStyle = '#ffffff'; g.fillRect(-22, 16.5, 44, 4.5);
+  g.fillStyle = '#138808'; g.fillRect(-22, 21, 44, 4.5);
+  g.restore();
+  g.fillStyle = '#ffd451';
+  g.beginPath(); g.moveTo(-9, -18); g.lineTo(0, -8); g.lineTo(9, -18); g.closePath(); g.fill();
+
+  /* back arm */
+  g.fillStyle = '#ffd0a0';
+  rr(g, -37, -16, 15, 24, 7); g.fill();
+
+  /* head — orange cat in a royal-blue helmet */
+  const hg = g.createRadialGradient(-6, -42, 2, 0, -30, 24);
+  hg.addColorStop(0, '#ffe0a8'); hg.addColorStop(1, '#e8912a');
+  g.fillStyle = hg;
+  g.beginPath(); g.arc(0, -30, 19, 0, TAU); g.fill();
+  g.strokeStyle = 'rgba(120,70,10,.45)'; g.lineWidth = 1.6; g.stroke();
+  /* helmet dome */
+  g.fillStyle = '#1d3fa8';
+  g.beginPath(); g.arc(0, -34, 21, Math.PI * 0.98, Math.PI * 2.02); g.closePath(); g.fill();
+  g.strokeStyle = '#0d1e5e'; g.lineWidth = 1.8; g.stroke();
+  /* helmet tricolor stripe */
+  g.lineWidth = 3.2;
+  g.strokeStyle = '#ff9933'; g.beginPath(); g.arc(0, -34, 17, Math.PI * 1.16, Math.PI * 1.34); g.stroke();
+  g.strokeStyle = '#ffffff'; g.beginPath(); g.arc(0, -34, 17, Math.PI * 1.30, Math.PI * 1.48); g.stroke();
+  g.strokeStyle = '#138808'; g.beginPath(); g.arc(0, -34, 17, Math.PI * 1.44, Math.PI * 1.62); g.stroke();
+  /* helmet brim */
+  g.fillStyle = '#2f63d8'; rr(g, -22, -37, 44, 5, 2.5); g.fill();
+  /* eyes + smile */
+  g.fillStyle = '#1a1418';
+  g.beginPath(); g.arc(-7, -26, 2.4, 0, TAU); g.fill();
+  g.beginPath(); g.arc(7, -26, 2.4, 0, TAU); g.fill();
+  g.fillStyle = '#fff';
+  g.beginPath(); g.arc(-7.9, -26.8, 0.9, 0, TAU); g.fill();
+  g.beginPath(); g.arc(6.1, -26.8, 0.9, 0, TAU); g.fill();
+  g.strokeStyle = '#7a3412'; g.lineWidth = 1.8; g.lineCap = 'round';
+  g.beginPath(); g.moveTo(-4, -20); g.quadraticCurveTo(0, -17, 4, -20); g.stroke();
+  /* helmet grill */
+  g.strokeStyle = '#c9d2de'; g.lineWidth = 1.6;
+  g.beginPath(); g.moveTo(-14, -33); g.lineTo(-14, -19); g.stroke();
+  g.beginPath(); g.moveTo(14, -33); g.lineTo(14, -19); g.stroke();
+  g.beginPath(); g.moveTo(-15, -21); g.lineTo(15, -21); g.stroke();
+  /* whiskers */
+  g.strokeStyle = 'rgba(120,70,10,.5)'; g.lineWidth = 1.4;
+  [[-19, -25, -31, -28], [-19, -22, -31, -21], [19, -25, 31, -28], [19, -22, 31, -21]].forEach(w => {
+    g.beginPath(); g.moveTo(w[0], w[1]); g.lineTo(w[2], w[3]); g.stroke();
+  });
+
+  /* raised arm */
+  g.save(); g.translate(30, -8); g.rotate(0.35);
+  g.fillStyle = '#ffd0a0'; rr(g, -7, -6, 14, 26, 7); g.fill();
+  g.restore();
+
+  /* cricket bat raised high */
+  g.save();
+  g.translate(36, -4); g.rotate(0.5);
+  const batG = g.createLinearGradient(-9, 0, 9, 0);
+  batG.addColorStop(0, '#f6dba6'); batG.addColorStop(0.5, '#e3b877'); batG.addColorStop(1, '#b98344');
+  g.fillStyle = batG;
+  rr(g, -9, -52, 18, 56, 5); g.fill();
+  g.strokeStyle = 'rgba(110,70,25,.55)'; g.lineWidth = 1.6; g.stroke();
+  g.strokeStyle = 'rgba(255,255,255,.5)'; g.lineWidth = 2;
+  g.beginPath(); g.moveTo(0, -46); g.lineTo(0, -4); g.stroke();
+  g.fillStyle = '#ff9933'; rr(g, -6, -26, 12, 6, 2); g.fill();
+  g.fillStyle = '#ffffff'; rr(g, -6, -20, 12, 5, 2); g.fill();
+  g.fillStyle = '#138808'; rr(g, -6, -15, 12, 6, 2); g.fill();
+  /* grip handle */
+  g.fillStyle = '#2a2d38';
+  rr(g, -4.5, -68, 9, 18, 3); g.fill();
+  g.strokeStyle = '#ff9933'; g.lineWidth = 2.2;
+  [-65, -60, -55].forEach(y => { g.beginPath(); g.moveTo(-4.5, y); g.lineTo(4.5, y); g.stroke(); });
+  g.restore();
+
+  /* batting glove on the handle */
+  g.fillStyle = '#f6f1e2';
+  g.beginPath(); g.arc(37, -2, 8, 0, TAU); g.fill();
+  g.strokeStyle = 'rgba(120,110,90,.5)'; g.lineWidth = 1.4; g.stroke();
+
+  /* flaming red cricket ball */
+  tfFlame(g, 12, 20, t, 26, '#ffe9b0', '#ff5a2e', 5);
+  g.save(); g.translate(30, 22);
+  g.fillStyle = '#d9231f'; g.shadowColor = '#ff3b2e'; g.shadowBlur = 12;
+  g.beginPath(); g.arc(0, 0, 8.5, 0, TAU); g.fill();
+  g.shadowBlur = 0;
+  g.strokeStyle = '#fff3d6'; g.lineWidth = 1.4;
+  g.beginPath(); g.arc(0, 0, 7, -0.9, 0.9); g.stroke();
+  g.beginPath(); g.arc(0, 0, 7, Math.PI - 0.9, Math.PI + 0.9); g.stroke();
+  g.restore();
+
+  g.restore();
+}
+
 const TRANS_DRAW = {
   us: [tfUS0, tfUS1], kr: [tfKR0, tfKR1], jp: [tfJP0, tfJP1], fr: [tfFR0, tfFR1],
-  de: [tfDE0, tfDE1], cn: [tfCN0, tfCN1], mx: [tfMX0, tfMX1], br: [tfBR0, tfBR1]
+  de: [tfDE0, tfDE1], cn: [tfCN0, tfCN1], mx: [tfMX0, tfMX1], br: [tfBR0, tfBR1], in: [tfIN0, tfIN1]
 };
 const TRANS_ICON = {
   us: ['🛩️', '🚗'], kr: ['🛩️', '🏎️'], jp: ['🚄', '🤖'], fr: ['🛩️', '🚄'],
-  de: ['🏎️', '🛩️'], cn: ['🐉', '🚄'], mx: ['🎭', '🚀'], br: ['🏆', '✈️']
+  de: ['🏎️', '🛩️'], cn: ['🐉', '🚄'], mx: ['🎭', '🚀'], br: ['🏆', '✈️'], in: ['🛩️', '🏏']
 };
 const TRANS_BEAM = {
   us: { x: 44, y: 6 }, kr: { x: 44, y: 6 }, jp: { x: 22, y: -24 }, fr: { x: 46, y: 10 },
-  de: { x: 44, y: 6 }, cn: { x: 46, y: 8 }, mx: { x: 44, y: 6 }, br: { x: 44, y: -4 }
+  de: { x: 44, y: 6 }, cn: { x: 46, y: 8 }, mx: { x: 44, y: 6 }, br: { x: 44, y: -4 }, in: { x: 44, y: 6 }
 };
 function transName(slot) { return t('tr' + theme.toUpperCase() + (slot === 'zilla' ? '0' : '1')); }
 function transIcon(slot) { const p = TRANS_ICON[theme] || TRANS_ICON.us; return slot === 'zilla' ? p[0] : p[1]; }
