@@ -211,6 +211,30 @@ canvas#cv{position:absolute;inset:0;display:block;width:100%;height:100%}
   box-shadow:0 0 0 2px rgba(255,255,255,.42),0 8px 20px rgba(0,0,0,.4);
   animation:pulse 1.5s ease-in-out infinite;
 }
+
+/* subscribe-and-revive offer on the game-over card (one per run) */
+.revive{
+  position:relative;display:flex;align-items:center;justify-content:center;text-align:center;
+  width:100%;min-height:56px;margin-top:14px;padding:13px 12px;text-decoration:none;
+  border:2px solid rgba(255,255,255,.94);border-radius:15px;cursor:pointer;
+  font-family:var(--ps);font-size:clamp(8px,2.6vw,10.5px);line-height:1.55;letter-spacing:.01em;
+  color:#fff;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;
+  text-shadow:0 2px 0 rgba(90,0,0,.55);
+  background:linear-gradient(180deg,#ff3b30 0%,#c2001b 100%);
+  box-shadow:0 0 0 2px rgba(255,90,90,.34),0 0 26px rgba(255,46,136,.6),0 8px 20px rgba(0,0,0,.45),
+    inset 0 2px 0 rgba(255,255,255,.34),inset 0 -3px 0 rgba(0,0,0,.2);
+  animation:revivePulse 1.15s ease-in-out infinite;
+}
+.revive:active{transform:scale(.97)}
+.revive[hidden]{display:none!important}
+.revive.counting{
+  font-size:24px;letter-spacing:.08em;animation:reviveBoost .45s ease-out;
+  background:linear-gradient(180deg,#ffe071,#ffb302);color:#160800;
+  text-shadow:0 2px 0 rgba(255,255,255,.5);
+  box-shadow:0 0 0 3px rgba(255,255,255,.6),0 0 36px rgba(255,199,44,.9),inset 0 2px 0 rgba(255,255,255,.5);
+}
+@keyframes revivePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+@keyframes reviveBoost{0%{transform:scale(1.16)}100%{transform:scale(1)}}
 .foot{margin-top:10px;font-size:11.5px;letter-spacing:.14em;color:rgba(255,244,218,.34);text-transform:uppercase}
 .ytlink{
   position:relative;overflow:hidden;
@@ -496,6 +520,8 @@ canvas#cv{position:absolute;inset:0;display:block;width:100%;height:100%}
   .scoreline span{font-size:22px}
   #oList{max-height:min(13vh,96px)}
   .again{margin-top:10px;padding:10px 8px}
+  .revive{margin-top:9px;min-height:48px;padding:10px 8px;font-size:clamp(7.5px,2.4vw,9px)}
+  .revive.counting{font-size:20px}
   .contrib{font-size:11.5px}
 }
 </style>
@@ -605,6 +631,8 @@ canvas#cv{position:absolute;inset:0;display:block;width:100%;height:100%}
         </div>
       </div>
 
+      <a class="revive no-tap" id="reviveBtn" href="https://www.youtube.com/@twistlab.studio?sub_confirmation=1"
+         target="_blank" rel="noopener noreferrer" data-i18n="reviveBtn" hidden>📺 Subscribe &amp; Revive once! (REVIVE)</a>
       <div class="again" data-i18n="again">TAP ANYWHERE TO RUN AGAIN</div>
       <div class="foot" data-i18n="foot">100% free-range meme cheese</div>
       <button type="button" class="sharebtn no-tap" data-share data-i18n="shareBtn">📢 Share with Friends</button>
@@ -718,6 +746,10 @@ const I18N = {
   "pts": "점",
   "newBest": "신기록!",
   "again": "아무 곳이나 탭해 다시 달리기",
+  "reviveBtn": "📺 구독하고 1회 부활! (REVIVE)",
+  "reviving": "부활 중!",
+  "reviveGoMain": "부활 성공!",
+  "reviveGoSub": "2.5초 무적 — 달려!",
   "foot": "100% 방목 밈 치즈",
   "transform": "변신",
   "gaugeZilla": "질라",
@@ -886,6 +918,10 @@ const I18N = {
   "pts": "PTS",
   "newBest": "NEW BEST!",
   "again": "TAP ANYWHERE TO RUN AGAIN",
+  "reviveBtn": "📺 Subscribe & Revive once! (REVIVE)",
+  "reviving": "REVIVING!",
+  "reviveGoMain": "REVIVED!",
+  "reviveGoSub": "2.5s shield — run!",
   "foot": "100% free-range meme cheese",
   "transform": "TRANSFORM",
   "gaugeZilla": "ZILLA",
@@ -1054,6 +1090,10 @@ const I18N = {
   "pts": "点",
   "newBest": "新記録！",
   "again": "タップしてもう一度",
+  "reviveBtn": "📺 登録して1回復活！(REVIVE)",
+  "reviving": "復活中！",
+  "reviveGoMain": "復活！",
+  "reviveGoSub": "2.5秒無敵 — 走れ！",
   "foot": "100% 放し飼いミームチーズ",
   "transform": "変身",
   "gaugeZilla": "ジラ",
@@ -1222,6 +1262,10 @@ const I18N = {
   "pts": "分",
   "newBest": "新纪录！",
   "again": "点击任意处再来一局",
+  "reviveBtn": "📺 订阅后复活1次！(REVIVE)",
+  "reviving": "复活中！",
+  "reviveGoMain": "复活成功！",
+  "reviveGoSub": "2.5秒无敌 — 冲！",
   "foot": "100% 放养梗图奶酪",
   "transform": "变身",
   "gaugeZilla": "巨兽",
@@ -1390,6 +1434,10 @@ const I18N = {
   "pts": "PTS",
   "newBest": "¡NUEVO RÉCORD!",
   "again": "TOCA EN CUALQUIER LUGAR PARA JUGAR OTRA VEZ",
+  "reviveBtn": "📺 ¡Suscríbete y revive 1 vez! (REVIVE)",
+  "reviving": "¡REVIVIENDO!",
+  "reviveGoMain": "¡REVIVIDO!",
+  "reviveGoSub": "¡2,5 s de escudo — corre!",
   "foot": "queso meme 100 % de corral",
   "transform": "TRANSFORMAR",
   "gaugeZilla": "ZILLA",
@@ -1558,6 +1606,10 @@ const I18N = {
   "pts": "PTS",
   "newBest": "NOUVEAU RECORD !",
   "again": "TOUCHE N'IMPORTE OÙ POUR REJOUER",
+  "reviveBtn": "📺 Abonne-toi et revis une fois ! (REVIVE)",
+  "reviving": "RÉSURRECTION…",
+  "reviveGoMain": "REVIVRE !",
+  "reviveGoSub": "Bouclier 2,5 s — fonce !",
   "foot": "fromage mème 100 % plein air",
   "transform": "TRANSFORMATION",
   "gaugeZilla": "ZILLA",
@@ -1726,6 +1778,10 @@ const I18N = {
   "pts": "PKT",
   "newBest": "NEUER REKORD!",
   "again": "ÜBERALL TIPPEN FÜR NOCHMAL",
+  "reviveBtn": "📺 Abonnieren & 1× wiederbeleben! (REVIVE)",
+  "reviving": "WIEDERBELEBUNG…",
+  "reviveGoMain": "WIEDERBELEBT!",
+  "reviveGoSub": "2,5 s Schutzschild — los!",
   "foot": "100 % Freiland-Meme-Käse",
   "transform": "VERWANDLUNG",
   "gaugeZilla": "ZILLA",
@@ -1894,6 +1950,10 @@ const I18N = {
   "pts": "PTS",
   "newBest": "NOVO RECORDE!",
   "again": "TOQUE EM QUALQUER LUGAR PARA JOGAR DE NOVO",
+  "reviveBtn": "📺 Inscreva-se e reviva 1×! (REVIVE)",
+  "reviving": "REVIVENDO…",
+  "reviveGoMain": "REVIVEU!",
+  "reviveGoSub": "Escudo de 2,5 s — corre!",
   "foot": "queijo meme 100% de pasto livre",
   "transform": "TRANSFORMAR",
   "gaugeZilla": "ZILLA",
@@ -2031,6 +2091,7 @@ const YT_CHANNEL_GLOBAL = 'https://www.youtube.com/@twistlab.studio';
 function updateYtLink() {
   const url = String(country || '').toUpperCase() === 'KR' ? YT_CHANNEL_KR : YT_CHANNEL_GLOBAL;
   document.querySelectorAll('a.ytlink').forEach(a => { if (a.getAttribute('href') !== url) a.setAttribute('href', url); });
+  paintReviveHref();
 }
 function applyLanguage(lang) {
   if (!I18N[lang]) lang = 'en';
@@ -2049,6 +2110,7 @@ function applyLanguage(lang) {
   lastGL = '';
   renderGauge();
   renderBuffUI();
+  renderReviveUI();
   $('overQuote').textContent = quoteText(lastQuoteIdx);
   $('overRank').textContent = rankName(rankOf(Math.floor(G.score)));
   const sc = Math.floor(G.score);
@@ -2195,7 +2257,9 @@ const sfx = {
     tone(420, 0.5, 'sawtooth', 0.07, 55);
     tone(210, 0.55, 'square', 0.04, 40, 0.04);
   },
-  go() { tone(523, 0.09, 'square', 0.05); tone(784, 0.12, 'square', 0.05, null, 0.1); }
+  go() { tone(523, 0.09, 'square', 0.05); tone(784, 0.12, 'square', 0.05, null, 0.1); },
+  tick() { tone(720, 0.07, 'square', 0.05); },
+  revive() { [523, 659, 784, 1046, 1318].forEach((f, i) => tone(f, 0.13, 'triangle', 0.05, null, i * 0.05)); }
 };
 
 /* ---------------- canvas / viewport ---------------- */
@@ -5443,7 +5507,8 @@ const G = {
   magnetT: 0, x2T: 0, slowT: 0, shield: 0, shieldT: 0,
   gauge: 0, transT: 0, transForm: 'zilla', nextForm: 0, wasGround: true,
   eventClock: 0, spawnT: 0, itemT: 0, rainSpawnT: 0, lastEvent: '',
-  deadT: 0, overShown: false, shake: 0, flash: 0
+  deadT: 0, overShown: false, shake: 0, flash: 0,
+  revivedThisRun: false, reviveT: 0, reviveStage: '', submitted: 0
 };
 
 const OBSD = {
@@ -5615,6 +5680,7 @@ function resetRun() {
   G.gauge = 0; G.transT = 0; G.transForm = 'zilla'; G.nextForm = Math.random() < 0.5 ? 0 : 1; G.wasGround = true;
   G.eventClock = 0; G.spawnT = 0.9; G.itemT = 1.7; G.rainSpawnT = 0; G.lastEvent = '';
   G.deadT = 0; G.overShown = false; G.shake = 0; G.flash = 0;
+  G.revivedThisRun = false; G.reviveT = 0; G.reviveStage = ''; G.submitted = 0;
   app.dataset.flip = '0';
   cat.x = catHomeX; cat.y = floorY - CAT_HH; cat.vy = 0; cat.onGround = true; cat.jumps = 0;
   renderBuffUI(); renderGauge();
@@ -5626,6 +5692,7 @@ function start() {
   G.phase = 'play';
   app.dataset.phase = 'play';
   $('over').classList.remove('show');
+  renderReviveUI();
   setBanner(t('evGoMain'), t('evGoSub'));
   sfx.go();
 }
@@ -5783,7 +5850,76 @@ function die() {
   $('tbest').textContent = best;
   $('trank').textContent = rankName(rankOf(best));
   renderBuffUI(); renderGauge();
-  submitScore(sc);
+  /* a nation's total counts every point once: after a revive only the points
+     earned since the last submission are sent again */
+  const fresh = Math.max(0, sc - (G.submitted | 0));
+  G.submitted = Math.max(G.submitted | 0, sc);
+  submitScore(sc, fresh);
+}
+
+/* ---------------- subscribe & revive (once per run) ----------------
+   The button is a plain <a href target=_blank rel=noopener>: a written anchor is the
+   one way this page may send the player to another site (the app's webview refuses
+   window.open), so the subscribe page opens in a new tab while the countdown below
+   brings the run back even when that tab never opens. */
+const REVIVE_COUNTDOWN = 3.6;   /* 3 · 2 · 1 · REVIVING! */
+const REVIVE_SHIELD = 2.5;      /* seconds of invincibility after the revive */
+function subscribeUrl() {
+  const base = String(country || '').toUpperCase() === 'KR' ? YT_CHANNEL_KR : YT_CHANNEL_GLOBAL;
+  return base + '?sub_confirmation=1';
+}
+function paintReviveHref() {
+  const btn = $('reviveBtn');
+  if (!btn) return;
+  const url = subscribeUrl();
+  if (btn.getAttribute('href') !== url) btn.setAttribute('href', url);
+}
+function renderReviveUI() {
+  const btn = $('reviveBtn');
+  if (!btn) return;
+  const show = !G.revivedThisRun && G.phase === 'dead';
+  btn.hidden = !show;
+  if (G.reviveT <= 0) { btn.classList.remove('counting'); btn.textContent = t('reviveBtn'); }
+  paintReviveHref();
+}
+function paintReviveCountdown(stage) {
+  const btn = $('reviveBtn');
+  if (!btn) return;
+  btn.classList.add('counting');
+  btn.textContent = stage === 'go' ? t('reviving') : String(stage);
+}
+function startRevive() {
+  if (G.phase !== 'dead' || G.revivedThisRun || G.reviveT > 0) return;
+  G.reviveT = REVIVE_COUNTDOWN;
+  G.reviveStage = '3';
+  paintReviveCountdown('3');
+  try { ensureAudio(); sfx.tick(); } catch (e) { }
+}
+function doRevive() {
+  if (G.phase !== 'dead') return;
+  G.reviveT = 0; G.reviveStage = '';
+  G.revivedThisRun = true;
+  G.phase = 'play';
+  app.dataset.phase = 'play';
+  G.deadT = 0; G.overShown = false;
+  G.shake = 0.55; G.flash = 0.55;
+  const over = $('over');
+  if (over) over.classList.remove('show');
+  if (G.flipBackT <= 0) G.gravDir = 1;
+  const hh = catHalf();
+  cat.y = G.gravDir === 1 ? floorY - hh : ceilY + hh;
+  cat.vy = 0; cat.onGround = true; cat.jumps = 0;
+  G.wasGround = true;
+  /* the hazards standing where the player comes back are cleared away */
+  G.obs = G.obs.filter(o => o.x - o.w / 2 > cat.x + 240);
+  /* score, gauge, buff timers and the current pace all keep running */
+  G.shieldT = Math.max(G.shieldT, REVIVE_SHIELD);
+  burst(cat.x, cat.y, 26, '#9ef4ff', 400);
+  floatText(cat.x, cat.y - 52, '\ud83d\udee1\ufe0f ' + REVIVE_SHIELD.toFixed(1) + 's', '#9ef4ff');
+  setBanner(t('reviveGoMain'), t('reviveGoSub'));
+  try { sfx.revive(); } catch (e) { }
+  renderReviveUI();
+  renderBuffUI(); renderGauge(); updateHUD();
 }
 
 /* ---------------- update ---------------- */
@@ -5796,6 +5932,17 @@ function update(dt) {
     if (G.deadT > 0.34 && !G.overShown) {
       G.overShown = true;
       $('over').classList.add('show');
+      renderReviveUI();
+    }
+    if (G.reviveT > 0) {
+      G.reviveT = Math.max(0, G.reviveT - dt);
+      const stage = G.reviveT > 0.6 ? String(Math.ceil(G.reviveT - 0.6)) : 'go';
+      if (stage !== G.reviveStage) {
+        G.reviveStage = stage;
+        paintReviveCountdown(stage);
+        try { sfx.tick(); } catch (e) { }
+      }
+      if (G.reviveT <= 0) doRevive();
     }
     return;
   }
@@ -5943,7 +6090,8 @@ function renderBuffUI() {
   if (!bar) return;
   const list = [];
   if (G.magnetT > 0) list.push(['magnet', G.magnetT / BUFFDEF.magnet.dur]);
-  if (G.shield > 0) list.push(['shield', 1]);
+  if (G.shieldT > 0) list.push(['shield', G.shieldT / REVIVE_SHIELD]);
+  else if (G.shield > 0) list.push(['shield', 1]);
   if (G.x2T > 0) list.push(['x2', G.x2T / BUFFDEF.x2.dur]);
   if (G.slowT > 0) list.push(['slow', G.slowT / BUFFDEF.slow.dur]);
   Object.keys(buffEls).forEach(k => {
@@ -6139,6 +6287,23 @@ function render() {
   }
   ctx.restore();
 
+  /* shield bubble — the revive grace period, and the blink after a broken shield */
+  if (G.shieldT > 0 && G.phase !== 'dead') {
+    const gl = 0.66 + Math.sin(G.t * 9) * 0.16;
+    const rad = 34 * sizeF + Math.sin(G.t * 6) * 2;
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.strokeStyle = 'rgba(158,244,255,' + gl.toFixed(2) + ')';
+    ctx.lineWidth = 3;
+    ctx.shadowColor = 'rgba(62,242,255,.95)';
+    ctx.shadowBlur = 16;
+    ctx.beginPath(); ctx.arc(cat.x, cat.y, rad, 0, TAU); ctx.stroke();
+    ctx.globalAlpha = 0.13 * gl;
+    ctx.fillStyle = '#3ef2ff';
+    ctx.beginPath(); ctx.arc(cat.x, cat.y, rad, 0, TAU); ctx.fill();
+    ctx.restore();
+  }
+
   /* laser beams from the transformed hero */
   if (laserNow && G.phase !== 'dead') {
     const beam = TRANS_BEAM[theme] || TRANS_BEAM.us;
@@ -6251,6 +6416,23 @@ $('mute').addEventListener('click', e => {
   $('mute').textContent = muted ? '🔇' : '🔊';
   if (!muted) sfx.cheese();
 });
+
+/* ---------------- revive button wiring ---------------- */
+(function initRevive() {
+  const btn = $('reviveBtn');
+  if (!btn) return;
+  const stop = e => { e.stopPropagation(); };
+  ['pointerdown', 'pointerup', 'touchstart', 'touchend', 'mousedown', 'mouseup'].forEach(evt => {
+    btn.addEventListener(evt, stop, { passive: true });
+  });
+  btn.addEventListener('click', e => {
+    e.stopPropagation();
+    if (G.phase !== 'dead' || G.revivedThisRun || G.reviveT > 0) { e.preventDefault(); return; }
+    /* the anchor's own href opens the subscribe page in a new tab; the countdown
+       runs either way, so a blocked popup never stalls the game */
+    startRevive();
+  });
+})();
 
 /* ---------------- how to play modal ---------------- */
 function openHelp() {
@@ -6717,6 +6899,10 @@ function localApi(path, body) {
     let score = parseInt(b.score, 10);
     if (!isFinite(score)) score = 0;
     score = Math.max(0, Math.min(score, LOCAL_MAX_SCORE));
+    /* add = points new to the nation (a subscribe revive already banked the rest) */
+    let add = b.add == null ? score : parseInt(b.add, 10);
+    if (!isFinite(add)) add = score;
+    add = Math.max(0, Math.min(add, LOCAL_MAX_SCORE));
     const nickIn = cleanLocalNick(b.nickname);
     const codeIn = b.country ? normLocalCountry(b.country) : null;
     const p = db.players[pid];
@@ -6741,12 +6927,12 @@ function localApi(path, body) {
       p.updated = now;
     }
     const c = db.countries[code] || (db.countries[code] = { code: code, total: 0, plays: 0 });
-    c.total += score;
+    c.total += add;
     c.plays = (c.plays || 0) + 1;
     c.updated = now;
     localDbSave(db);
     return {
-      ok: true, added: score, new_best: newBest,
+      ok: true, added: add, new_best: newBest,
       me: localMe(db, pid),
       country: localCountryRank(db, code),
       leaderboard: localLeaderboard(db, pid),
@@ -6801,18 +6987,22 @@ async function refreshBoard() {
     paintBoards();
   } catch (e) { /* offline: keep what we already had */ }
 }
-async function submitScore(sc) {
+async function submitScore(sc, add) {
+  /* sc is the run's whole score (what the player board keeps as a best);
+     add is how much of it is new to the nation after a revive */
+  const run = Math.max(0, Math.floor(sc));
+  const fresh = Math.max(0, Math.floor(add == null ? run : add));
   sending = true;
   lastRun = { added: 0, country: null, done: false };
   paintMe();
   try {
     const r = await apiCall('api/score', {
       nickname: nickname, country: country,
-      score: Math.max(0, Math.floor(sc)), grade: rankOf(sc).name
+      score: run, add: fresh, grade: rankOf(sc).name
     });
     absorb(r);
     sending = false;
-    lastRun.added = typeof r.added === 'number' ? r.added : Math.floor(sc);
+    lastRun.added = typeof r.added === 'number' ? r.added : fresh;
     lastRun.country = r.country || null;
     lastRun.done = true;
     if (meState && meState.nick) setNick(meState.nick, false);
@@ -7037,6 +7227,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) { re
 
 resize();
 resetRun();
+renderReviveUI();
 requestAnimationFrame(loop);
 </script>
 </body>
