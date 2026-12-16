@@ -735,6 +735,18 @@ canvas#cv{position:absolute;inset:0;display:block;width:100%;height:100%}
   .again{font-size:13.5px}
   .ytlink,.sharebtn{font-size:12.5px}
 }
+/* ---- live global DB badge & score bump ---- */
+.blive{display:inline-flex;align-items:center;gap:4px;flex:0 0 auto;order:2;
+  font-family:var(--ui);font-weight:900;font-size:10px;letter-spacing:.08em;line-height:1.1;
+  color:#9ef4ff;background:rgba(62,242,255,.12);border:1px solid rgba(62,242,255,.5);
+  border-radius:999px;padding:3px 7px;white-space:nowrap;transition:opacity .3s;margin-left:auto}
+.blive i{width:6px;height:6px;border-radius:50%;background:#3ef2ff;box-shadow:0 0 6px #3ef2ff;display:inline-block;
+  animation:livePulse 1.2s ease-in-out infinite}
+.blive.off{opacity:.4}
+.blive.off i{animation:none;background:#8a8a8a;box-shadow:none}
+@keyframes livePulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
+.bhead em{order:3}
+.brow .bs.bump{color:#fff;text-shadow:0 0 10px #ffe071}
 </style>
 </head>
 <body>
@@ -777,7 +789,7 @@ canvas#cv{position:absolute;inset:0;display:block;width:100%;height:100%}
             <button class="btab" data-view="top" data-i18n="tabTop">🏆 TOP PLAYERS</button>
             <button class="btab" data-view="comments" data-i18n="tabComments">💬 COMMENTS</button>
           </div>
-          <em class="bcount"></em>
+          <span class="blive" data-live title="Real-time global ranking"><i></i>LIVE</span><em class="bcount"></em>
         </div>
         <div class="cform">
           <span class="cwho"><span class="cflag"></span><b class="cnick"></b></span>
@@ -826,7 +838,7 @@ canvas#cv{position:absolute;inset:0;display:block;width:100%;height:100%}
             <button class="btab" data-view="top" data-i18n="tabTop">🏆 TOP PLAYERS</button>
             <button class="btab" data-view="comments" data-i18n="tabComments">💬 COMMENTS</button>
           </div>
-          <em class="bcount"></em>
+          <span class="blive" data-live title="Real-time global ranking"><i></i>LIVE</span><em class="bcount"></em>
         </div>
         <div class="cform">
           <span class="cwho"><span class="cflag"></span><b class="cnick"></b></span>
@@ -8544,7 +8556,7 @@ function worldHTML() {
     rankCell(c.rank) +
     '<span class="bg">' + c.flag + '</span>' +
     '<span class="bn">' + esc(countryName(c.code, c.name)) + '</span>' +
-    '<span class="bs">' + fmt(c.total) + '</span></div>'
+    '<span class="bs" data-k="c:' + esc(c.code) + '" data-v="' + (Number(c.total) || 0) + '">' + fmt(c.total) + '</span></div>'
   ).join('');
 }
 function topHTML() {
@@ -8554,8 +8566,29 @@ function topHTML() {
     rankCell(p.rank) +
     '<span class="bg">' + (p.flag || '🌍') + '</span>' +
     '<span class="bn">' + esc(p.nick) + '</span>' +
-    '<span class="bs">' + fmt(p.score) + '</span></div>'
+    '<span class="bs" data-k="t:' + esc(p.nick) + '" data-v="' + (Number(p.score) || 0) + '">' + fmt(p.score) + '</span></div>'
   ).join('');
+}
+const boardPrev = {};
+function animateBoardNums(root) {
+  if (!root) return;
+  root.querySelectorAll('.bs[data-v]').forEach(function (el) {
+    const target = Number(el.dataset.v) || 0;
+    const key = el.dataset.k || '';
+    const from = boardPrev[key];
+    boardPrev[key] = target;
+    if (from == null || from === target || from > target) { el.textContent = fmt(target); return; }
+    const t0 = performance.now();
+    el.classList.add('bump');
+    function step(now) {
+      const p = Math.min(1, (now - t0) / 700);
+      const e = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmt(Math.round(from + (target - from) * e));
+      if (p < 1) requestAnimationFrame(step);
+      else { el.textContent = fmt(target); el.classList.remove('bump'); }
+    }
+    requestAnimationFrame(step);
+  });
 }
 function paintBoards() {
   document.querySelectorAll('.board[data-board]').forEach(b => {
@@ -8567,7 +8600,7 @@ function paintBoards() {
         renderComments(list);
       } else {
         const html = view === 'world' ? worldHTML() : topHTML();
-        if (list.innerHTML !== html) list.innerHTML = html;
+        if (list.innerHTML !== html) { list.innerHTML = html; animateBoardNums(list); }
       }
     }
     const cnt = b.querySelector('.bcount');
@@ -8758,6 +8791,104 @@ function remoteAvailable() {
     function () { return false; }
   );
   return remoteReady;
+}
+
+/* ---- Supabase global realtime DB adapter (same JSON contract as localApi) ---- */
+const SUPA_URL = 'https://jjqoknrbjyzstqlabviv.supabase.co';
+const SUPA_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpqcW9rbnJianl6c3RxbGFidml2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc0MjM1ODAsImV4cCI6MjExMjk5OTU4MH0.asM0X22lAHyB74niNQdgSF4E8A9OhK5sRBnBnsrG5Ao';
+function supaOn() { return !!(SUPA_URL && SUPA_KEY && window.fetch); }
+function supaHeaders(extra) {
+  const h = { apikey: SUPA_KEY, Authorization: 'Bearer ' + SUPA_KEY };
+  if (extra) Object.keys(extra).forEach(function (k) { h[k] = extra[k]; });
+  return h;
+}
+function supaDecorate(r) {
+  if (!r || typeof r !== 'object') return r;
+  if (Array.isArray(r.leaderboard)) r.leaderboard.forEach(function (p) {
+    if (!p.country) p.country = 'GLB';
+    p.flag = flagOf(p.country);
+  });
+  if (Array.isArray(r.countries)) r.countries.forEach(function (c) {
+    if (!c.name) c.name = c.code;
+    c.flag = flagOf(c.code);
+  });
+  if (r.me) { r.me.flag = flagOf(r.me.country); r.me.country_name = r.me.country || 'GLB'; }
+  if (r.my_country) { r.my_country.flag = flagOf(r.my_country.code); r.my_country.name = r.my_country.code; }
+  if (r.country) { r.country.flag = flagOf(r.country.code); r.country.name = r.country.code; }
+  return r;
+}
+async function supaRpc(fn, args) {
+  const res = await fetch(SUPA_URL + '/rest/v1/rpc/' + fn, {
+    method: 'POST', cache: 'no-store',
+    headers: supaHeaders({ 'Content-Type': 'application/json' }),
+    body: JSON.stringify(args || {})
+  });
+  if (!res.ok) throw new Error('supabase http ' + res.status);
+  const data = await res.json();
+  if (!data || typeof data !== 'object') throw new Error('bad response');
+  return data;
+}
+async function supaComments() {
+  const res = await fetch(SUPA_URL + '/rest/v1/comments?select=id,nickname,country,text,created_at&order=id.desc&limit=' + LOCAL_MAX_COMMENTS, {
+    cache: 'no-store', headers: supaHeaders({ Prefer: 'count=exact' })
+  });
+  if (!res.ok) throw new Error('supabase http ' + res.status);
+  const rows = await res.json();
+  let total = rows.length;
+  const cr = res.headers.get('content-range') || '';
+  if (cr.indexOf('/') >= 0) { const n = parseInt(cr.split('/')[1], 10); if (isFinite(n) && n >= 0) total = n; }
+  return {
+    ok: true, total: total,
+    comments: rows.map(function (c) {
+      const ms = Date.parse(c.created_at);
+      return {
+        id: c.id, nickname: c.nickname, country: c.country, flag: flagOf(c.country),
+        text: c.text, created: isFinite(ms) ? Math.floor(ms / 1000) : 0
+      };
+    })
+  };
+}
+async function supaApi(path, body) {
+  const route = String(path).replace(/^\/+/, '').split('?')[0];
+  const pid = getPid();
+  if (route === 'api/leaderboard' || route === 'api/load') {
+    return supaDecorate(await supaRpc('wfc_state', { p_pid: pid }));
+  }
+  if (route === 'api/nickname') {
+    const b = body || {};
+    const nick = cleanLocalNick(b.nickname) || DEFAULT_NICK;
+    const code = b.country ? normLocalCountry(b.country) : null;
+    return supaDecorate(await supaRpc('wfc_set_player', { p_pid: pid, p_nick: nick, p_country: code }));
+  }
+  if (route === 'api/score') {
+    const b = body || {};
+    let score = parseInt(b.score, 10); if (!isFinite(score)) score = 0;
+    score = Math.max(0, Math.min(score, LOCAL_MAX_SCORE));
+    let add = b.add == null ? score : parseInt(b.add, 10); if (!isFinite(add)) add = score;
+    add = Math.max(0, Math.min(add, LOCAL_MAX_SCORE));
+    return supaDecorate(await supaRpc('wfc_submit_score', {
+      p_pid: pid, p_nick: cleanLocalNick(b.nickname) || DEFAULT_NICK,
+      p_country: b.country ? normLocalCountry(b.country) : null,
+      p_score: score, p_add: add
+    }));
+  }
+  if (route === 'api/comments') {
+    if (!body) return await supaComments();
+    const text = cleanLocalComment(body.text);
+    if (!text) throw new Error('empty comment');
+    const ins = await fetch(SUPA_URL + '/rest/v1/comments', {
+      method: 'POST', cache: 'no-store',
+      headers: supaHeaders({ 'Content-Type': 'application/json', Prefer: 'return=minimal' }),
+      body: JSON.stringify({
+        nickname: cleanLocalNick(body.nickname) || DEFAULT_NICK,
+        country: body.country ? normLocalCountry(body.country) : 'GLB',
+        text: text
+      })
+    });
+    if (!ins.ok) throw new Error('supabase http ' + ins.status);
+    return await supaComments();
+  }
+  throw new Error('unknown api ' + route);
 }
 
 /* ---- localStorage backend (mirrors app.py's JSON contract) ---- */
@@ -8990,7 +9121,12 @@ function localApi(path, body) {
 }
 
 async function apiCall(path, body) {
-  if (await remoteAvailable()) return remoteCall(path, body);
+  if (supaOn()) {
+    try { return await supaApi(path, body); }
+    catch (e) { /* DB unreachable: fall back to the offline localStorage store */ }
+  } else if (await remoteAvailable()) {
+    return remoteCall(path, body);
+  }
   return localApi(path, body);
 }
 function absorb(r) {
@@ -9176,6 +9312,91 @@ async function doShare(btn) {
   });
 })();
 
+/* ---------------- live world updates (Supabase Realtime + 4s polling) ---------------- */
+let liveBusy = false;
+let liveTimer = null;
+let supaClient = null;
+let liveQueued = false;
+function paintLive(state) {
+  document.querySelectorAll('.blive').forEach(function (el) {
+    if (!supaOn()) { el.style.display = 'none'; return; }
+    el.classList.toggle('off', !state);
+  });
+}
+function commentSig(list) {
+  const f = list[0], l = list[list.length - 1];
+  return [list.length, f ? f.id : 0, l ? l.id : 0].join(':');
+}
+async function liveRefresh() {
+  if (liveBusy || document.hidden) return;
+  liveBusy = true;
+  try {
+    const r = await apiCall('api/leaderboard');
+    if (Array.isArray(r.leaderboard)) boardPlayers = r.leaderboard;
+    if (Array.isArray(r.countries)) boardCountries = r.countries;
+    if (typeof r.total === 'number') boardTotal = r.total;
+    if (typeof r.nations === 'number') boardNations = r.nations;
+    if ('me' in r) meState = r.me || null;
+    if (r.my_country) myCountry = r.my_country;
+    paintBoards();
+    paintLive(true);
+  } catch (e) {
+    paintLive(false);
+  }
+  liveBusy = false;
+}
+async function liveRefreshComments() {
+  if (document.hidden) return;
+  try {
+    const r = await apiCall('api/comments');
+    let changed = false;
+    if (Array.isArray(r.comments) && commentSig(r.comments) !== commentSig(boardComments)) {
+      boardComments = r.comments; changed = true;
+    }
+    if (typeof r.total === 'number' && r.total !== commentTotal) { commentTotal = r.total; changed = true; }
+    if (changed) paintBoards();
+  } catch (e) { /* keep the last good list */ }
+}
+function queueLiveRefresh() {
+  if (liveQueued) return;
+  liveQueued = true;
+  setTimeout(function () {
+    liveQueued = false;
+    liveRefresh();
+    liveRefreshComments();
+  }, 250);
+}
+function startLive() {
+  if (liveTimer) return;
+  liveTimer = setInterval(function () {
+    if (document.hidden) return;
+    liveRefresh();
+    liveRefreshComments();
+  }, 4000);
+}
+function initRealtime() {
+  if (!supaOn() || supaClient || !window.supabase || !window.supabase.createClient) return;
+  try {
+    supaClient = window.supabase.createClient(SUPA_URL, SUPA_KEY, { auth: { persistSession: false, autoRefreshToken: false } });
+    supaClient.channel('wfc-live')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'leaderboard' }, queueLiveRefresh)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'country_scores' }, queueLiveRefresh)
+      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'comments' }, queueLiveRefresh)
+      .subscribe(function (status) {
+        if (status === 'SUBSCRIBED') paintLive(true);
+      });
+  } catch (e) { /* polling already keeps the board live */ }
+}
+(function loadSupaRealtime() {
+  if (!supaOn()) return;
+  if (window.supabase) { initRealtime(); return; }
+  const s = document.createElement('script');
+  s.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
+  s.async = true;
+  s.onload = initRealtime;
+  document.head.appendChild(s);
+})();
+
 /* ---------------- boot ---------------- */
 function loop(now) {
   const dt = Math.min(0.034, Math.max(0, (now - lastT) / 1000));
@@ -9247,6 +9468,8 @@ applyLanguage(currentLang);
   paintBoards();
   refreshBoard();
   refreshComments();
+  paintLive(false);
+  startLive();
 })();
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { refreshBoard(); refreshComments(); } });
 
