@@ -524,6 +524,164 @@ canvas#cv{position:absolute;inset:0;display:block;width:100%;height:100%}
   .revive.counting{font-size:20px}
   .contrib{font-size:11.5px}
 }
+/* ==========================================================
+   2026-12 · READABLE-UI PASS
+   settings windows, country bar, boards, buttons: bigger and
+   clearly legible on phones (Korean labels render in the device
+   font, so pixel-font px sizes were far too small for them)
+   ========================================================== */
+:root{--ui:'Pretendard',system-ui,-apple-system,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif}
+
+/* ---- top utility buttons (sound, score, best) ---- */
+#mute{width:46px;height:46px;border-radius:14px;font-size:22px;border-width:2px;
+  border-color:rgba(255,46,136,.62);background:rgba(10,2,8,.8)}
+.sb{padding:7px 12px 8px;border-radius:13px}
+.sb .lbl{font-family:var(--ui);font-weight:800;font-size:10px;letter-spacing:.12em;margin-bottom:2px}
+.sb b{font-size:16px}
+#rankpill{font-family:var(--ui);font-weight:800;font-size:12px;letter-spacing:.05em;padding:7px 12px}
+
+/* ---- title screen copy ---- */
+.meltline{font-family:var(--ui);font-weight:800;font-size:15px;letter-spacing:.1em;margin-top:8px}
+.bestline{font-size:15px;letter-spacing:.1em;margin-top:12px}
+.bestline b{font-size:12px}
+.hint{font-family:var(--ui);font-size:13.5px;line-height:1.5;margin-top:12px}
+.cta{font-family:var(--ui);font-weight:900;font-size:17px;letter-spacing:.03em;
+  padding:16px 28px;border-radius:16px;margin-top:14px}
+
+/* ---- country picker bar (#countryBar / #countryBar2) ---- */
+.ccbar{margin-top:12px;padding:11px 10px 10px;border-radius:17px;gap:8px}
+.ccbar .clbl{font-family:var(--ui);font-weight:800;font-size:13px;letter-spacing:.06em;color:#ffd76b}
+.ccbar .cchips{gap:7px;padding-bottom:5px}
+.ccbar .cchip{font-size:18px;min-height:46px;padding:9px 14px;gap:5px;line-height:1;
+  border-width:1.5px;border-radius:999px;background:rgba(255,255,255,.1)}
+.ccbar .cchip b{font-family:var(--ui);font-weight:900;font-size:14px;letter-spacing:.02em;
+  margin-left:2px;line-height:1}
+.ccbar .cchip.on{border-color:#fff;
+  box-shadow:0 0 0 3px rgba(255,255,255,.72),0 0 22px rgba(255,179,2,.9)}
+
+/* ---- how-to-play button ---- */
+.helpBtn{min-height:48px;padding:12px 24px;font-family:var(--ui);font-weight:800;
+  font-size:15px;letter-spacing:.02em;gap:6px;border-width:1.5px;border-radius:999px;
+  color:#d8fbff;background:rgba(6,2,8,.86);border-color:rgba(62,242,255,.7)}
+
+/* ---- boards: tabs, rows, comment form, nickname ---- */
+.board{padding:11px 10px 12px;border-radius:17px}
+.bhead{gap:8px;flex-wrap:wrap;margin-bottom:9px}
+.btabs{gap:5px;flex-wrap:wrap;min-width:0}
+.btab{font-family:var(--ui);font-weight:800;font-size:12.5px;line-height:1.2;letter-spacing:.01em;
+  padding:9px 7px;min-height:42px;display:inline-flex;align-items:center;justify-content:center;
+  min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  border-width:1.5px;border-radius:10px}
+.bhead em{font-family:var(--ui);font-weight:700;font-size:12px}
+.blist{max-height:min(24vh,200px)}
+.brow{font-size:14px;gap:7px;padding:6px 3px}
+.brow .br{flex:0 0 22px;font-size:9px}
+.brow .br.med{font-size:14px}
+.brow .bg{font-size:14px}
+.brow .bs{font-size:10px}
+.bempty{font-family:var(--ui);font-size:14px;line-height:1.6;padding:14px 6px}
+.bempty b{font-family:var(--ui);font-weight:800;font-size:15px}
+.cform{gap:6px;margin-bottom:8px}
+.cwho{font-family:var(--ui);font-weight:700;font-size:12px;padding:9px 8px;gap:4px;
+  border-radius:10px;max-width:40%}
+.cwho .cflag{font-size:14px}
+.cinput{min-height:44px;font-family:var(--ui);font-size:14px;padding:11px;border-radius:11px;border-width:1.5px}
+.csend{min-height:44px;font-family:var(--ui);font-weight:900;font-size:13px;padding:12px;
+  border-radius:11px;letter-spacing:.02em}
+.cerr{font-family:var(--ui);font-size:12.5px}
+.nickrow{gap:7px;margin-top:10px}
+.nickrow label{font-family:var(--ui);font-weight:800;font-size:13px;letter-spacing:.03em}
+.nickInput{min-height:44px;font-family:var(--ui);font-weight:700;font-size:14px;padding:11px;border-radius:11px}
+.nicksave{min-height:44px;font-family:var(--ui);font-weight:900;font-size:14px;padding:12px 16px;
+  border-radius:11px;letter-spacing:.02em}
+.myline{font-family:var(--ui);font-size:12px;line-height:1.7}
+.cmt .cnm{font-family:var(--ui);font-size:12px;font-weight:700}
+.cmt .ctime{font-size:11px}
+.cmt .ctxt{font-size:13.5px;line-height:1.45}
+.contrib{font-family:var(--ui);font-size:13.5px}
+.contrib small{font-size:12px}
+
+/* ---- how-to-play modal ---- */
+#help{padding:calc(var(--top) + 10px) 10px calc(var(--safe) + 10px)}
+.help-card{width:100%;max-width:440px;padding:22px 16px 16px;border-radius:22px;border-width:1.5px}
+.help-card h2{font-family:var(--ui);font-weight:900;font-size:21px;line-height:1.35;
+  letter-spacing:.01em;padding:0 56px;margin:0 0 14px}
+.help-x{width:46px;height:46px;top:10px;right:10px;font-size:22px;line-height:1;
+  border-width:1.5px;background:rgba(12,3,10,.9);border-color:rgba(255,46,136,.7)}
+.help-list{gap:10px}
+.help-sec{padding:13px 13px 14px;border-radius:15px;border-width:1.5px;background:rgba(255,255,255,.06)}
+.help-h{gap:8px;margin-bottom:7px}
+.help-h .hi{font-size:20px}
+.help-h b{font-family:var(--ui);font-weight:800;font-size:14px;line-height:1.4;letter-spacing:.02em;color:#9ef4ff}
+.help-sec p{font-size:15.5px;line-height:1.55;font-weight:700}
+.help-ok{min-height:54px;font-family:var(--ui);font-weight:900;font-size:16px;letter-spacing:.02em;
+  border-radius:15px;margin-top:14px}
+
+/* ---- game-over panel ---- */
+#over{padding:0 10px calc(var(--safe) + 12px)}
+#over .card{max-width:440px;padding:20px 16px 18px;border-radius:24px;max-height:calc(100% - 10px)}
+.avatar{width:76px;height:76px}
+.died{font-family:var(--ui);font-weight:800;font-size:15px;letter-spacing:.08em;margin-top:10px}
+.quote{font-size:21px;line-height:1.3;margin-top:12px}
+.scoreline{margin-top:12px}
+.scoreline span{font-size:32px}
+.scoreline small{font-family:var(--ui);font-size:11px;letter-spacing:.06em}
+.newbest{font-family:var(--ui);font-weight:900;font-size:12px;padding:7px 12px}
+.rankline{font-family:var(--ui);font-weight:800;font-size:13px;padding:9px 14px;margin-top:12px}
+.nextrank{font-family:var(--ui);font-weight:700;font-size:14px;margin-top:9px}
+.again{font-family:var(--ui);font-weight:900;font-size:16px;padding:17px 12px;border-radius:15px;margin-top:15px}
+.revive{min-height:62px;font-family:var(--ui);font-weight:800;font-size:14px;padding:14px}
+.revive.counting{font-size:26px}
+.foot{font-size:12px;letter-spacing:.1em}
+.ytlink{min-height:56px;font-family:var(--ui);font-weight:900;font-size:15px;padding:16px 18px;border-radius:16px}
+.sharebtn{min-height:54px;font-family:var(--ui);font-weight:900;font-size:15px;padding:16px 18px;border-radius:16px}
+#toast{font-family:var(--ui);font-weight:700;font-size:13px;padding:12px 18px}
+
+/* ---- in-game HUD text ---- */
+#glbl{font-size:7px}
+.buff .bt{font-size:6.5px}
+.buff .bi{font-size:13px}
+
+/* ---- short phones: keep every label big, tighten the spacing ---- */
+@media(max-height:730px){
+  #title{padding-bottom:calc(var(--safe) + 10px)}
+  .neon{font-size:clamp(17px,5.4vw,23px);line-height:1.24}
+  .meltline{font-size:13.5px;margin-top:5px}
+  .bestline{font-size:13.5px;margin-top:7px}
+  .ccbar{margin-top:7px;padding:8px 9px 7px;border-radius:15px;gap:7px}
+  .ccbar .clbl{font-size:12px}
+  .ccbar .cchip{min-height:42px;font-size:17px;padding:8px 12px}
+  .ccbar .cchip b{font-size:13px}
+  .cta{margin-top:8px;padding:13px 22px;font-size:16px}
+  .helpBtn{min-height:42px;margin-top:2px;padding:9px 20px;font-size:14px}
+  .hint{display:none}
+  .board{margin-top:7px;padding:8px 9px 9px}
+  .bhead{margin-bottom:7px}
+  .btab{min-height:38px;font-size:12px;padding:8px 6px}
+  .blist{max-height:min(15vh,116px)}
+  #oList{max-height:min(11vh,88px)}
+  .bempty{padding:11px 6px}
+  .nickrow{margin-top:8px}
+  .again{margin-top:10px;padding:13px 10px;font-size:15px}
+  .revive{min-height:52px;font-size:13px;padding:11px 10px}
+  .revive.counting{font-size:22px}
+  .foot{margin-top:7px;font-size:11.5px}
+  .ytlink{min-height:46px;margin-top:7px;font-size:14px;padding:12px 16px;border-radius:15px}
+  .sharebtn{min-height:46px;margin-top:7px;font-size:14px;padding:12px 16px;border-radius:15px}
+  #over .card{padding:14px 14px 13px}
+  .avatar{width:56px;height:56px}
+  .died{margin-top:7px;font-size:13.5px}
+  .quote{font-size:18px;margin-top:8px;line-height:1.28}
+  .scoreline{margin-top:9px}
+  .scoreline span{font-size:26px}
+  .rankline{font-size:12.5px;padding:7px 12px;margin-top:8px}
+  .foot{display:none}
+  .nextrank{font-size:13px;margin-top:6px}
+  .help-card{padding:18px 14px 14px}
+  .help-card h2{font-size:19px;padding:0 52px;margin-bottom:12px}
+  .help-sec p{font-size:15px;line-height:1.5}
+  .help-ok{min-height:50px}
+}
 </style>
 </head>
 <body>
