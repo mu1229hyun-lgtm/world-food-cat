@@ -247,6 +247,19 @@ canvas#cv{position:absolute;inset:0;display:block;width:100%;height:100%}
   box-shadow:0 0 0 2px rgba(62,180,255,.36),0 0 22px rgba(30,155,255,.62),0 8px 18px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.32),inset 0 -3px 0 rgba(0,0,0,.22);
 }
 .sharebtn:active{transform:scale(.96)}
+.tipbtn{
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;min-height:46px;margin-top:12px;padding:13px 18px;
+  border-radius:16px;text-decoration:none;white-space:nowrap;cursor:pointer;
+  background:linear-gradient(180deg,#ffe066 0%,#f5a300 100%);
+  border:2px solid rgba(255,255,255,.92);color:#3a1c00;
+  font-family:var(--ps);font-weight:700;font-size:12px;letter-spacing:.03em;line-height:1.2;
+  text-shadow:0 1px 0 rgba(255,255,255,.45);
+  box-shadow:0 0 0 2px rgba(255,190,50,.38),0 0 22px rgba(255,178,40,.55),0 8px 18px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(0,0,0,.16);
+}
+.tipbtn:active{transform:scale(.96)}
+.tipbtn[hidden]{display:none}
 .sharebtn.copied{background:linear-gradient(180deg,#3ddc84 0%,#1a9e57 100%);box-shadow:0 0 0 2px rgba(61,220,132,.4),0 0 22px rgba(61,220,132,.6),0 8px 18px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.32);}
 #toast{
   position:absolute;left:50%;bottom:calc(var(--safe) + 108px);z-index:40;
@@ -481,6 +494,7 @@ canvas#cv{position:absolute;inset:0;display:block;width:100%;height:100%}
   .cta{margin-top:9px;padding:11px 16px;font-size:9px}
   .ytlink{margin-top:8px;min-height:44px;padding:10px 14px;font-size:10px;border-radius:14px}
   .sharebtn{margin-top:7px;min-height:42px;padding:10px 14px;font-size:10px;border-radius:14px}
+  .tipbtn{margin-top:7px;min-height:42px;padding:10px 14px;font-size:10px;border-radius:14px}
   .helpBtn{margin-top:7px;padding:7px 12px;font-size:7px}
   .help-card{padding:15px 12px 12px}
   .help-sec p{font-size:12.5px;line-height:1.42}
@@ -557,6 +571,7 @@ canvas#cv{position:absolute;inset:0;display:block;width:100%;height:100%}
       </div>
       <button type="button" class="sharebtn no-tap" data-share data-i18n="shareBtn">📢 Share with Friends</button>
       <a class="ytlink" href="https://www.youtube.com/@twistlab.studio" target="_blank" rel="noopener noreferrer" data-i18n="ytLink">📺 Twist Lab YouTube</a>
+      <a class="tipbtn" target="_blank" rel="noopener noreferrer" hidden aria-hidden="true" data-i18n="tipBtn">☕ Buy the developer a coffee</a>
     </div>
   </div>
 
@@ -609,6 +624,7 @@ canvas#cv{position:absolute;inset:0;display:block;width:100%;height:100%}
       <div class="foot" data-i18n="foot">100% free-range meme cheese</div>
       <button type="button" class="sharebtn no-tap" data-share data-i18n="shareBtn">📢 Share with Friends</button>
       <a class="ytlink" href="https://www.youtube.com/@twistlab.studio" target="_blank" rel="noopener noreferrer" data-i18n="ytLink">📺 Twist Lab YouTube</a>
+      <a class="tipbtn" target="_blank" rel="noopener noreferrer" hidden aria-hidden="true" data-i18n="tipBtn">☕ Buy the developer a coffee</a>
     </div>
   </div>
 
@@ -705,6 +721,7 @@ const I18N = {
   "evBackHeroSub": "게이지를 다시 채워라",
   "ytLink": "📺 유튜브 채널 보기",
   "shareBtn": "📢 친구에게 공유하기",
+  "tipBtn": "☕ 개발자 커피 한 잔 사주기",
   "shareText": "🌍 월드 푸드 캣 워! {flag} {code}에 {score}점 보탰어요! 너네 나라도 덤벼봐 👇\n{url}",
   "shareCopied": "복사됐어요! 친구에게 붙여넣기만 하면 돼요",
   "shareFail": "주소를 직접 복사해 주세요: {url}",
@@ -871,6 +888,7 @@ const I18N = {
   "evBackHeroSub": "fill the gauge again",
   "ytLink": "📺 Twist Lab YouTube",
   "shareBtn": "📢 Share with Friends",
+  "tipBtn": "☕ Buy the developer a coffee",
   "shareText": "🌍 World Food Cat War! I scored {score} pts for {flag} {code}! Can your country beat us? Play now 👇\n{url}",
   "shareCopied": "Copied! Paste it to your friends",
   "shareFail": "Copy this link to share: {url}",
@@ -1037,6 +1055,7 @@ const I18N = {
   "evBackHeroSub": "またゲージを満たして",
   "ytLink": "📺 Twist Lab YouTube",
   "shareBtn": "📢 友達にシェア",
+  "tipBtn": "☕ 開発者にコーヒーを一杯おごる",
   "shareText": "🌍 ワールド・フード・キャット・ウォー！{flag} {code}に{score}点入れたよ！君の国も挑んでみて 👇\n{url}",
   "shareCopied": "コピーしました！友達に貼り付けてね",
   "shareFail": "このリンクをコピーしてね: {url}",
@@ -1203,6 +1222,7 @@ const I18N = {
   "evBackHeroSub": "再把能量槽填满",
   "ytLink": "📺 Twist Lab YouTube",
   "shareBtn": "📢 分享给朋友",
+  "tipBtn": "☕ 请开发者喝杯咖啡",
   "shareText": "🌍 世界美食猫大战！我给 {flag} {code} 加了 {score} 分！你的国家敢来挑战吗？快来玩 👇\n{url}",
   "shareCopied": "已复制！粘贴发给朋友吧",
   "shareFail": "请复制这个链接分享: {url}",
@@ -1369,6 +1389,7 @@ const I18N = {
   "evBackHeroSub": "llena la barra otra vez",
   "ytLink": "📺 Twist Lab YouTube",
   "shareBtn": "📢 Compartir con amigos",
+  "tipBtn": "☕ Invita al desarrollador a un café",
   "shareText": "🌍 ¡World Food Cat War! ¡Aporté {score} pts a {flag} {code}! ¿Tu país puede superarnos? ¡Juega ahora 👇\n{url}",
   "shareCopied": "¡Copiado! Pégalo para tus amigos",
   "shareFail": "Copia este enlace para compartir: {url}",
@@ -1535,6 +1556,7 @@ const I18N = {
   "evBackHeroSub": "remplis la jauge à nouveau",
   "ytLink": "📺 Twist Lab YouTube",
   "shareBtn": "📢 Partager avec des amis",
+  "tipBtn": "☕ Offrez un café au développeur",
   "shareText": "🌍 World Food Cat War ! J'ai marqué {score} pts pour {flag} {code} ! Ton pays peut-il nous battre ? Joue maintenant 👇\n{url}",
   "shareCopied": "Copié ! Colle-le à tes amis",
   "shareFail": "Copie ce lien pour partager : {url}",
@@ -1701,6 +1723,7 @@ const I18N = {
   "evBackHeroSub": "Fülle die Leiste erneut",
   "ytLink": "📺 Twist Lab YouTube",
   "shareBtn": "📢 Mit Freunden teilen",
+  "tipBtn": "☕ Spendier dem Entwickler einen Kaffee",
   "shareText": "🌍 World Food Cat War! Ich habe {score} Punkte für {flag} {code} gesammelt! Kann dein Land uns schlagen? Jetzt spielen 👇\n{url}",
   "shareCopied": "Kopiert! Einfach bei Freunden einfügen",
   "shareFail": "Kopiere diesen Link zum Teilen: {url}",
@@ -1867,6 +1890,7 @@ const I18N = {
   "evBackHeroSub": "encha a barra de novo",
   "ytLink": "📺 Twist Lab YouTube",
   "shareBtn": "📢 Compartilhar com amigos",
+  "tipBtn": "☕ Pague um café para o desenvolvedor",
   "shareText": "🌍 World Food Cat War! Marquei {score} pts para {flag} {code}! O seu país consegue nos vencer? Jogue agora 👇\n{url}",
   "shareCopied": "Copiado! Cole para os amigos",
   "shareFail": "Copie este link para compartilhar: {url}",
@@ -2016,6 +2040,27 @@ function updateYtLink() {
   const url = String(country || '').toUpperCase() === 'KR' ? YT_CHANNEL_KR : YT_CHANNEL_GLOBAL;
   document.querySelectorAll('a.ytlink').forEach(a => { if (a.getAttribute('href') !== url) a.setAttribute('href', url); });
 }
+/* ---------------- tip / support ---------------- */
+const TIP_URL_KR = 'https://qr.kakaopay.com/FFL1INbg7';
+/* 해외(비-KR) 후원 링크(Buy Me a Coffee / Ko-fi 등)가 정해지면 여기에 URL만 넣으면 해외 국가에서도 버튼이 자동으로 켜집니다. 비워 두면 해외 국가에서는 버튼이 숨겨집니다. */
+const TIP_URL_GLOBAL = '';
+function tipUrlFor(code) {
+  return String(code || '').toUpperCase() === 'KR' ? TIP_URL_KR : TIP_URL_GLOBAL;
+}
+function updateTipLinks() {
+  const url = tipUrlFor(country);
+  document.querySelectorAll('a.tipbtn').forEach(a => {
+    if (url) {
+      if (a.getAttribute('href') !== url) a.setAttribute('href', url);
+      a.hidden = false;
+      a.removeAttribute('aria-hidden');
+    } else {
+      a.removeAttribute('href');
+      a.hidden = true;
+      a.setAttribute('aria-hidden', 'true');
+    }
+  });
+}
 function applyLanguage(lang) {
   if (!I18N[lang]) lang = 'en';
   currentLang = lang;
@@ -2040,6 +2085,7 @@ function applyLanguage(lang) {
   $('nextRank').textContent = nx ? tf('nextRankFmt', { n: nx.min - sc, rank: rankName(nx) }) : t('maxed');
   paintBoards();
   updateYtLink();
+  updateTipLinks();
 }
 
 
@@ -6271,6 +6317,7 @@ function setCountry(code, push) {
   const lang = langOfCountry(code);
   if (lang !== currentLang || push) applyLanguage(lang);
   updateYtLink();
+  updateTipLinks();
   paintBoards();
   if (push) {
     lsSet(KEY_CC, code);
