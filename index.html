@@ -5508,7 +5508,7 @@ const G = {
   gauge: 0, transT: 0, transForm: 'zilla', nextForm: 0, wasGround: true,
   eventClock: 0, spawnT: 0, itemT: 0, rainSpawnT: 0, lastEvent: '',
   deadT: 0, overShown: false, shake: 0, flash: 0,
-  revivedThisRun: false, reviveT: 0, reviveStage: '', submitted: 0
+  revivedThisRun: false, reviveT: 0, reviveEnd: 0, reviveStage: '', submitted: 0
 };
 
 const OBSD = {
@@ -5680,7 +5680,7 @@ function resetRun() {
   G.gauge = 0; G.transT = 0; G.transForm = 'zilla'; G.nextForm = Math.random() < 0.5 ? 0 : 1; G.wasGround = true;
   G.eventClock = 0; G.spawnT = 0.9; G.itemT = 1.7; G.rainSpawnT = 0; G.lastEvent = '';
   G.deadT = 0; G.overShown = false; G.shake = 0; G.flash = 0;
-  G.revivedThisRun = false; G.reviveT = 0; G.reviveStage = ''; G.submitted = 0;
+  G.revivedThisRun = false; G.reviveT = 0; G.reviveEnd = 0; G.reviveStage = ''; G.submitted = 0;
   app.dataset.flip = '0';
   cat.x = catHomeX; cat.y = floorY - CAT_HH; cat.vy = 0; cat.onGround = true; cat.jumps = 0;
   renderBuffUI(); renderGauge();
@@ -5891,13 +5891,14 @@ function paintReviveCountdown(stage) {
 function startRevive() {
   if (G.phase !== 'dead' || G.revivedThisRun || G.reviveT > 0) return;
   G.reviveT = REVIVE_COUNTDOWN;
+  G.reviveEnd = Date.now() + REVIVE_COUNTDOWN * 1000;
   G.reviveStage = '3';
   paintReviveCountdown('3');
   try { ensureAudio(); sfx.tick(); } catch (e) { }
 }
 function doRevive() {
   if (G.phase !== 'dead') return;
-  G.reviveT = 0; G.reviveStage = '';
+  G.reviveT = 0; G.reviveEnd = 0; G.reviveStage = '';
   G.revivedThisRun = true;
   G.phase = 'play';
   app.dataset.phase = 'play';
@@ -5935,7 +5936,7 @@ function update(dt) {
       renderReviveUI();
     }
     if (G.reviveT > 0) {
-      G.reviveT = Math.max(0, G.reviveT - dt);
+      G.reviveT = Math.max(0, (G.reviveEnd - Date.now()) / 1000);
       const stage = G.reviveT > 0.6 ? String(Math.ceil(G.reviveT - 0.6)) : 'go';
       if (stage !== G.reviveStage) {
         G.reviveStage = stage;
