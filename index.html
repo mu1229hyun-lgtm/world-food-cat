@@ -944,7 +944,7 @@ const I18N = {
   "transSub1": "8초 — 눈앞의 장애물 전부 분쇄",
   "evBackHeroMain": "원래 모습으로 😌",
   "evBackHeroSub": "게이지를 다시 채워라",
-  "ytLink": "📺 유튜브 채널 보기",
+  "ytLink": "📺 Twist Lab 유튜브 구독",
   "shareBtn": "📢 친구에게 공유하기",
   "shareText": "🌍 월드 푸드 캣 워! {flag} {code}에 {score}점 보탰어요! 너네 나라도 덤벼봐 👇\n{url}",
   "shareCopied": "복사됐어요! 친구에게 붙여넣기만 하면 돼요",
@@ -2297,10 +2297,9 @@ function localizeRankName(name) {
 }
 function buffLabel(kind) { return t('buff_' + kind); }
 function quoteText(i) { const n = 12; return t('q' + (((i | 0) % n) + n) % n); }
-const YT_CHANNEL_KR = 'https://www.youtube.com/@minukhyun1788';
-const YT_CHANNEL_GLOBAL = 'https://www.youtube.com/@twistlab.studio';
+const YT_CHANNEL = 'https://www.youtube.com/@twistlab.studio';
 function updateYtLink() {
-  const url = String(country || '').toUpperCase() === 'KR' ? YT_CHANNEL_KR : YT_CHANNEL_GLOBAL;
+  const url = YT_CHANNEL;
   document.querySelectorAll('a.ytlink').forEach(a => { if (a.getAttribute('href') !== url) a.setAttribute('href', url); });
   paintReviveHref();
 }
@@ -6076,8 +6075,7 @@ function die() {
 const REVIVE_COUNTDOWN = 3.6;   /* 3 · 2 · 1 · REVIVING! */
 const REVIVE_SHIELD = 2.5;      /* seconds of invincibility after the revive */
 function subscribeUrl() {
-  const base = String(country || '').toUpperCase() === 'KR' ? YT_CHANNEL_KR : YT_CHANNEL_GLOBAL;
-  return base + '?sub_confirmation=1';
+  return YT_CHANNEL + '?sub_confirmation=1';
 }
 function paintReviveHref() {
   const btn = $('reviveBtn');
