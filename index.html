@@ -4458,6 +4458,1786 @@ function drawFork(g, w, h) {
   g.beginPath(); g.moveTo(-hw + 1, -hh + h * 0.55); g.lineTo(hw - 1, -hh + h * 0.55); g.stroke();
 }
 
+/* ---------- per-country hazard art ---------- */
+function obRR(g, x, y, w, h, r, col) { rr(g, x, y, w, h, r); g.fillStyle = col; g.fill(); }
+function obEl(g, x, y, rx, ry, rot, col) { g.beginPath(); g.ellipse(x, y, Math.abs(rx), Math.abs(ry), rot || 0, 0, TAU); g.fillStyle = col; g.fill(); }
+function obSt(g, x1, y1, x2, y2, col, lw) { g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.strokeStyle = col; g.lineWidth = lw || 2; g.lineCap = 'round'; g.stroke(); }
+function obPath(g, pts, col) {
+  g.beginPath();
+  for (let i = 0; i < pts.length; i += 2) { if (i === 0) g.moveTo(pts[0], pts[1]); else g.lineTo(pts[i], pts[i + 1]); }
+  g.closePath(); g.fillStyle = col; g.fill();
+}
+function obGrad(g, x1, y1, x2, y2, stops) {
+  const q = g.createLinearGradient(x1, y1, x2, y2);
+  for (let i = 0; i < stops.length; i++) q.addColorStop(stops[i][0], stops[i][1]);
+  return q;
+}
+function obRad(g, x, y, r1, r2, a, b) {
+  const q = g.createRadialGradient(x, y, r1, x, y, r2);
+  q.addColorStop(0, a); q.addColorStop(1, b); return q;
+}
+function obInk(g, lw, col) { g.strokeStyle = col || 'rgba(10,6,16,.5)'; g.lineWidth = lw || 1.6; g.stroke(); }
+function obSteam(g, y, sp, col) {
+  g.strokeStyle = col || 'rgba(255,255,255,.5)'; g.lineWidth = 1.8; g.lineCap = 'round';
+  for (let i = -1; i <= 1; i++) {
+    const x = i * sp;
+    g.beginPath(); g.moveTo(x, y);
+    g.quadraticCurveTo(x + 4, y - 6, x, y - 11);
+    g.stroke();
+  }
+}
+
+/* ================= KR ================= */
+function drawKRtteok(g, w, h) {
+  const hw = w / 2, hh = h / 2;
+  obSt(g, hw * 0.88, hh - 8, hw + 8, hh - 13, '#6f6f7e', 4);
+  obEl(g, 0, hh - 3, hw, 6, 0, '#1d1d25');
+  obEl(g, 0, hh - 7, hw * 0.97, 6, 0, '#54545f');
+  obEl(g, 0, hh - 9, hw * 0.82, 6.2, 0, '#c8231c');
+  obEl(g, -hw * 0.18, hh - 11, hw * 0.42, 3, 0, '#f05024');
+  [[-hw * 0.46, hh - 15, -0.22], [-hw * 0.04, hh - 18, 0.16], [hw * 0.38, hh - 14, -0.1]].forEach(function (c) {
+    g.save(); g.translate(c[0], c[1]); g.rotate(c[2]);
+    obRR(g, -8.5, -5, 17, 10, 5, '#fdf4e6');
+    obRR(g, -7.5, -4, 15, 3.6, 1.8, '#fffdf8');
+    g.restore();
+  });
+  obEl(g, -hw * 0.28, hh - 12, 2.2, 1.4, 0, '#ffb199');
+  obEl(g, hw * 0.26, hh - 11, 1.8, 1.2, 0, '#ffcdb8');
+  obSteam(g, -hh + 8, 9, 'rgba(255,220,200,.42)');
+}
+
+function drawKRpigeon(g, w, h) {
+  const hh = h / 2, hw = w / 2;
+  obPath(g, [10, -1, hw - 1, -5, hw - 3, 4, 8, 6], '#a9b3c1');
+  obEl(g, 0, 2, 15, 9.5, 0, obGrad(g, 0, -6, 0, 11, [[0, '#d7dee7'], [1, '#a8b2bf']]));
+  obEl(g, -5, -1, 6, 5, 0, 'rgba(120,205,225,.5)');
+  obEl(g, -2, 0, 10, 4.2, -0.4, '#e6ecf3');
+  obEl(g, -10, -6, 7, 7, 0, '#dbe2ea');
+  obEl(g, -12, -8, 1.7, 1.7, 0, '#20242c');
+  obPath(g, [-16, -7, -hw - 2, -4.5, -16, -2.5], '#f2a63c');
+  obSt(g, -3, 10, -4, 15, '#e08a3c', 1.8);
+  obSt(g, 4, 10, 5, 15, '#e08a3c', 1.8);
+}
+
+function drawKRgate(g, w, h) {
+  const hw = w / 2, hh = h / 2;
+  obRR(g, -hw, hh - 8, w, 8, 3, '#b9c0c9');
+  obRR(g, -hw + 3, hh - 6, w - 6, 4, 2, '#e6ebf1');
+  obRR(g, -hw + 4, -hh + 4, w * 0.52, h * 0.74, 4, obGrad(g, 0, -hh, 0, hh, [[0, '#f2f5f9'], [1, '#a7b1bd']]));
+  obRR(g, -hw + 8, -hh + 9, w * 0.52 - 9, h * 0.24, 2, '#13212c');
+  obRR(g, -hw + 10, -hh + 11, w * 0.52 - 13, h * 0.07, 1.5, '#3ef2ff');
+  obRR(g, -hw + 8, hh - 19, w * 0.22, 9, 2, '#2a3038');
+  obEl(g, -hw + 8 + w * 0.11, hh - 14.5, 3, 3, 0, '#ffc72c');
+  const ax = hw * 0.16, ay = hh - 15;
+  obEl(g, ax, ay, 3.4, 3.4, 0, '#9aa4b2');
+  for (let i = 0; i < 3; i++) {
+    const a = -0.5 + i * 2.1;
+    obSt(g, ax, ay, ax + Math.cos(a) * (hw - ax - 1), ay + Math.sin(a) * 13, '#8f99a6', 3.4);
+  }
+  obRR(g, -hw + 1, hh - 4, w - 2, 5, 2, '#ffc72c');
+}
+
+function drawKRscooter(g, w, h) {
+  const hw = w / 2, hh = h / 2;
+  obEl(g, -hw + 13, hh - 5, 6.4, 6.4, 0, '#1d2026');
+  obEl(g, hw - 15, hh - 5, 6.4, 6.4, 0, '#1d2026');
+  obEl(g, -hw + 13, hh - 5, 2.6, 2.6, 0, '#c9d2dc');
+  obEl(g, hw - 15, hh - 5, 2.6, 2.6, 0, '#c9d2dc');
+  obSt(g, hw - 15, hh - 12, hw - 22, -hh + 10, '#2f6fd0', 6);
+  obSt(g, hw - 15, hh - 12, -hw + 12, hh - 12, '#2f6fd0', 5);
+  obRR(g, -hw + 8, hh - 16, 26, 8, 4, '#e8ecf2');
+  obRR(g, -hw + 22, hh - 19, 20, 9, 4, '#5a3f2a');
+  obRR(g, hw - 28, -hh + 7, 13, 20, 5, '#2f6fd0');
+  obRR(g, hw - 27, -hh + 9, 10, 8, 3, '#cfe8f5');
+  obSt(g, hw - 22, -hh + 6, hw - 6, -hh + 12, '#8d95a1', 3);
+  obEl(g, hw - 5, -hh + 12, 3, 2.2, 0, '#ffd76b');
+  obRR(g, -hw + 1, -hh + 2, 22, 17, 4, obGrad(g, 0, -hh, 0, -hh + 19, [[0, '#7ffbff'], [1, '#20c8e0']]));
+  obRR(g, -hw + 4, -hh + 5, 16, 5, 2, '#d8feff');
+  obRR(g, -hw + 4, hh - 22, 12, 7, 2, '#c8231c');
+}
+
+/* ================= US ================= */
+function drawUStaxi(g, w, h) {
+  const hw = w / 2, hh = h / 2;
+  obRR(g, -hw + 1, -2, w - 2, hh + 1, 6, obGrad(g, 0, -4, 0, hh, [[0, '#ffe14d'], [1, '#efa800']]));
+  obRR(g, -hw + 15, -hh + 3, w - 36, 15, 6, '#ffd93b');
+  obRR(g, -hw + 18, -hh + 6, 13, 10, 2, '#1d2b3a');
+  obRR(g, -hw + 34, -hh + 6, 13, 10, 2, '#1d2b3a');
+  for (let i = 0; i < 4; i++) {
+    obRR(g, -hw + 6 + i * 7, 2, 6, 5, 1, i % 2 ? '#20242c' : '#fff4da');
+  }
+  obRR(g, -hw + 34, 2, 6, 5, 1, '#fff4da');
+  obEl(g, -hw + 13, hh - 2, 6.5, 6.5, 0, '#1a1d23');
+  obEl(g, hw - 14, hh - 2, 6.5, 6.5, 0, '#1a1d23');
+  obEl(g, hw - 5, 3, 3, 3, 0, '#fff3b0');
+  obEl(g, -hw + 4, 3, 3, 3, 0, '#ff5d5d');
+  obRR(g, -5, -hh - 5, 16, 8, 3, '#fff6c8');
+  obRR(g, 0, -hh - 3, 7, 4, 1, '#20242c');
+}
+
+function drawUShydrant(g, w, h) {
+  const hw = w / 2, hh = h / 2;
+  obRR(g, -hw + 1, hh - 7, w - 2, 7, 2, '#8f1b22');
+  obRR(g, -8.5, -hh + 9, 17, h - 15, 5, obGrad(g, -9, 0, 9, 0, [[0, '#ff8172'], [0.42, '#e63946'], [1, '#a01d24']]));
+  obEl(g, 0, -hh + 9, 8.5, 6.5, 0, '#e63946');
+  obEl(g, -2.5, -hh + 7.5, 3, 2, 0, '#ff9a8a');
+  obRR(g, -hw + 2, -6, 7, 10, 3, '#c62a33');
+  obRR(g, hw - 9, -6, 7, 10, 3, '#c62a33');
+  obEl(g, 0, 2, 5.2, 5.2, 0, '#c62a33');
+  obEl(g, 0, 2, 2.6, 2.6, 0, '#9d1c24');
+  obRR(g, -10, hh - 19, 20, 4, 2, '#b3242c');
+  obEl(g, -4, hh - 24, 1.4, 1.4, 0, '#ffd0c6');
+}
+
+function drawUShotdog(g, w, h) {
+  const hw = w / 2, hh = h / 2;
+  obRR(g, -hw + 3, 0, w - 6, hh - 2, 5, obGrad(g, 0, 0, 0, hh, [[0, '#f6f8fb'], [1, '#bfc8d2']]));
+  obRR(g, -hw + 3, 6, w - 6, 6, 0, '#e63946');
+  obEl(g, -hw + 14, hh - 2, 6, 6, 0, '#22252c');
+  obEl(g, hw - 15, hh - 2, 6, 6, 0, '#22252c');
+  obRR(g, -hw + 2, -9, w - 4, 9, 3, '#8f99a6');
+  obRR(g, -21, -20, 42, 12, 6, '#f0b26b');
+  obRR(g, -17, -19, 34, 6, 3, '#c9803c');
+  for (let i = -1; i <= 1; i++) obSt(g, i * 8 - 3, -22, i * 8 + 2, -17, '#ffe14d', 2);
+  obRR(g, hw - 27, -hh + 2, 24, 13, 3, '#ffc72c');
+  obEl(g, hw - 15, -hh + 8, 6, 3.4, 0, '#c8231c');
+  obSt(g, hw - 26, -hh + 3, hw - 24, -hh - 4, '#8f99a6', 2);
+}
+
+function drawUSdonut(g, w, h) {
+  const hh = h / 2;
+  const rows = [[hh - 8, '#f4a6c0', '#ffd9e5'], [0, '#8b5a2b', '#e0a05a'], [-hh + 8, '#f6d365', '#fff3c4']];
+  rows.forEach(function (r, ri) {
+    obEl(g, 0, r[0] + 3, 20, 8, 0, '#b07840');
+    obEl(g, 0, r[0], 20, 8, 0, r[2]);
+    obEl(g, 0, r[0], 20, 8, 0, r[1]);
+    obEl(g, 0, r[0] - 2, 17, 5, 0, r[2]);
+    obEl(g, 0, r[0], 6, 3, 0, '#1a0f14');
+    obEl(g, 0, r[0] + 1, 6, 2.4, 0, 'rgba(255,255,255,.12)');
+    const cols = ['#fff4da', '#3ef2ff', '#e0362c'];
+    for (let i = 0; i < 4; i++) {
+      const a = ri * 1.1 + i * 1.7;
+      obSt(g, Math.cos(a) * 11, r[0] + Math.sin(a) * 4 - 2, Math.cos(a) * 14, r[0] + Math.sin(a) * 5 - 2, cols[i % 3], 1.8);
+    }
+  });
+}
+
+function drawUSdrone(g, w, h) {
+  const hh = h / 2, hw = w / 2;
+  obSt(g, -hw + 8, -4, hw - 8, -4, '#6e7885', 3);
+  obSt(g, -hw + 8, 4, hw - 8, 4, '#6e7885', 3);
+  [-1, 1].forEach(function (sx) {
+    [-4, 4].forEach(function (sy) {
+      const rx = sx * (hw - 8), ry = sy;
+      obEl(g, rx, ry - 3, 8, 2, 0, 'rgba(230,245,255,.85)');
+      obEl(g, rx, ry - 3, 8, 2, 0.5, 'rgba(230,245,255,.5)');
+      obEl(g, rx, ry, 2, 2, 0, '#3a4048');
+    });
+  });
+  obRR(g, -11, -8, 22, 14, 5, '#2e3945');
+  obRR(g, -8, -5, 16, 6, 3, '#3ef2ff');
+  obRR(g, -9, 6, 18, 9, 2, '#e8b877');
+  obRR(g, -7, 8, 14, 3, 1, '#c9803c');
+  obEl(g, 9, -6, 1.8, 1.8, 0, '#ff4b3a');
+}
+
+/* ================= JP ================= */
+function drawJPshinkansen(g, w, h) {
+  const hw = w / 2, hh = h / 2;
+  obRR(g, -hw + 24, -hh, w - 26, h, 9, obGrad(g, 0, -hh, 0, hh, [[0, '#ffffff'], [0.55, '#eaf0f6'], [1, '#bcc7d4']]));
+  obPath(g, [-hw, 1, -hw + 26, -hh + 1, -hw + 26, hh - 1], '#f4f9fd');
+  obRR(g, -hw + 26, -3, w - 30, 6, 3, '#2b5fd9');
+  obRR(g, -hw + 24, hh - 4, w - 28, 4, 2, '#2b5fd9');
+  for (let i = 0; i < 5; i++) obRR(g, -hw + 32 + i * 11, -hh + 5, 8, 7, 2, '#2a3b4d');
+  obPath(g, [-hw + 4, -2, -hw + 12, -hh + 6, -hw + 14, -1], '#2a3b4d');
+  obRR(g, -hw + 30, hh - 9, 10, 8, 2, '#2a3b4d');
+  obEl(g, -6, hh - 2, 5, 5, 0, '#5c6672');
+  obEl(g, hw - 16, hh - 2, 5, 5, 0, '#5c6672');
+}
+
+function drawJPtakoyaki(g, w, h) {
+  const hw = w / 2, hh = h / 2;
+  obSt(g, hw - 4, hh - 8, hw + 8, hh - 11, '#2a2a32', 4);
+  obEl(g, 0, hh - 4, hw - 2, 6.5, 0, '#25252d');
+  obEl(g, 0, hh - 8, hw - 2, 7, 0, obGrad(g, 0, hh - 15, 0, hh, [[0, '#5a5a68'], [1, '#33333f']]));
+  obEl(g, 0, hh - 9, hw - 5, 5.6, 0, '#22222b');
+  [[-15, hh - 13], [0, hh - 15], [15, hh - 13]].forEach(function (c) {
+    obEl(g, c[0], c[1], 7, 6.6, 0, '#c9843f');
+    obEl(g, c[0] - 1, c[1] - 1.6, 5, 3.8, 0, '#e8a45c');
+    obEl(g, c[0], c[1] - 3, 4.8, 2.8, 0, '#5a3018');
+    obSt(g, c[0] - 4, c[1] - 4, c[0] + 4, c[1] - 1.4, '#fdf6e8', 1.6);
+    obEl(g, c[0] + 2, c[1] + 2, 1.4, 1, 0, '#4f9b3f');
+  });
+  obSteam(g, -hh + 12, 11, 'rgba(255,255,255,.4)');
+}
+
+function drawJPsumo(g, w, h) {
+  const hh = h / 2, hw = w / 2;
+  obRR(g, -18, hh - 15, 13, 15, 5, '#e8b088');
+  obRR(g, 5, hh - 15, 13, 15, 5, '#e0a67c');
+  obEl(g, 0, hh - 21, 21, 19, 0, obGrad(g, -20, -hh, 20, hh, [[0, '#ffe0c6'], [1, '#d99b70']]));
+  obEl(g, -9, hh - 24, 8, 9, 0, 'rgba(255,240,225,.55)');
+  obRR(g, -20, hh - 15, 40, 13, 5, obGrad(g, 0, hh - 15, 0, hh - 2, [[0, '#3f4c8f'], [1, '#20295c']]));
+  obRR(g, -20, hh - 15, 40, 3, 1.5, '#6f7dc0');
+  for (let i = -2; i <= 2; i++) obSt(g, i * 4, hh - 3, i * 4.6, hh + 1, '#dfe6f5', 1.6);
+  obRR(g, -4, hh - 14, 8, 12, 2, '#f2f5fb');
+  obEl(g, -12, -hh + 20, 6, 5, 0, '#f6cfae');
+  obRR(g, -hw + 3, hh - 33, 9, 16, 4.5, '#f6cfae');
+  obRR(g, hw - 12, hh - 33, 9, 16, 4.5, '#f6cfae');
+  obEl(g, -hw + 7, hh - 17, 4, 4, 0, '#f6cfae');
+  obEl(g, hw - 7, hh - 17, 4, 4, 0, '#f6cfae');
+  obEl(g, 0, -hh + 10, 9.5, 9.5, 0, '#f6cfae');
+  obRR(g, -4.5, -hh + 1, 9, 6, 3, '#20242c');
+  obEl(g, -3.6, -hh + 10, 1.5, 1.8, 0, '#20242c');
+  obEl(g, 3.6, -hh + 10, 1.5, 1.8, 0, '#20242c');
+  obSt(g, -6.6, -hh + 6, -2, -hh + 5.6, '#20242c', 1.3);
+  obSt(g, 2, -hh + 5.6, 6.6, -hh + 6, '#20242c', 1.3);
+  obSt(g, -2.6, -hh + 14, 2.6, -hh + 14, '#b0705c', 1.3);
+}
+
+function drawJPtorii(g, w, h) {
+  const hw = w / 2, hh = h / 2;
+  const red = '#e0362c', dark = '#b8291f';
+  obRR(g, -hw + 4, hh - 8, 16, 8, 3, '#8f99a6');
+  obRR(g, hw - 20, hh - 8, 16, 8, 3, '#8f99a6');
+  obRR(g, -hw + 8, -hh + 12, 9, h - 18, 2, obGrad(g, -hw + 8, 0, -hw + 17, 0, [[0, '#ff6b52'], [1, dark]]));
+  obRR(g, hw - 17, -hh + 12, 9, h - 18, 2, obGrad(g, hw - 17, 0, hw - 8, 0, [[0, dark], [1, '#ff6b52']]));
+  obPath(g, [-hw, -hh + 7, -hw + 7, -hh + 2, hw - 7, -hh + 2, hw, -hh + 7, hw, -hh + 13, -hw, -hh + 13], dark);
+  obRR(g, -hw + 2, -hh + 14, w - 4, 6, 2, red);
+  obRR(g, -8, -hh + 13, 16, 12, 2, '#f7e6b0');
+  obRR(g, -5, -hh + 16, 10, 6, 1, '#2a2028');
+}
+
+function drawJPshuriken(g, w, h) {
+  const hw = w / 2, hh = h / 2;
+  obPath(g, [0, -hh, 5.5, -5.5, hw, 0, 5.5, 5.5, 0, hh, -5.5, 5.5, -hw, 0, -5.5, -5.5], '#22262f');
+  obPath(g, [0, -hh + 2, 4, -4.5, 0, 0], 'rgba(190,205,225,.75)');
+  obEl(g, 0, 0, 4.2, 4.2, 0, '#8c96a4');
+  obEl(g, 0, 0, 1.8, 1.8, 0, '#20242c');
+  obSt(g, hw * 0.7, -2, hw + 9, -2, 'rgba(200,220,240,.35)', 2);
+  obSt(g, hw * 0.6, 4, hw + 5, 4, 'rgba(200,220,240,.25)', 2);
+}
+
+/* ================= CN ================= */
+function drawCNpanda(g, w, h) {
+  const hh = h / 2, hw = w / 2;
+  obRR(g, -20, hh - 12, 11, 12, 4, '#20242c');
+  obRR(g, 9, hh - 12, 11, 12, 4, '#20242c');
+  obEl(g, 0, hh - 14, 18, 16, 0, obGrad(g, -16, -hh, 16, hh, [[0, '#ffffff'], [1, '#dfe5ec']]));
+  obEl(g, -13, -hh + 3, 5.6, 5.6, 0, '#20242c');
+  obEl(g, 13, -hh + 3, 5.6, 5.6, 0, '#20242c');
+  obEl(g, 0, -hh + 14, 15, 14, 0, '#ffffff');
+  obEl(g, -6, -hh + 13, 5, 6, 0.3, '#20242c');
+  obEl(g, 6, -hh + 13, 5, 6, -0.3, '#20242c');
+  obEl(g, -6.4, -hh + 13, 1.7, 1.9, 0, '#ffffff');
+  obEl(g, 6.4, -hh + 13, 1.7, 1.9, 0, '#ffffff');
+  obEl(g, 0, -hh + 19, 2.2, 1.5, 0, '#20242c');
+  obSt(g, 0, -hh + 20, 0, -hh + 22, '#20242c', 1.2);
+  obSt(g, 20, hh - 4, 24, -hh + 18, '#4f9b3f', 3.2);
+  obEl(g, 24, -hh + 16, 4, 2.4, -0.7, '#6fbf55');
+}
+
+function drawCNdumpling(g, w, h) {
+  const hw = w / 2, hh = h / 2;
+  obEl(g, 0, hh - 3, hw, 6, 0, '#a87a3f');
+  obRR(g, -hw + 1, hh - 16, w - 2, 13, 4, obGrad(g, 0, hh - 16, 0, hh, [[0, '#e8c288'], [1, '#c99a5b']]));
+  obRR(g, -hw, hh - 19, w, 5, 2, '#b9843f');
+  for (let i = 1; i < 6; i++) obSt(g, -hw + i * (w / 6), hh - 4, -hw + i * (w / 6) + 3, hh - 14, 'rgba(120,80,30,.3)', 1.4);
+  [[-16, -3], [0, -5], [16, -3]].forEach(function (c) {
+    obEl(g, c[0], c[1], 7, 6, 0, '#fdf3e3');
+    obEl(g, c[0], c[1] - 2, 5, 3.4, 0, '#fffdf6');
+    for (let i = -1; i <= 1; i++) obSt(g, c[0] + i * 3, c[1] - 5, c[0] + i * 2, c[1] - 2, 'rgba(200,180,150,.8)', 1.1);
+  });
+  obSteam(g, -hh + 10, 12, 'rgba(255,255,255,.42)');
+}
+
+function drawCNlantern(g, w, h) {
+  const hh = h / 2, hw = w / 2;
+  obSt(g, 0, -hh, 0, -hh + 6, '#f0c05a', 2);
+  obRR(g, -7, -hh, 14, 5, 2, '#f0c05a');
+  obEl(g, 0, -2, 17, 16, 0, obGrad(g, -17, 0, 17, 0, [[0, '#8f1b12'], [0.38, '#ff4b3a'], [0.7, '#e02a1e'], [1, '#8f1b12']]));
+  obEl(g, -6, -4, 4.5, 11, 0, 'rgba(255,220,180,.22)');
+  for (let i = -1; i <= 1; i++) {
+    g.beginPath(); g.ellipse(0, -2, Math.abs(i) * 8 + 3, 15.6, 0, 0, TAU);
+    g.strokeStyle = 'rgba(240,192,90,.55)'; g.lineWidth = 1.2; g.stroke();
+  }
+  obRR(g, -16, -3, 32, 3, 1.5, 'rgba(240,192,90,.85)');
+  obRR(g, -7, 13, 14, 5, 2, '#f0c05a');
+  obSt(g, 0, 18, 0, 22, '#f0c05a', 2);
+  obEl(g, 0, 22, 3, 4, 0, '#e0362c');
+}
+
+function drawCNrickshaw(g, w, h) {
+  const hw = w / 2, hh = h / 2;
+  obEl(g, 8, hh - 3, 10, 10, 0, '#3a2a1e');
+  obEl(g, 8, hh - 3, 6, 6, 0, '#e8c05a');
+  g.beginPath(); g.arc(8, hh - 3, 3, 0, TAU); g.fillStyle = '#3a2a1e'; g.fill();
+  obRR(g, -hw + 2, 0, 6, 22, 3, '#8b6a3f');
+  obSt(g, -hw + 2, 2, -hw + 12, 12, '#8b6a3f', 4);
+  obRR(g, -18, -2, 34, 13, 6, '#c94f3d');
+  obRR(g, -16, 0, 30, 4, 2, '#e06a52');
+  obPath(g, [-hw + 4, -hh + 2, 22, -hh + 2, 18, 2, -hw + 8, 2], '#2f7fbf');
+  obRR(g, -hw + 4, 0, 30, 4, 2, '#3f9fd8');
+  obSt(g, -hw + 6, -hh + 3, -hw + 6, 0, '#8b6a3f', 2.4);
+  obSt(g, 20, -hh + 3, 20, 0, '#8b6a3f', 2.4);
+}
+
+function drawCNwall(g, w, h) {
+  const hw = w / 2, hh = h / 2;
+  obRR(g, -hw, hh - 22, w, 22, 2, obGrad(g, 0, hh - 22, 0, hh, [[0, '#cfc7b6'], [1, '#a89f8d']]));
+  for (let i = 0; i < 4; i++) obRR(g, -hw + 2 + i * 15, hh - 32, 10, 12, 1.5, '#c4bcaa');
+  for (let r = 0; r < 3; r++) {
+    for (let c = 0; c < 4; c++) {
+      const off = r % 2 ? 7 : 0;
+      g.beginPath(); g.rect(-hw + off + c * 15, hh - 20 + r * 7, 13, 5);
+      g.strokeStyle = 'rgba(90,80,66,.4)'; g.lineWidth = 1; g.stroke();
+    }
+  }
+  obEl(g, -hw + 6, hh - 4, 8, 3, 0, 'rgba(90,140,70,.55)');
+  obEl(g, hw - 8, hh - 3, 10, 3, 0, 'rgba(90,140,70,.45)');
+  obRR(g, -hw, hh - 24, w, 3, 1, '#e0d8c6');
+}
+
+/* ================= TW ================= */
+function drawTWbubbletea(g, w, h) {
+  const hw = w / 2, hh = h / 2;
+  obPath(g, [-hw + 4, -hh + 6, hw - 4, -hh + 6, hw - 9, hh - 3, -hw + 9, hh - 3], 'rgba(250,246,236,.95)');
+  obPath(g, [-hw + 6, -hh + 9, hw - 6, -hh + 9, hw - 11, hh - 5, -hw + 11, hh - 5], '#d8b98a');
+  obPath(g, [-hw + 6, -hh + 9, hw - 6, -hh + 9, hw - 8, -hh + 20, -hw + 8, -hh + 20], '#f2e3c8');
+  for (let r = 0; r < 2; r++) {
+    for (let c = 0; c < 3; c++) {
+      obEl(g, -6 + c * 6 - r * 3, hh - 8 - r * 6, 3.2, 3.2, 0, '#2a1a12');
+      obEl(g, -6.6 + c * 6 - r * 3, hh - 9 - r * 6, 1.2, 1.2, 0, 'rgba(140,110,90,.7)');
+    }
+  }
+  obRR(g, -hw + 2, -hh + 2, w - 4, 7, 3, '#eef2f7');
+  obRR(g, -hw + 3, -hh + 7, w - 6, 2.5, 1, 'rgba(120,140,160,.35)');
+  obSt(g, 4, -hh - 1, 9, -2, '#ff6b9d', 4.4);
+  obEl(g, -hw + 8, -hh + 16, 2.4, 5, 0, 'rgba(255,255,255,.5)');
+}
+
+function drawTWscooter(g, w, h) {
+  const hw = w / 2, hh = h / 2;
+  obEl(g, -hw + 12, hh - 4, 5.6, 5.6, 0, '#20242c');
+  obEl(g, hw - 13, hh - 4, 5.6, 5.6, 0, '#20242c');
+  obEl(g, -hw + 12, hh - 4, 2.2, 2.2, 0, '#c9d2dc');
+  obEl(g, hw - 13, hh - 4, 2.2, 2.2, 0, '#c9d2dc');
+  obRR(g, -hw + 4, hh - 15, 32, 10, 4, '#f7fbff');
+  obRR(g, hw - 21, -hh + 8, 14, 24, 6, '#3fbf8f');
+  obEl(g, -hw + 13, -hh + 12, 8, 6.5, 0, '#2f6fd0');
+  obEl(g, -hw + 13, -hh + 12, 5.4, 4.4, 0, '#8fd8ff');
+  obRR(g, -hw + 22, -hh + 14, 9, 14, 3, '#e8c05a');
+  obSt(g, hw - 15, -hh + 10, hw - 5, -hh + 18, '#8d95a1', 3);
+  obRR(g, -hw + 2, -hh + 2, 12, 8, 3, '#e0362c');
+}
+
+function drawTWskewer(g, w, h) {
+  const hh = h / 2;
+  obSt(g, 0, -hh, 0, hh, '#d8b98a', 3);
+  [[-13, -0.12], [0, 0.1], [13, -0.08]].forEach(function (c, i) {
+    obEl(g, 0, c[0], 6.8, 6.8, 0, '#c9843f');
+    obEl(g, -1, c[0] - 1.6, 5.2, 4, 0, '#e8a45c');
+    obEl(g, 0, c[0] - 2.6, 4.6, 2.4, 0, 'rgba(90,48,24,.85)');
+    obEl(g, 1.6, c[0] + 2, 1.6, 1.2, 0, '#fdf6e8');
+  });
+  obSteam(g, -hh + 9, 7, 'rgba(255,255,255,.36)');
+}
+
+function drawTWlantern(g, w, h) {
+  const hw = w / 2, hh = h / 2;
+  obEl(g, 0, 2, 17, 18, 0, obRad(g, 0, 0, 3, 19, 'rgba(255,240,190,.95)', 'rgba(255,180,90,.55)'));
+  obPath(g, [-hw + 6, -hh + 4, hw - 6, -hh + 4, hw - 3, hh - 8, -hw + 3, hh - 8], '#ffe7b8');
+  obPath(g, [-hw + 9, -hh + 6, hw - 9, -hh + 6, hw - 6, hh - 10, -hw + 6, hh - 10], '#ffd9a0');
+  obRR(g, -6, -hh + 1, 12, 5, 2, '#e8a13c');
+  obEl(g, 0, hh - 6, 4, 6.5, 0, 'rgba(255,160,70,.9)');
+  obEl(g, 0, hh - 7, 2, 4, 0, '#fff2b0');
+  obSt(g, -10, -hh + 8, -10, hh - 9, 'rgba(232,161,60,.5)', 1);
+  obSt(g, 10, -hh + 8, 10, hh - 9, 'rgba(232,161,60,.5)', 1);
+}
+
+/* ================= SG ================= */
+function drawSGmerlion(g, w, h) {
+  const hh = h / 2, hw = w / 2;
+  obEl(g, 0, hh - 6, 20, 9, 0, '#dfe7f0');
+  obRR(g, -hw + 4, hh - 10, w - 8, 5, 2, '#c9d4e0');
+  obPath(g, [-12, hh - 8, 12, hh - 8, 8, -4, -8, -4], '#eef3f9');
+  obEl(g, 0, -hh + 15, 14.5, 13.5, 0, '#f6efd9');
+  for (let i = 0; i < 10; i++) {
+    const a = i / 10 * TAU;
+    obEl(g, Math.cos(a) * 13, -hh + 15 + Math.sin(a) * 12.5, 4.4, 4.4, 0, '#e0d6ba');
+  }
+  obEl(g, 0, -hh + 13, 10.5, 10, 0, '#fffdf4');
+  obRR(g, 1, -hh + 15, 9, 5.4, 2.4, '#fffdf4');
+  obEl(g, -3, -hh + 10, 1.6, 1.6, 0, '#20242c');
+  obSt(g, 9, -hh + 17, 15, -hh + 22, '#8fd8ff', 2.4);
+  obEl(g, 16, -hh + 23, 2, 2, 0, 'rgba(143,216,255,.7)');
+  obEl(g, 0, hh - 4, 22, 3, 0, 'rgba(200,215,235,.5)');
+}
+
+function drawSGchili(g, w, h) {
+  const hw = w / 2, hh = h / 2;
+  obEl(g, -2, 2, 16, 11, 0, obGrad(g, 0, -8, 0, 12, [[0, '#ff6b52'], [1, '#b8291f']]));
+  obPath(g, [-hw + 2, -4, -hw + 9, -10, -hw + 12, 0, -hw + 6, 6], '#e0362c');
+  obPath(g, [hw - 3, -4, hw - 10, -10, hw - 13, 0, hw - 7, 6], '#e0362c');
+  obPath(g, [-hw + 4, -3, -hw + 8, -7, -hw + 10, 0], '#ff8a72');
+  obPath(g, [hw - 5, -3, hw - 9, -7, hw - 11, 0], '#ff8a72');
+  for (let i = -2; i <= 2; i++) obSt(g, i * 5, 8, i * 6, 13, '#a02018', 1.6);
+  obEl(g, -6, -3, 1.8, 1.8, 0, '#20242c');
+  obEl(g, 3, -3, 1.8, 1.8, 0, '#20242c');
+  obEl(g, -2, 3, 6, 3, 0, 'rgba(255,180,150,.35)');
+  obEl(g, -12, -1, 3, 2, 0, 'rgba(255,255,255,.3)');
+}
+
+function drawSGhawker(g, w, h) {
+  const hw = w / 2, hh = h / 2;
+  obRR(g, -hw + 2, -4, w - 4, hh + 2, 5, obGrad(g, 0, -4, 0, hh, [[0, '#f7fafc'], [1, '#c3ccd6']]));
+  obEl(g, -hw + 13, hh - 1, 5.4, 5.4, 0, '#22252c');
+  obEl(g, hw - 14, hh - 1, 5.4, 5.4, 0, '#22252c');
+  obPath(g, [-hw, -hh + 13, hw, -hh + 13, hw - 4, -hh + 2, -hw + 4, -hh + 2], '#e0362c');
+  for (let i = 0; i < 4; i++) {
+    obPath(g, [-hw + 4 + i * 15, -hh + 13, -hw + 9 + i * 15, -hh + 13, -hw + 9.5 + i * 15, -hh + 2, -hw + 5.5 + i * 15, -hh + 2], '#fdf6e8');
+  }
+  obRR(g, -hw + 2, -hh + 13, w - 4, 3, 1, '#b8291f');
+  obEl(g, -8, -6, 11, 4, 0, '#2a2a32');
+  obEl(g, -8, -7, 9, 3, 0, '#e8b877');
+  obRR(g, -hw + 6, 0, w - 12, 5, 2, '#3ef2ff');
+  obRR(g, hw - 22, -hh + 18, 22, 10, 2, '#ffc72c');
+  obSt(g, hw - 20, -hh + 20, hw - 8, -hh + 26, '#c8231c', 1.6);
+}
+
+function drawSGcable(g, w, h) {
+  const hw = w / 2, hh = h / 2;
+  obSt(g, -hw, -hh + 3, hw, -hh + 3, '#8f99a6', 1.8);
+  obSt(g, -4, -hh + 3, 0, -hh + 8, '#8f99a6', 2);
+  obSt(g, 4, -hh + 3, 0, -hh + 8, '#8f99a6', 2);
+  obRR(g, -16, -hh + 8, 32, 22, 5, obGrad(g, 0, -hh + 8, 0, hh, [[0, '#ffd76b'], [1, '#e0a019']]));
+  obRR(g, -13, -hh + 11, 9, 7, 2, '#2a3b4d');
+  obRR(g, -2, -hh + 11, 9, 7, 2, '#2a3b4d');
+  obRR(g, -13, -hh + 20, 20, 6, 2, '#2a3b4d');
+  obRR(g, 8, -hh + 20, 4, 6, 1, '#2a3b4d');
+  obRR(g, -16, hh - 3, 32, 3, 1, '#b8291f');
+}
+
+/* ================= PH ================= */
+function drawPHjeepney(g, w, h) {
+  const hw = w / 2, hh = h / 2;
+  obRR(g, -hw + 2, -3, w - 4, hh, 5, obGrad(g, 0, -3, 0, hh, [[0, '#f8fbfd'], [1, '#c4cdd7']]));
+  obRR(g, -hw + 7, -hh, w - 16, 11, 4, '#eef3f8');
+  [-hw + 14, -hw + 34, -hw + 54].forEach(function (x) {
+    obRR(g, x, -hh + 6, 15, 12, 2, '#2a3b4d');
+    obRR(g, x + 1, -hh + 7, 13, 4, 1, 'rgba(140,200,235,.45)');
+  });
+  obRR(g, -hw + 2, 2, w - 4, 5, 2, '#3ef2ff');
+  obRR(g, -hw + 2, 9, w - 4, 4, 2, '#ffc72c');
+  obRR(g, -hw, hh - 8, w, 5, 2, '#e8c05a');
+  obEl(g, -hw + 15, hh - 2, 6, 6, 0, '#1a1d23');
+  obEl(g, hw - 16, hh - 2, 6, 6, 0, '#1a1d23');
+  obEl(g, -hw + 15, hh - 2, 2.6, 2.6, 0, '#c9d2dc');
+  obEl(g, hw - 16, hh - 2, 2.6, 2.6, 0, '#c9d2dc');
+  obEl(g, hw - 5, 2, 3, 3, 0, '#fff3b0');
+  obEl(g, -hw + 4, 4, 2.6, 2.6, 0, '#ff5d5d');
+}
+
+function drawPHmango(g, w, h) {
+  const hw = w / 2, hh = h / 2;
+  obPath(g, [-hw + 2, -2, hw - 2, -2, hw - 7, hh - 1, -hw + 7, hh - 1], '#b9843f');
+  for (let i = 0; i < 5; i++) obSt(g, -hw + 5 + i * 7, 0, -hw + 6 + i * 7, hh - 3, 'rgba(120,80,30,.4)', 1.4);
+  obRR(g, -hw + 1, -4, w - 2, 4, 2, '#d8a45e');
+  [[-11, -8], [1, -11], [11, -7]].forEach(function (c) {
+    obEl(g, c[0], c[1], 7.5, 6.4, 0.2, obGrad(g, c[0] - 5, c[1] - 5, c[0] + 5, c[1] + 5, [[0, '#ffd93b'], [1, '#f0a800']]));
+    obEl(g, c[0] - 2, c[1] - 2, 2.4, 1.6, 0.4, 'rgba(255,255,220,.6)');
+  });
+  obSt(g, 1, -17, 3, -hh + 1, '#4f9b3f', 1.6);
+}
+
+function drawPHlechon(g, w, h) {
+  const hw = w / 2, hh = h / 2;
+  obSt(g, -hw + 1, 2, hw - 1, 2, '#8b6a3f', 3);
+  obRR(g, -16, hh - 12, 8, 12, 3, '#a35a26');
+  obRR(g, 4, hh - 12, 8, 12, 3, '#a35a26');
+  obEl(g, 2, 0, 20, 12, 0, obGrad(g, 0, -12, 0, 12, [[0, '#e8a45c'], [1, '#a35a26']]));
+  for (let i = 0; i < 3; i++) obSt(g, -10 + i * 12, -8, -6 + i * 12, 6, 'rgba(120,60,20,.35)', 1.6);
+  obEl(g, -hw + 10, -6, 9, 8, 0, '#c97a3d');
+  obEl(g, -hw + 3, -5, 4.4, 3.4, 0, '#e0a06a');
+  obEl(g, -hw + 1, -5, 1.6, 1.4, 0, '#8f4a1a');
+  obEl(g, -hw + 6, -9, 1.6, 1.6, 0, '#20242c');
+  obPath(g, [-hw + 13, -12, -hw + 17, -16, -hw + 19, -12], '#c97a3d');
+  obEl(g, -hw + 1, -6, 3, 3, 0, '#e0362c');
+  obEl(g, 6, -6, 8, 3, 0, 'rgba(255,220,170,.3)');
+}
+
+function drawPHcoco(g, w, h) {
+  const hh = h / 2;
+  obEl(g, 0, 0, 12.5, 12.5, 0, obRad(g, -3, -4, 2, 14, '#a8734a', '#5a3517'));
+  obEl(g, -4, -4, 1.8, 1.8, 0, '#2a1a12');
+  obEl(g, 3, -4, 1.8, 1.8, 0, '#2a1a12');
+  obEl(g, 0, 2, 2, 1.4, 0, '#2a1a12');
+  obSt(g, -6, -hh - 2, -6, -hh - 8, 'rgba(255,240,220,.4)', 2);
+  obSt(g, 0, -hh - 3, 0, -hh - 10, 'rgba(255,240,220,.32)', 2);
+  obSt(g, 6, -hh - 2, 6, -hh - 8, 'rgba(255,240,220,.4)', 2);
+}
+
+/* ================= VN ================= */
+function drawVNpho(g, w, h) {
+  const hw = w / 2, hh = h / 2;
+  obRR(g, -hw + 2, hh - 14, w - 4, 14, 4, '#b9843f');
+  obRR(g, -hw + 4, hh - 12, w - 8, 5, 2, '#d8a45e');
+  obEl(g, -hw + 14, hh - 3, 5.5, 5.5, 0, '#5a3517');
+  obEl(g, hw - 15, hh - 3, 5.5, 5.5, 0, '#5a3517');
+  obEl(g, 0, -4, 21, 9, 0, '#f7fbff');
+  obEl(g, 0, -5, 18, 6.6, 0, '#e8b877');
+  obEl(g, 0, -6, 15, 4.6, 0, '#d89a52');
+  obSt(g, -8, -8, 4, -4, '#fdf6e8', 1.8);
+  obSt(g, -6, -4, 7, -7, '#fdf6e8', 1.8);
+  obEl(g, 6, -7, 3, 1.6, 0, '#4f9b3f');
+  obSt(g, -6, -hh + 3, 10, -hh + 15, '#8b6a3f', 2.2);
+  obSt(g, -2, -hh + 2, 13, -hh + 13, '#a37b4a', 2);
+  obSteam(g, -hh + 8, 10, 'rgba(255,255,255,.42)');
+}
+
+function drawVNbanhmi(g, w, h) {
+  const hw = w / 2;
+  g.save(); g.rotate(-0.14);
+  obRR(g, -hw + 3, -7, w - 6, 18, 9, '#f0c98a');
+  obRR(g, -hw + 5, -5, w - 10, 7, 3.5, '#fdf0d8');
+  obSt(g, -hw + 7, -1, hw - 7, -1, '#c94f3d', 3);
+  for (let i = 0; i < 4; i++) obEl(g, -hw + 8 + i * 8, -1, 3.4, 2.2, 0.3, '#4f9b3f');
+  obEl(g, -hw + 11, 3, 3, 1.8, 0, '#f2f5f8');
+  obSt(g, -hw + 8, -6, -hw + 14, 4, '#e0b070', 1.4);
+  obSt(g, 2, -6, 8, 4, '#e0b070', 1.4);
+  g.restore();
+}
+
+function drawVNbasket(g, w, h) {
+  const hw = w / 2, hh = h / 2;
+  obSt(g, -hw, -hh + 8, hw, -hh + 8, '#b9843f', 3);
+  [-1, 1].forEach(function (sx) {
+    const x = sx * 14;
+    obSt(g, x, -hh + 8, x, -hh + 14, '#8b6a3f', 1.8);
+    obPath(g, [x - 12, -hh + 14, x + 12, -hh + 14, x + 8, hh - 1, x - 8, hh - 1], '#c99a5b');
+    for (let i = 0; i < 4; i++) obSt(g, x - 11 + i * 6, -hh + 15, x - 10 + i * 6, hh - 2, 'rgba(120,80,30,.35)', 1.3);
+    obEl(g, x, -hh + 14, 9, 4, 0, '#f7f2e4');
+    obEl(g, x - 2, -hh + 12, 4, 2, 0, '#fffdf6');
+  });
+  obRR(g, -4, -hh + 5, 8, 5, 2, '#8b6a3f');
+}
+
+function drawVNhat(g, w, h) {
+  const hw = w / 2, hh = h / 2;
+  obEl(g, 0, 6, hw - 2, 4, 0, 'rgba(150,220,255,.35)');
+  obSt(g, -hw + 7, 6, hw - 7, 6, 'rgba(150,220,255,.55)', 2);
+  obPath(g, [-hw + 2, 4, 0, -hh + 1, hw - 2, 4, hw - 7, 8, -hw + 7, 8], '#f2e3bd');
+  obPath(g, [-hw + 6, 4, 0, -hh + 3, hw - 6, 4, hw - 9, 6, -hw + 9, 6], '#fff6dc');
+  for (let i = -1; i <= 1; i++) obSt(g, 0, -hh + 2, i * (hw - 8), 7, 'rgba(200,175,120,.55)', 1.2);
+  obEl(g, -3, -hh + 5, 3.2, 1.6, -0.3, 'rgba(255,255,255,.5)');
+}
+
+/* ================= TH ================= */
+function drawTHtuktuk(g, w, h) {
+  const hw = w / 2, hh = h / 2;
+  obRR(g, -hw + 4, -hh, w - 8, 12, 5, '#2f3a46');
+  obRR(g, -hw + 6, -hh + 2, w - 12, 8, 3, '#3d4a58');
+  obRR(g, -hw + 2, -6, w - 4, hh, 5, obGrad(g, 0, -6, 0, hh, [[0, '#ffe14d'], [1, '#e0a019']]));
+  obRR(g, -hw + 20, -hh + 10, 22, 12, 2, '#1d2b3a');
+  obRR(g, -hw + 22, -hh + 11, 18, 4, 1, 'rgba(140,200,235,.4)');
+  obRR(g, -hw + 3, 8, w - 6, 5, 2, '#e0362c');
+  obEl(g, -hw + 14, hh - 2, 6, 6, 0, '#1a1d23');
+  obEl(g, hw - 13, hh - 2, 6, 6, 0, '#1a1d23');
+  obEl(g, hw - 4, 3, 3.2, 3.2, 0, '#fff3b0');
+  obRR(g, -hw + 4, -hh + 12, 5, 14, 2, '#3d4a58');
+}
+
+function drawTHwok(g, w, h) {
+  const hw = w / 2, hh = h / 2;
+  obSt(g, hw - 2, 0, hw + 10, -6, '#2a2a32', 4);
+  obPath(g, [-hw + 1, -2, hw - 1, -2, hw - 11, hh - 2, -hw + 11, hh - 2], '#2a2a32');
+  obPath(g, [-hw + 4, -3, hw - 4, -3, hw - 12, hh - 4, -hw + 12, hh - 4], '#3d3d49');
+  obEl(g, 0, -4, hw - 5, 5, 0, '#e8b877');
+  obSt(g, -14, -5, -4, -1, '#f0c98a', 2);
+  obSt(g, 2, -6, 12, -2, '#f0c98a', 2);
+  obEl(g, -8, -6, 2.6, 1.4, 0, '#4f9b3f');
+  obEl(g, 8, -7, 3, 1.8, 0, '#e0362c');
+  obEl(g, 0, -8, 2, 1.2, 0, '#ffd76b');
+  obPath(g, [-hw + 8, -6, -hw + 12, -12, -hw + 15, -5], 'rgba(255,150,60,.8)');
+  obPath(g, [hw - 9, -6, hw - 5, -13, hw - 3, -5], 'rgba(255,150,60,.8)');
+}
+
+function drawTHelephant(g, w, h) {
+  const hw = w / 2, hh = h / 2;
+  obRR(g, -18, hh - 14, 10, 14, 3, '#8f8aa0');
+  obRR(g, 6, hh - 14, 10, 14, 3, '#8f8aa0');
+  obRR(g, -hw + 8, -hh + 14, w - 16, 32, 13, obGrad(g, -hw + 8, -hh + 14, hw - 8, hh, [[0, '#d8d3e4'], [1, '#8f8aa0']]));
+  obEl(g, -hw + 17, -hh + 16, 14, 13, 0, '#cfc9da');
+  obEl(g, -hw + 6, -hh + 15, 9, 11, 0, '#a9a3b6');
+  obEl(g, -hw + 6, -hh + 15, 5.4, 7, 0, '#c6a0a0');
+  obPath(g, [-hw + 22, -hh + 24, -hw + 28, -hh + 30, -hw + 24, hh - 4, -hw + 17, hh - 3, -hw + 20, -hh + 28], '#cfc9da');
+  obSt(g, -hw + 24, hh - 5, -hw + 24, hh, '#cfc9da', 5);
+  obEl(g, -hw + 30, hh - 6, 2.6, 2, 0, '#fffdf4');
+  obEl(g, -hw + 15, -hh + 8, 1.8, 1.8, 0, '#20242c');
+  obSt(g, -hw + 22, -hh + 22, -hw + 30, -hh + 15, '#fffdf4', 3);
+  obEl(g, 6, hh - 20, 13, 4, 0, 'rgba(255,255,255,.22)');
+  obRR(g, -hw + 4, -hh + 28, 26, 3, 1.5, '#e0362c');
+}
+
+function drawTHballoon(g, w, h) {
+  const hh = h / 2;
+  obEl(g, 0, -2, 12, 12, 0, obRad(g, -4, -6, 1, 13, 'rgba(200,245,255,.95)', 'rgba(90,190,240,.75)'));
+  obEl(g, -4, -6, 4, 3, 0.5, 'rgba(255,255,255,.85)');
+  obPath(g, [-3, 9, 3, 9, 0, 13], '#5ab8e0');
+  obEl(g, -9, hh - 3, 2, 2, 0, 'rgba(140,220,255,.8)');
+  obEl(g, 9, hh - 6, 1.6, 1.6, 0, 'rgba(140,220,255,.7)');
+  obSt(g, -8, -hh + 2, -10, -hh - 4, 'rgba(160,230,255,.4)', 2);
+  obSt(g, 4, -hh + 1, 6, -hh - 5, 'rgba(160,230,255,.4)', 2);
+}
+
+/* ================= ID ================= */
+function drawIDSatay(g, w, h) {
+  const hh = h / 2;
+  obSt(g, 1, -hh, -1, hh, '#d8b98a', 3);
+  [[-13, 6.5], [0, 7], [13, 6.5]].forEach(function (c) {
+    obRR(g, -7, c[0] - 5, 14, 10, 4, '#8f4a1a');
+    obRR(g, -6, c[0] - 4.5, 12, 4.4, 2, '#c97a3d');
+    obSt(g, -2, c[0] - 3, 3, c[0] + 1, 'rgba(240,200,140,.6)', 1.4);
+  });
+  obRR(g, -4, hh - 5, 8, 5, 2, 'rgba(230,180,110,.9)');
+  obSteam(g, -hh + 10, 8, 'rgba(255,235,200,.32)');
+}
+
+function drawIDbecak(g, w, h) {
+  const hw = w / 2, hh = h / 2;
+  obEl(g, hw - 11, hh - 6, 9, 9, 0, '#2b1d14');
+  obEl(g, hw - 11, hh - 6, 5, 5, 0, '#e8c05a');
+  obEl(g, hw - 11, hh - 6, 1.8, 1.8, 0, '#2b1d14');
+  obEl(g, -hw + 13, hh - 5, 6, 6, 0, '#2b1d14');
+  obEl(g, -hw + 13, hh - 5, 2.4, 2.4, 0, '#e8c05a');
+  obSt(g, hw - 14, hh - 8, -hw + 6, -2, '#8b6a3f', 3);
+  obPath(g, [-hw + 6, -hh + 3, hw - 14, -hh + 3, hw - 8, -6, -hw + 2, -6], obGrad(g, 0, -hh, 0, -6, [[0, '#5fb0e0'], [1, '#2f6fbf']]));
+  obPath(g, [-hw + 9, -hh + 5, hw - 16, -hh + 5, hw - 11, -8, -hw + 5, -8], 'rgba(255,255,255,.22)');
+  obSt(g, -hw + 4, -hh + 3, -hw + 4, -6, '#8b6a3f', 2.4);
+  obSt(g, hw - 12, -hh + 3, hw - 12, -6, '#8b6a3f', 2.4);
+  obRR(g, -14, -6, 26, 14, 5, '#c94f3d');
+  obRR(g, -12, -4, 22, 5, 2, '#e06a52');
+  obRR(g, 10, -4, 9, 12, 3, '#3f6fbf');
+  obSt(g, -hw + 5, 12, -hw + 16, hh - 9, '#8b6a3f', 3);
+  obEl(g, -hw + 4, 8, 3, 3, 0, '#f2e8d4');
+}
+
+function drawIDrock(g, w, h) {
+  const hw = w / 2, hh = h / 2;
+  obPath(g, [-hw + 3, hh - 2, -hw + 7, -hh + 9, -6, -hh + 1, 9, -hh + 5, hw - 2, hh - 7, hw - 9, hh - 2], '#3a3a46');
+  obPath(g, [-hw + 6, hh - 4, -hw + 9, -hh + 11, -5, -hh + 4, 7, -hh + 8, hw - 5, hh - 9], '#4d4d5c');
+  obSt(g, -8, -4, 1, 5, '#ff6b2c', 2.2);
+  obSt(g, 1, 5, 9, 1, '#ffa23c', 1.8);
+  obSt(g, -12, 4, -6, 8, '#ff8a30', 1.6);
+  obEl(g, -8, -8, 4, 2, -0.4, 'rgba(180,190,210,.28)');
+  obSt(g, 2, -hh - 2, 4, -hh - 8, 'rgba(160,160,180,.35)', 2);
+  obSt(g, -6, -hh - 2, -8, -hh - 7, 'rgba(160,160,180,.3)', 2);
+}
+
+function drawIDkite(g, w, h) {
+  const hw = w / 2, hh = h / 2;
+  obPath(g, [0, -hh + 2, hw - 4, -2, 0, hh - 6, -hw + 4, -2], '#e8c05a');
+  obPath(g, [0, -hh + 4, hw - 8, -2, 0, hh - 9, -hw + 8, -2], '#ff8a5c');
+  obSt(g, 0, -hh + 2, 0, hh - 6, 'rgba(120,70,30,.6)', 1.4);
+  obSt(g, -hw + 4, -2, hw - 4, -2, 'rgba(120,70,30,.6)', 1.4);
+  obEl(g, 0, -2, 3, 2, 0, '#fdf6e8');
+  obSt(g, 0, hh - 6, -9, hh + 1, '#c98b4b', 1.4);
+  obPath(g, [-9, hh - 1, -5, hh + 2, -9, hh + 4], '#e0362c');
+  obPath(g, [-14, hh + 3, -10, hh + 6, -14, hh + 8], '#3ef2ff');
+}
+
+/* ================= IN ================= */
+function drawINauto(g, w, h) {
+  const hw = w / 2, hh = h / 2;
+  obRR(g, -hw + 12, -hh + 1, w - 24, 15, 6, '#2f9e44');
+  obRR(g, -hw + 14, -hh + 3, w - 28, 11, 4, '#4fbf5c');
+  obRR(g, -hw + 4, -6, w - 8, hh, 6, obGrad(g, 0, -6, 0, hh, [[0, '#ffe14d'], [1, '#e0a019']]));
+  obRR(g, -hw + 18, -hh + 12, 24, 11, 2, '#1d2b3a');
+  obRR(g, -hw + 20, -hh + 13, 20, 4, 1, 'rgba(140,200,235,.4)');
+  obRR(g, -hw + 4, 6, w - 8, 5, 2, '#2f9e44');
+  obEl(g, -hw + 16, hh - 3, 6.4, 6.4, 0, '#1a1d23');
+  obEl(g, -hw + 16, hh - 3, 2.6, 2.6, 0, '#c9d2dc');
+  obEl(g, hw - 6, 2, 3, 3, 0, '#fff3b0');
+  obRR(g, -hw + 6, -hh + 2, 5, 6, 2, '#2f3a46');
+}
+
+function drawINchili(g, w, h) {
+  const hh = h / 2;
+  g.save(); g.rotate(0.16);
+  obEl(g, 1, 2, 7.5, 12, 0, obGrad(g, -7, 0, 7, 0, [[0, '#ff5a3c'], [0.5, '#d4231d'], [1, '#8f1b12']]));
+  obEl(g, -1.5, -1, 2.2, 6, 0, 'rgba(255,220,200,.35)');
+  obPath(g, [-4, -hh + 5, 6, -hh + 3, 2, -hh + 9, -5, -hh + 9], '#3f9e54');
+  obSt(g, 0, -hh + 3, 0, -hh, '#2f7f3f', 2.6);
+  obEl(g, 0, hh - 4, 3, 2.4, 0, '#8f1b12');
+  g.restore();
+}
+
+function drawINpillar(g, w, h) {
+  const hw = w / 2, hh = h / 2;
+  obRR(g, -hw + 1, hh - 8, w - 2, 8, 2, '#e8e4d8');
+  obRR(g, -hw + 4, hh - 11, w - 8, 4, 1, '#cfc9ba');
+  obRR(g, -10, -hh + 12, 20, h - 23, 2, obGrad(g, -10, 0, 10, 0, [[0, '#fdfbf6'], [0.5, '#eae6da'], [1, '#cfc9ba']]));
+  obRR(g, -hw + 2, -hh + 9, w - 4, 6, 2, '#efeade');
+  obRR(g, -hw + 4, -hh + 4, w - 8, 6, 2, '#fdfbf6');
+  obEl(g, 0, -hh + 4, 11, 5, 0, '#f6f2e6');
+  obRR(g, -3, -hh, 6, 4, 2, '#e0dac8');
+  for (let i = 0; i < 3; i++) obEl(g, -8, -hh + 22 + i * 14, 1.8, 1.8, 0, 'rgba(180,140,90,.55)');
+  for (let i = 0; i < 3; i++) obEl(g, 8, -hh + 22 + i * 14, 1.8, 1.8, 0, 'rgba(180,140,90,.55)');
+  obSt(g, -6, -hh + 18, 6, -hh + 18, 'rgba(180,140,90,.35)', 1.2);
+}
+
+function drawINcricket(g, w, h) {
+  obEl(g, 0, 0, 13, 13, 0, obRad(g, -4, -5, 1, 14, '#ff6b52', '#8f1b12'));
+  g.beginPath(); g.ellipse(0, 0, 13, 13, 0, -0.6, 0.6); g.strokeStyle = '#f6e8d4'; g.lineWidth = 1.6; g.stroke();
+  for (let i = -2; i <= 2; i++) obSt(g, 11, i * 4, 13, i * 4 + 1, '#f6e8d4', 1.4);
+  obEl(g, -5, -6, 3.2, 2, 0.4, 'rgba(255,255,255,.4)');
+}
+
+/* ================= AU ================= */
+function drawAUroo(g, w, h) {
+  const hw = w / 2, hh = h / 2;
+  obPath(g, [10, hh - 10, hw + 2, hh - 16, hw - 2, hh - 6, 10, hh - 4], '#c98b4b');
+  obRR(g, -6, hh - 16, 9, 16, 4, '#c98b4b');
+  obRR(g, 4, hh - 16, 9, 16, 4, '#b87a3d');
+  obEl(g, 0, hh - 22, 12, 14, 0, obGrad(g, 0, -hh, 0, hh, [[0, '#e0a55a'], [1, '#b07840']]));
+  obEl(g, -8, -hh + 10, 8.4, 7.4, 0, '#e0a55a');
+  obRR(g, -14, -hh + 22, 8, 11, 3, '#d99b5b');
+  obPath(g, [-12, -hh + 6, -14, -hh - 3, -8, -hh + 4], '#e0a55a');
+  obPath(g, [-5, -hh + 6, -6, -hh - 4, 0, -hh + 3], '#d99b5b');
+  obEl(g, -11, -hh + 9, 1.6, 1.6, 0, '#20242c');
+  obEl(g, -17, -hh + 11, 1.8, 1.4, 0, '#3a2a1e');
+  obEl(g, 0, hh - 26, 5, 6, 0, 'rgba(255,240,210,.25)');
+}
+
+function drawAUpie(g, w, h) {
+  const hw = w / 2, hh = h / 2;
+  obEl(g, 0, hh - 8, hw, 5, 0, '#b9c0c9');
+  obPath(g, [-hw + 2, hh - 10, hw - 2, hh - 10, hw - 6, -2, -hw + 6, -2], '#c9ccd2');
+  obEl(g, 0, -4, hw - 4, 10, 0, '#e0a95a');
+  obEl(g, 0, -7, hw - 7, 8, 0, '#f0c98a');
+  for (let i = -1; i <= 1; i++) obSt(g, i * 7, -12, i * 6, 0, 'rgba(190,140,70,.5)', 1.6);
+  obSt(g, -12, -10, -4, -6, '#e0362c', 2.6);
+  obSt(g, -4, -6, 4, -9, '#e0362c', 2.6);
+  obSt(g, 4, -9, 11, -5, '#e0362c', 2.6);
+  obEl(g, -8, -12, 3, 1.4, -0.3, 'rgba(255,255,255,.35)');
+}
+
+function drawAUboomerang(g, w, h) {
+  const hw = w / 2, hh = h / 2;
+  g.save(); g.rotate(-0.12);
+  obSt(g, -hw + 4, -hh + 5, 0, hh - 4, '#8b5a2b', 7);
+  obSt(g, 0, hh - 4, hw - 4, -hh + 5, '#8b5a2b', 7);
+  obSt(g, -hw + 5, -hh + 4, -1, hh - 5, '#c98b4b', 3.4);
+  obSt(g, 1, hh - 5, hw - 5, -hh + 4, '#c98b4b', 3.4);
+  obEl(g, 0, hh - 4, 3.4, 3.4, 0, '#f0e0c0');
+  for (let i = 0; i < 3; i++) {
+    obSt(g, -hw + 7 + i * 4, -hh + 6, -hw + 9 + i * 4, -hh + 2, '#f6e8d4', 1.4);
+    obSt(g, hw - 10 - i * 4, -hh + 6, hw - 12 - i * 4, -hh + 2, '#f6e8d4', 1.4);
+  }
+  g.restore();
+}
+
+function drawAUsurf(g, w, h) {
+  const hw = w / 2, hh = h / 2;
+  g.save(); g.rotate(0.1);
+  obPath(g, [0, -hh, hw - 6, -10, hw - 4, hh - 12, 0, hh, -hw + 4, hh - 12, -hw + 6, -10], '#f2f8fd');
+  obPath(g, [0, -hh + 3, 5, -10, 4, hh - 15, 0, hh - 3, -4, hh - 15, -5, -10], '#3ef2ff');
+  obSt(g, 0, -hh + 8, 0, hh - 8, '#ffc72c', 2);
+  obEl(g, 0, hh - 6, 2.4, 4, 0, '#9aa4b2');
+  g.restore();
+}
+
+/* ================= GB ================= */
+function drawGBbus(g, w, h) {
+  const hw = w / 2, hh = h / 2;
+  obRR(g, -hw + 2, -hh, w - 4, h - 5, 6, obGrad(g, 0, -hh, 0, hh, [[0, '#ff6b52'], [0.6, '#e0362c'], [1, '#b8291f']]));
+  obRR(g, -hw + 3, -hh + 1, w - 6, 3, 1.5, '#ffb0a0');
+  for (let i = 0; i < 5; i++) {
+    obRR(g, -hw + 8 + i * 14, -hh + 8, 11, 11, 2, '#20303f');
+    obRR(g, -hw + 8 + i * 14, -hh + 9, 11, 4, 1, 'rgba(150,210,240,.35)');
+  }
+  for (let i = 0; i < 4; i++) obRR(g, -hw + 8 + i * 14, 6, 11, 10, 2, '#20303f');
+  obRR(g, -hw + 64, 6, 12, 16, 2, '#20303f');
+  obRR(g, -hw + 3, hh - 10, w - 6, 4, 2, '#fff4da');
+  obEl(g, -hw + 9, hh - 4, 7, 7, 0, '#1a1d23');
+  obEl(g, hw - 10, hh - 4, 7, 7, 0, '#1a1d23');
+  obEl(g, -hw + 9, hh - 4, 3, 3, 0, '#c9d2dc');
+  obEl(g, hw - 10, hh - 4, 3, 3, 0, '#c9d2dc');
+  obRR(g, -hw + 6, -hh + 22, w - 12, 5, 2, '#fff4da');
+}
+
+function drawGBtea(g, w, h) {
+  const hw = w / 2, hh = h / 2;
+  obEl(g, 0, hh - 3, hw - 1, 5, 0, '#e8eef5');
+  obEl(g, 0, hh - 4, hw - 6, 3.4, 0, '#cfd8e2');
+  g.beginPath(); g.arc(11, -2, 6.5, -1.2, 1.2); g.strokeStyle = '#f7fbff'; g.lineWidth = 3; g.stroke();
+  obPath(g, [-11, -hh + 9, 11, -hh + 9, 8, hh - 7, -8, hh - 7], '#f7fbff');
+  obEl(g, 0, -hh + 9, 11, 3.6, 0, '#fdfdff');
+  obPath(g, [-8.5, -hh + 11, 8.5, -hh + 11, 6.5, hh - 9, -6.5, hh - 9], '#a35a26');
+  obEl(g, 0, -hh + 11, 8.5, 2.6, 0, '#c97a3d');
+  obEl(g, -4, hh - 11, 1.6, 1.6, 0, 'rgba(255,220,180,.5)');
+  obSt(g, 9, -hh + 12, 15, -hh + 3, '#f2f5f8', 1.6);
+  obRR(g, 13, -hh + 1, 5, 5, 1, '#e0362c');
+  obSteam(g, -hh + 2, 5, 'rgba(255,255,255,.4)');
+}
+
+function drawGBphone(g, w, h) {
+  const hw = w / 2, hh = h / 2;
+  obRR(g, -hw + 2, -hh, w - 4, h - 3, 3, obGrad(g, -hw, 0, hw, 0, [[0, '#ff7a5c'], [0.35, '#e33a20'], [0.75, '#c22b1e'], [1, '#9d1c16']]));
+  obRR(g, -hw + 2, -hh + 1, w - 4, 4, 1.5, '#ffb0a0');
+  obRR(g, -hw + 6, -hh + 8, w - 12, 34, 2, '#1d2b3a');
+  for (let r = 0; r < 3; r++) {
+    for (let c = 0; c < 2; c++) {
+      obRR(g, -hw + 7.5 + c * 10, -hh + 10 + r * 10.5, 7.6, 8, 1, 'rgba(175,225,245,' + (0.45 - r * 0.1) + ')');
+    }
+  }
+  obRR(g, -hw + 4, hh - 14, w - 8, 8, 2, 'rgba(255,240,225,.9)');
+  obSt(g, -hw + 8, hh - 10, hw - 8, hh - 10, 'rgba(160,30,20,.55)', 1.4);
+  obRR(g, -5, -hh - 3, 10, 4, 2, '#f0c05a');
+  obSt(g, -hw + 2, hh - 4, hw - 2, hh - 4, '#8f1b12', 3);
+  obSt(g, -hw + 6, hh - 22, -hw + 6, -hh + 6, 'rgba(255,255,255,.18)', 1.6);
+}
+
+function drawGBfootball(g, w, h) {
+  obEl(g, 0, 0, 14, 14, 0, obRad(g, -5, -6, 2, 15, '#ffffff', '#cfd8e2'));
+  obPath(g, [0, -6, 5.6, -1.8, 3.4, 5, -3.4, 5, -5.6, -1.8], '#20242c');
+  for (let i = 0; i < 5; i++) {
+    const a = i / 5 * TAU - 0.4;
+    obEl(g, Math.cos(a) * 10, Math.sin(a) * 10, 2.6, 2.2, a, '#20242c');
+  }
+  obEl(g, -6, -8, 4, 2.4, 0.5, 'rgba(255,255,255,.5)');
+}
+
+/* ================= DE ================= */
+function drawDEpretzel(g, w, h) {
+  const hw = w / 2, hh = h / 2;
+  g.lineCap = 'round'; g.lineJoin = 'round';
+  g.strokeStyle = '#8f4a1f'; g.lineWidth = 7;
+  g.beginPath(); g.moveTo(-hw + 5, hh - 8);
+  g.quadraticCurveTo(-hw - 1, -hh + 10, 0, -hh + 3);
+  g.quadraticCurveTo(hw + 1, -hh + 10, hw - 5, hh - 8);
+  g.quadraticCurveTo(0, hh + 1, -hw + 5, hh - 8);
+  g.stroke();
+  g.strokeStyle = '#c9762b'; g.lineWidth = 4;
+  g.beginPath(); g.moveTo(-hw + 3, hh - 12);
+  g.quadraticCurveTo(-hw + 2, -hh + 10, 0, -hh + 6);
+  g.quadraticCurveTo(hw, -hh + 10, hw - 3, hh - 12);
+  g.stroke();
+  g.beginPath(); g.moveTo(-hw + 8, -2);
+  g.quadraticCurveTo(-hw + 16, -hh + 12, 0, hh - 12);
+  g.stroke();
+  g.beginPath(); g.moveTo(hw - 8, -2);
+  g.quadraticCurveTo(hw - 16, -hh + 12, 0, hh - 12);
+  g.stroke();
+  g.strokeStyle = '#e8a55c'; g.lineWidth = 1.8;
+  g.beginPath(); g.moveTo(-hw + 7, hh - 11);
+  g.quadraticCurveTo(-hw + 2, -hh + 8, 0, -hh + 6);
+  g.stroke();
+  for (let i = 0; i < 7; i++) {
+    const a = i * 0.9;
+    obEl(g, Math.cos(a) * (hw - 8), hh - 16 + (i % 3) * 9, 1.3, 1.3, 0, '#fff6e4');
+  }
+}
+
+function drawDEwurst(g, w, h) {
+  const hw = w / 2, hh = h / 2;
+  obRR(g, -hw + 2, -4, w - 4, hh + 1, 7, '#e8b877');
+  obRR(g, -hw + 4, -2, w - 8, hh - 3, 5, '#f0c98a');
+  obRR(g, -hw + 7, -13, w - 14, 11, 5.5, obGrad(g, 0, -13, 0, -2, [[0, '#c0572c'], [1, '#8f3a1a']]));
+  obRR(g, -hw + 9, -12, w - 18, 4, 2, '#d8783f');
+  for (let i = 0; i < 4; i++) obSt(g, -10 + i * 7, -11, -6 + i * 7, -5, '#ffe14d', 2);
+  obEl(g, -hw + 4, -2, 2, 2, 0, '#4f9b3f');
+  obEl(g, hw - 5, -2, 1.6, 1.6, 0, '#4f9b3f');
+}
+
+function drawDEbeer(g, w, h) {
+  const hw = w / 2, hh = h / 2;
+  g.beginPath(); g.arc(hw - 5, 2, 7, -1.1, 1.1); g.strokeStyle = '#d8dee6'; g.lineWidth = 3.4; g.stroke();
+  obPath(g, [-10, -hh + 12, 10, -hh + 12, 8, hh - 4, -8, hh - 4], 'rgba(245,250,255,.28)');
+  obPath(g, [-9, -hh + 14, 9, -hh + 14, 7.4, hh - 6, -7.4, hh - 6], obGrad(g, 0, -hh, 0, hh, [[0, '#ffc72c'], [1, '#e08a12']]));
+  obPath(g, [-6, -hh + 4, 6, -hh + 4, 7, -hh + 13, -7, -hh + 13], 'rgba(255,248,232,.9)');
+  obEl(g, -3, -hh + 2, 5, 4, 0, '#fffdf6');
+  obEl(g, 4, -hh + 3, 4.4, 3.6, 0, '#fff8e8');
+  for (let i = 0; i < 3; i++) obEl(g, -2 + i * 3, 4 + i * 5, 1.4, 1.4, 0, 'rgba(255,255,255,.55)');
+  for (let i = 0; i < 3; i++) obRR(g, -4 + i * 3, hh - 9, 1.6, 8, 0, 'rgba(255,255,255,.4)');
+  g.beginPath(); g.moveTo(-10, -hh + 12); g.lineTo(10, -hh + 12); g.strokeStyle = '#f7fbff'; g.lineWidth = 2.6; g.stroke();
+}
+
+function drawDEcar(g, w, h) {
+  const hw = w / 2, hh = h / 2;
+  obPath(g, [-hw + 2, 6, -hw + 6, -6, -10, -10, 2, -hh + 2, 16, -hh + 4, hw - 8, -4, hw - 2, 4, hw - 4, hh - 2, -hw + 4, hh - 2],
+    obGrad(g, 0, -hh, 0, hh, [[0, '#f2f6fa'], [0.5, '#c6d0da'], [1, '#8f99a6']]));
+  obPath(g, [-6, -8, 2, -hh + 5, 14, -hh + 6, hw - 12, -3, -6, -3], '#20303f');
+  obSt(g, -4, -hh + 4, hw - 12, -4, 'rgba(150,210,240,.4)', 1.4);
+  obEl(g, -hw + 12, hh - 3, 6.4, 6.4, 0, '#1a1d23');
+  obEl(g, hw - 13, hh - 3, 6.4, 6.4, 0, '#1a1d23');
+  obEl(g, -hw + 12, hh - 3, 2.8, 2.8, 0, '#c9d2dc');
+  obEl(g, hw - 13, hh - 3, 2.8, 2.8, 0, '#c9d2dc');
+  obRR(g, hw - 8, 2, 5, 3, 1.5, '#fff3b0');
+  obRR(g, -hw + 2, 2, 4, 3, 1.5, '#ff5d5d');
+}
+
+/* ================= FR ================= */
+function drawFRbaguette(g, w, h) {
+  const hw = w / 2, hh = h / 2;
+  [[-0.22, '#f0c98a', '#e0a55a'], [0.2, '#e8bc7a', '#c98b4b']].forEach(function (b) {
+    g.save(); g.rotate(b[0]);
+    obRR(g, -hw + 2, -7, w - 4, 14, 7, b[1]);
+    obRR(g, -hw + 5, -6, w - 10, 4, 2, b[2]);
+    for (let i = -2; i <= 2; i++) obSt(g, i * 12, -6, i * 12 + 5, 5, 'rgba(150,90,40,.55)', 2);
+    for (let i = -2; i <= 2; i++) obEl(g, i * 12 - 1, -8, 3, 1.4, 0, 'rgba(255,250,235,.6)');
+    g.restore();
+  });
+  obEl(g, 0, hh - 4, hw, 3, 0, 'rgba(0,0,0,.18)');
+}
+
+function drawFReiffel(g, w, h) {
+  const hw = w / 2, hh = h / 2;
+  obSt(g, 0, -hh, 0, -hh + 8, '#8b6f4e', 1.6);
+  obEl(g, 0, -hh + 1, 1.6, 1.6, 0, '#ffd76b');
+  obPath(g, [-4, -hh + 8, 4, -hh + 8, 5, -hh + 22, -5, -hh + 22], '#a5825c');
+  obRR(g, -7, -hh + 20, 14, 4, 1, '#8b6f4e');
+  obPath(g, [-5.5, -hh + 24, 5.5, -hh + 24, 9, -hh + 40, -9, -hh + 40], '#a5825c');
+  obRR(g, -11, -hh + 38, 22, 4, 1, '#8b6f4e');
+  obPath(g, [-9, -hh + 42, 9, -hh + 42, 15, hh - 2, -15, hh - 2], '#b08c62');
+  obSt(g, -15, hh - 2, 15, hh - 2, '#8b6f4e', 3);
+  for (let i = 0; i < 3; i++) {
+    obSt(g, -6 - i * 2.4, -hh + 44 + i * 5, 6 + i * 2.4, -hh + hh * 0.2 + i * 5, 'rgba(90,60,35,.5)', 1.2);
+    obSt(g, 6 + i * 2.4, -hh + 44 + i * 5, -6 - i * 2.4, -hh + hh * 0.2 + i * 5, 'rgba(90,60,35,.5)', 1.2);
+  }
+  obEl(g, 0, hh - 6, 15, 3, 0, 'rgba(0,0,0,.2)');
+}
+
+function drawFRvespa(g, w, h) {
+  const hw = w / 2, hh = h / 2;
+  obEl(g, -hw + 14, hh - 5, 6.6, 6.6, 0, '#1d2026');
+  obEl(g, hw - 15, hh - 5, 6.6, 6.6, 0, '#1d2026');
+  obEl(g, -hw + 14, hh - 5, 2.6, 2.6, 0, '#c9d2dc');
+  obEl(g, hw - 15, hh - 5, 2.6, 2.6, 0, '#c9d2dc');
+  obRR(g, -hw + 6, hh - 17, 30, 11, 5, obGrad(g, 0, hh - 17, 0, hh - 6, [[0, '#b6f2df'], [1, '#6fd0b4']]));
+  obRR(g, -hw + 16, hh - 20, 20, 8, 4, '#6fd0b4');
+  obRR(g, -hw + 20, hh - 23, 18, 6, 3, '#7a4b2a');
+  obRR(g, hw - 22, -hh + 5, 13, 24, 6, '#8fe0c8');
+  obRR(g, hw - 21, -hh + 7, 10, 9, 3, '#cfe8f5');
+  obRR(g, hw - 12, -hh + 9, 5, 7, 2, '#f6f1e4');
+  obSt(g, hw - 19, -hh + 5, hw - 6, -hh + 11, '#8d95a1', 2.6);
+  obEl(g, hw - 4, -hh + 11, 2.8, 2.8, 0, '#fff3b0');
+  obRR(g, -hw + 2, -hh + 6, 14, 11, 3, '#c98b4b');
+  for (let i = 0; i < 3; i++) obEl(g, -hw + 6 + i * 3.4, -hh + 4, 2.2, 2, 0, i % 2 ? '#ff5a85' : '#ffd76b');
+  obRR(g, -hw + 4, hh - 25, 9, 6, 2, '#e0362c');
+}
+
+function drawFRcroissant(g, w, h) {
+  const hw = w / 2;
+  g.save(); g.rotate(-0.16);
+  obEl(g, -hw + 9, 1, 7, 7.5, 0.5, '#d89a52');
+  obEl(g, hw - 9, 1, 7, 7.5, -0.5, '#d89a52');
+  obEl(g, 0, 0, 10, 9.5, 0, obGrad(g, 0, -9, 0, 9, [[0, '#f0c98a'], [1, '#c98b4b']]));
+  obEl(g, -hw + 9, 0, 4.4, 5, 0.5, '#f0c98a');
+  obEl(g, hw - 9, 0, 4.4, 5, -0.5, '#f0c98a');
+  obEl(g, 0, -2, 6, 4, 0, '#fbe4bd');
+  for (let i = -1; i <= 1; i++) obSt(g, i * 7, -7, i * 7 - 1, 6, 'rgba(160,100,45,.45)', 1.6);
+  obEl(g, -3, -5, 3, 1.6, 0, 'rgba(255,255,255,.35)');
+  g.restore();
+}
+
+/* ================= ES ================= */
+function drawESbull(g, w, h) {
+  const hw = w / 2, hh = h / 2;
+  obRR(g, -14, hh - 13, 8, 13, 3, '#2a2028');
+  obRR(g, 6, hh - 13, 8, 13, 3, '#2a2028');
+  obRR(g, -12, -8, 32, 22, 9, obGrad(g, -12, -8, 20, 14, [[0, '#3d2f3a'], [1, '#1f1820']]));
+  obEl(g, -hw + 14, -2, 12, 11, 0, '#332830');
+  obPath(g, [-hw + 6, -12, -hw - 1, -hh + 1, -hw + 3, -hh + 2, -hw + 10, -10], '#f2e8d4');
+  obPath(g, [hw - 24, -12, hw - 17, -hh + 1, hw - 21, -hh + 2, hw - 28, -10], '#f2e8d4');
+  obEl(g, -hw + 11, -4, 2, 2.2, 0, '#f2e8d4');
+  obEl(g, -hw + 9, 2, 4.6, 3, 0, '#4a3a44');
+  obEl(g, -hw + 8, 2, 1.4, 1.4, 0, '#20242c');
+  obEl(g, -hw + 12, -8, 1.6, 1.6, 0, '#ff5d5d');
+  obPath(g, [-6, -10, -2, -16, 4, -10], '#1f1820');
+  obEl(g, 4, -4, 10, 3, 0, 'rgba(255,255,255,.12)');
+}
+
+function drawESpaella(g, w, h) {
+  const hw = w / 2, hh = h / 2;
+  obSt(g, -hw + 1, -4, -hw + 9, 2, '#3a3a46', 4);
+  obSt(g, hw - 1, -4, hw - 9, 2, '#3a3a46', 4);
+  obEl(g, 0, hh - 5, hw, 8, 0, '#2a2a32');
+  obEl(g, 0, hh - 7, hw - 2, 7, 0, '#e8c05a');
+  obEl(g, 0, hh - 8, hw - 5, 5.6, 0, '#f0d07a');
+  for (let i = 0; i < 6; i++) obEl(g, -18 + (i % 3) * 16, hh - 10 + ((i / 3) | 0) * 4, 2.4, 1.8, 0, '#e8d8a0');
+  obEl(g, -14, hh - 11, 4, 2.4, 0.3, '#e0362c');
+  obEl(g, 13, hh - 9, 3.6, 2.2, -0.3, '#e0362c');
+  obEl(g, 2, hh - 8, 2.4, 1.8, 0, '#4f9b3f');
+  obEl(g, -5, hh - 9, 2.2, 1.6, 0, '#4f9b3f');
+  obEl(g, 6, hh - 12, 3.4, 3.4, 0, '#ffe14d');
+}
+
+function drawESham(g, w, h) {
+  const hh = h / 2;
+  obSt(g, 0, -hh, 0, -hh + 8, '#f2f5f8', 2.4);
+  obEl(g, 2, -hh + 4, 4, 3, 0.4, '#f2f5f8');
+  obEl(g, 0, 2, 10, 16, 0.14, obGrad(g, -10, -12, 10, 14, [[0, '#d87a4a'], [1, '#8f3a1a']]));
+  obEl(g, 2, 4, 7, 12, 0.14, '#a34a1f');
+  obEl(g, -3, -2, 3, 8, 0.1, 'rgba(255,200,170,.28)');
+  obEl(g, 1, hh - 5, 5, 4, 0.2, '#4a2a18');
+  obSt(g, -1, hh - 9, 2, hh - 2, '#e8c05a', 1.2);
+  obEl(g, 0, -hh + 10, 9, 4, 0, 'rgba(240,220,190,.4)');
+}
+
+function drawEStomato(g, w, h) {
+  obEl(g, 0, 1, 12, 11, 0, obRad(g, -4, -4, 1, 13, '#ff6b52', '#b8291f'));
+  obEl(g, -4, -4, 4, 2.4, 0.5, 'rgba(255,255,255,.5)');
+  for (let i = 0; i < 5; i++) {
+    const a = -1.6 + i * 0.8;
+    obPath(g, [0, -8, Math.cos(a) * 8, -10 + Math.sin(a) * 3, Math.cos(a) * 3, -5], '#3f9e54');
+  }
+  obSt(g, 0, -10, 1, -14, '#2f7f3f', 2.2);
+  obSt(g, -13, 8, -17, 11, 'rgba(255,120,100,.5)', 2);
+  obSt(g, 12, 9, 16, 12, 'rgba(255,120,100,.4)', 2);
+}
+
+function drawDEzeppelin(g, w, h) {
+  const hw = w / 2, hh = h / 2;
+  obEl(g, 0, -4, 22, 9, 0, obGrad(g, 0, -12, 0, 4, [[0, '#f2f6fa'], [1, '#b9c4d0']]));
+  obEl(g, 0, -4, 22, 9, 0, 'rgba(255,255,255,.18)');
+  obEl(g, 0, -4, 10, 6, 0, 'rgba(160,180,200,.35)');
+  obRR(g, -hw + 4, -4, 6, 8, 3, '#c9d2dc');
+  obRR(g, hw - 8, -4, 6, 8, 3, '#c9d2dc');
+  obRR(g, -6, 4, 14, 7, 3, '#e0362c');
+  obRR(g, -4, 5, 10, 3, 1.5, '#ff6b52');
+  obSt(g, -4, 2, -2, 5, '#8f99a6', 1.4);
+  obSt(g, 6, 2, 4, 5, '#8f99a6', 1.4);
+  obEl(g, -8, -7, 6, 2, 0.2, 'rgba(255,255,255,.6)');
+  obSt(g, -hw - 1, -4, -hw - 7, -4, 'rgba(220,240,255,.35)', 2);
+}
+
+/* ================= IT ================= */
+function drawITpizza(g, w, h) {
+  const hw = w / 2, hh = h / 2;
+  obEl(g, 0, hh - 3, hw - 2, 4, 0, '#b9843f');
+  obEl(g, 0, hh - 7, hw - 1, 6.5, 0, '#c98b4b');
+  obEl(g, 0, hh - 9, hw - 3, 5.6, 0, '#f0c05a');
+  obEl(g, 0, hh - 10, hw - 6, 4.4, 0, '#f7d98a');
+  obEl(g, 0, hh - 10, hw - 8, 3.4, 0, '#e0362c');
+  [[-14, hh - 11], [-4, hh - 9], [7, hh - 11], [16, hh - 9], [1, hh - 13]].forEach(function (c) {
+    obEl(g, c[0], c[1], 3, 2.2, 0, '#c8231c');
+    obEl(g, c[0] - 0.6, c[1] - 0.6, 1.2, 0.8, 0, '#ff8a72');
+  });
+  obEl(g, -hh * 0.1, hh - 12, 1.6, 1.2, 0, '#4f9b3f');
+  obEl(g, 12, hh - 13, 1.4, 1, 0, '#4f9b3f');
+}
+
+function drawITgondola(g, w, h) {
+  const hw = w / 2, hh = h / 2;
+  obPath(g, [-hw, -2, -hw + 10, -8, hw - 6, -8, hw, -2, hw - 10, hh - 6, -hw + 12, hh - 6, -hw + 4, -2], obGrad(g, 0, -8, 0, hh, [[0, '#2a2030'], [1, '#0f0a14']]));
+  obPath(g, [-hw + 2, -3, -hw + 11, -7, hw - 8, -7, hw - 4, -3, -hw + 12, -3], 'rgba(255,255,255,.12)');
+  obRR(g, -14, -4, 26, 9, 4, '#c8231c');
+  obRR(g, -12, -3, 22, 3, 1.5, '#ff5a4d');
+  obSt(g, hw - 2, -10, hw - 6, 4, '#c9a26b', 2.4);
+  obSt(g, -hw + 1, -8, -hw + 1, -16, '#c9a26b', 2.4);
+  obEl(g, 0, hh - 4, 18, 2, 0, 'rgba(90,200,240,.35)');
+}
+
+function drawITtower(g, w, h) {
+  const hh = h / 2;
+  g.save(); g.rotate(-0.13);
+  obRR(g, -13, hh - 8, 26, 8, 2, '#e8e2d2');
+  obRR(g, -11, -hh + 8, 22, h - 14, 2, obGrad(g, -11, 0, 11, 0, [[0, '#fbf7ee'], [0.6, '#e6dfcd'], [1, '#c9c0aa']]));
+  for (let i = 0; i < 4; i++) obRR(g, -11, -hh + 10 + i * 12, 22, 3, 1, 'rgba(150,140,120,.55)');
+  obRR(g, -12, -hh + 4, 24, 5, 1.5, '#f2ece0');
+  obRR(g, -7, -hh + 1, 14, 4, 1.5, '#fbf7ee');
+  obRR(g, -3, -hh - 1, 6, 3, 1, '#cfc6b0');
+  obEl(g, -6, -hh + 12, 4, 2.4, 0, 'rgba(120,110,95,.35)');
+  g.restore();
+}
+
+function drawITmeatball(g, w, h) {
+  obEl(g, 0, 0, 12, 11, 0, obRad(g, -4, -4, 1, 13, '#b5651d', '#6d3413'));
+  obEl(g, -4, -4, 4.4, 3, 0.4, 'rgba(255,220,180,.35)');
+  obSt(g, -8, -2, 8, 3, 'rgba(200,60,30,.75)', 2.4);
+  obEl(g, 3, -6, 2.6, 1.6, 0.3, 'rgba(90,30,10,.5)');
+  obEl(g, -2, -9, 3.2, 2, 0.2, '#4f9b3f');
+  obEl(g, 4, -9, 2.4, 1.6, -0.3, '#6fbf55');
+  obSt(g, 6, 6, 11, 9, 'rgba(255,120,60,.4)', 2);
+}
+
+/* ================= NL ================= */
+function drawNLbike(g, w, h) {
+  const hw = w / 2, hh = h / 2;
+  g.lineCap = 'round';
+  [-1, 1].forEach(function (sx) {
+    const x = sx * (hw - 13), y = hh - 9;
+    g.beginPath(); g.arc(x, y, 9.5, 0, TAU); g.strokeStyle = '#2a3038'; g.lineWidth = 3; g.stroke();
+    for (let i = 0; i < 4; i++) {
+      const a = i * 0.78;
+      g.beginPath(); g.moveTo(x - Math.cos(a) * 8, y - Math.sin(a) * 8); g.lineTo(x + Math.cos(a) * 8, y + Math.sin(a) * 8);
+      g.strokeStyle = 'rgba(150,160,175,.7)'; g.lineWidth = 1; g.stroke();
+    }
+  });
+  obSt(g, -hw + 13, hh - 9, -6, hh - 9, '#2f6fd0', 3);
+  obSt(g, -6, hh - 9, 2, hh - 24, '#2f6fd0', 3);
+  obSt(g, 2, hh - 24, hw - 13, hh - 9, '#2f6fd0', 3);
+  obSt(g, -6, hh - 9, 2, hh - 4, '#2f6fd0', 2.4);
+  obRR(g, -12, hh - 30, 16, 5, 2.5, '#20242c');
+  obSt(g, hw - 13, hh - 9, hw - 16, -hh + 12, '#2f6fd0', 3);
+  obSt(g, hw - 21, -hh + 12, hw - 10, -hh + 12, '#8d95a1', 2.6);
+  obRR(g, hw - 12, -hh + 5, 12, 10, 3, '#c98b4b');
+  obEl(g, hw - 6, -hh + 4, 3, 2, 0, '#e0362c');
+  obEl(g, hw - 10, -hh + 3, 2, 1.6, 0, '#ffd76b');
+}
+
+function drawNLtulip(g, w, h) {
+  const hh = h / 2;
+  obSt(g, 0, -4, 0, hh, '#3f9e54', 3.4);
+  obPath(g, [-2, 6, -12, 2, -10, 12, -2, 10], '#3f9e54');
+  obEl(g, -5, -hh + 12, 5.4, 9, 0.16, '#ff3d6e');
+  obEl(g, 5, -hh + 12, 5.4, 9, -0.16, '#ff5a85');
+  obEl(g, 0, -hh + 9, 5.6, 8, 0, '#ff2e6b');
+  obEl(g, 0, -hh + 6, 4.4, 4.4, 0, '#ff8aa8');
+  obSt(g, -3, -hh + 3, -5, -hh + 1, '#ffd0de', 1.6);
+  obEl(g, 0, -hh + 4, 1.6, 2.2, 0, '#ffe071');
+}
+
+function drawNLwafel(g, w, h) {
+  const hw = w / 2, hh = h / 2;
+  obEl(g, 0, 2, hw - 3, hh - 3, 0, '#b07840');
+  obEl(g, 0, 0, hw - 2, hh - 4, 0, obGrad(g, 0, -hh, 0, hh, [[0, '#e8b877'], [1, '#c98b4b']]));
+  for (let i = -1; i <= 1; i++) {
+    obSt(g, i * 9, -hh + 4, i * 9, hh - 4, 'rgba(120,70,30,.45)', 1.6);
+    obSt(g, -hw + 4, i * 3, hw - 4, i * 3, 'rgba(120,70,30,.45)', 1.6);
+  }
+  obSt(g, -7, -4, 5, -1, 'rgba(120,50,0,.75)', 3);
+  obSt(g, 5, -1, -2, 4, 'rgba(120,50,0,.75)', 3);
+  obEl(g, -5, -6, 3, 1.4, -0.2, 'rgba(255,240,200,.4)');
+}
+
+function drawNLmill(g, w, h) {
+  const hw = w / 2, hh = h / 2;
+  obEl(g, 0, hh - 2, 8, 3, 0, 'rgba(0,0,0,.2)');
+  obRR(g, -3, -2, 6, hh - 2, 2, '#8b6a3f');
+  g.save(); g.translate(0, -4);
+  for (let i = 0; i < 4; i++) {
+    g.save(); g.rotate(i * Math.PI / 2 + 0.3);
+    obRR(g, -3, -hw + 4, 6, hw - 6, 2, '#e8dcc4');
+    for (let j = 0; j < 3; j++) obSt(g, -3, -hw + 8 + j * 6, 3, -hw + 8 + j * 6, 'rgba(140,110,70,.5)', 1.2);
+    g.restore();
+  }
+  obEl(g, 0, 0, 4.4, 4.4, 0, '#c9a26b');
+  obEl(g, 0, 0, 2, 2, 0, '#5a3517');
+  g.restore();
+}
+
+/* ================= CA ================= */
+function drawCAsyrup(g, w, h) {
+  const hh = h / 2;
+  obRR(g, -7, -hh, 14, 6, 2, '#8f1b12');
+  obRR(g, -8.5, -hh + 5, 17, h - 8, 6, '#b5502a');
+  obRR(g, -7, -hh + 7, 14, h - 12, 5, obGrad(g, -8, 0, 8, 0, [[0, '#d8783f'], [0.5, '#a34a1f'], [1, '#7a3413']]));
+  obRR(g, -7, hh - 15, 14, 10, 2, '#f2e8d4');
+  obPath(g, [0, -6, 2.6, -2, 5, -1, 3, 2, 4, 5, 0, 4, -4, 5, -3, 2, -5, -1, -2.6, -2], '#c8231c');
+  obEl(g, -4, 2, 2, 6, 0, 'rgba(255,200,160,.3)');
+}
+
+function drawCApoutine(g, w, h) {
+  const hw = w / 2, hh = h / 2;
+  obPath(g, [-hw + 1, -6, hw - 1, -6, hw - 5, hh - 1, -hw + 5, hh - 1], '#e8eef5');
+  obPath(g, [-hw + 2, -5, hw - 2, -5, hw - 6, hh - 2, -hw + 6, hh - 2], '#f7fbff');
+  for (let i = 0; i < 6; i++) obSt(g, -hw + 6 + i * 6, -5, -hw + 4 + i * 6, hh - 3, '#f0c05a', 3);
+  [[-11, 2], [2, 0], [10, 5], [-4, 7]].forEach(function (c) {
+    obRR(g, c[0] - 3, c[1] - 3, 6, 6, 2, '#fffdf6');
+  });
+  obSt(g, -hw + 7, 2, 3, 1, 'rgba(120,60,20,.8)', 3);
+  obSt(g, 3, 1, hw - 8, 5, 'rgba(120,60,20,.7)', 3);
+  obEl(g, -6, -3, 3, 1.4, 0, 'rgba(255,255,255,.4)');
+}
+
+function drawCAmoose(g, w, h) {
+  const hw = w / 2, hh = h / 2;
+  obRR(g, -16, hh - 15, 9, 15, 3, '#6b4a33');
+  obRR(g, 7, hh - 15, 9, 15, 3, '#5c3f2b');
+  obRR(g, -14, -6, 30, 22, 9, obGrad(g, -14, -6, 16, 16, [[0, '#8b6a4a'], [1, '#5c3f2b']]));
+  obEl(g, -hw + 13, -hh + 12, 10, 9.5, 0, '#8b6a4a');
+  obRR(g, -hw + 16, -hh + 12, 8, 14, 4, '#9d7a55');
+  obEl(g, -hw + 5, -hh + 16, 3.4, 4, 0, '#5c3f2b');
+  obEl(g, -hw + 8, -hh + 11, 1.8, 1.8, 0, '#20242c');
+  obEl(g, -hw + 3, -hh + 19, 5, 3.4, 0, '#9d7a55');
+  obEl(g, -hw + 1, -hh + 19, 1.6, 1.4, 0, '#3a2a1e');
+  obPath(g, [-hw + 8, -hh + 5, -hw + 2, -hh - 1, -hw + 4, -hh + 4], '#e8dcc4');
+  obPath(g, [-hw + 13, -hh + 5, hw - 18, -hh - 2, -hw + 15, -hh + 4], '#e8dcc4');
+  obPath(g, [-hw + 4, -hh - 1, -hw - 1, -hh - 6, -hw + 2, -hh + 1], '#f2e8d4');
+  obPath(g, [hw - 20, -hh - 2, hw - 15, -hh - 6, hw - 16, 1], '#f2e8d4');
+  obEl(g, -4, 4, 12, 3, 0, 'rgba(255,255,255,.15)');
+}
+
+function drawCApuck(g, w, h) {
+  const hw = w / 2;
+  obEl(g, 0, 3, hw - 2, 5, 0, '#0f0d14');
+  obEl(g, 0, -2, hw - 2, 5.4, 0, '#2a2733');
+  obEl(g, 0, -3, hw - 5, 3.6, 0, '#3c3947');
+  obSt(g, -hw - 1, -6, -hw - 8, -6, 'rgba(200,220,240,.35)', 2);
+  obSt(g, -hw - 2, 1, -hw - 10, 1, 'rgba(200,220,240,.28)', 2);
+  obEl(g, -3, -5, 3, 1.4, 0, 'rgba(255,255,255,.22)');
+}
+
+/* ================= MX ================= */
+function drawMXtaco(g, w, h) {
+  const hw = w / 2, hh = h / 2;
+  g.beginPath(); g.arc(0, hh - 3, hw - 3, Math.PI, 0); g.closePath();
+  g.fillStyle = obGrad(g, 0, -hh, 0, hh, [[0, '#f7d98a'], [1, '#e0a55a']]); g.fill();
+  obSt(g, -hw + 5, hh - 6, hw - 5, hh - 6, '#c98b4b', 2);
+  g.save();
+  g.beginPath(); g.arc(0, hh - 3, hw - 6, Math.PI, 0); g.clip();
+  obEl(g, -6, hh - 8, 14, 6, 0, '#8f4a1a');
+  obEl(g, 8, hh - 9, 9, 5, 0, '#4f9b3f');
+  obEl(g, -11, hh - 10, 5, 4, 0, '#e0362c');
+  obEl(g, 2, hh - 6, 4, 3, 0, '#ffd93b');
+  g.restore();
+  obEl(g, 0, -hh + 12, hw - 8, 3, 0, 'rgba(255,255,255,.15)');
+}
+
+function drawMXguitar(g, w, h) {
+  const hh = h / 2;
+  obRR(g, -3.4, -hh, 6.8, 22, 2, '#5a3517');
+  obRR(g, -5, -hh - 1, 10, 7, 2, '#3a2210');
+  obEl(g, 0, -4, 11.5, 10.5, 0, obGrad(g, -12, -8, 12, 8, [[0, '#d89550'], [1, '#a35a26']]));
+  obEl(g, 0, hh - 15, 14.5, 13, 0, obGrad(g, -14, hh - 20, 14, hh, [[0, '#e0a55a'], [1, '#b5651d']]));
+  obEl(g, 0, -2, 5.4, 4.4, 0, '#3a2210');
+  obEl(g, 0, -2, 6.4, 5.4, 0, 'rgba(240,200,140,.25)');
+  obEl(g, 0, hh - 15, 2, 3, 0, '#5a3517');
+  for (let i = -1; i <= 1; i++) obSt(g, i * 2, -hh + 7, i * 2, hh - 8, 'rgba(255,245,220,.75)', 0.9);
+  obEl(g, -7, hh - 12, 4, 2, 0, 'rgba(255,255,255,.2)');
+}
+
+function drawMXcactus(g, w, h) {
+  const hh = h / 2, hw = w / 2;
+  obEl(g, 0, hh - 2, 8, 3, 0, 'rgba(80,60,40,.5)');
+  obRR(g, -7, -hh, 14, h - 3, 7, obGrad(g, -7, 0, 7, 0, [[0, '#5cbf6a'], [0.5, '#3f9e54'], [1, '#2b7a3d']]));
+  obRR(g, -hw + 1, -6, 7, 16, 3.5, '#3f9e54');
+  obRR(g, -hw + 1, -6, 14, 6, 3, '#3f9e54');
+  obRR(g, hw - 8, 2, 7, 14, 3.5, '#3f9e54');
+  obRR(g, hw - 14, -2, 14, 6, 3, '#3f9e54');
+  for (let i = 0; i < 4; i++) {
+    obSt(g, -7, -hh + 12 + i * 11, -9, -hh + 12 + i * 11, 'rgba(230,255,220,.7)', 1.2);
+    obSt(g, 7, -hh + 18 + i * 11, 9, -hh + 18 + i * 11, 'rgba(230,255,220,.7)', 1.2);
+  }
+  obEl(g, 0, -hh + 2, 4, 3.4, 0, '#ff5a85');
+  obEl(g, 0, -hh + 2, 1.8, 1.6, 0, '#ffe071');
+  obSt(g, -3, -hh + 10, 3, -hh + 10, 'rgba(40,90,50,.35)', 1.4);
+}
+
+function drawMXjalapeno(g, w, h) {
+  const hh = h / 2;
+  g.save(); g.rotate(0.2);
+  obEl(g, 0, 2, 7.5, 11.5, 0, obGrad(g, -7, 0, 7, 0, [[0, '#5cbf6a'], [0.5, '#2f8f3f'], [1, '#1f6b2f']]));
+  obEl(g, -2, -1, 2.2, 6, 0, 'rgba(220,255,220,.35)');
+  obEl(g, 0, hh - 4, 2.6, 2, 0, '#1f6b2f');
+  obSt(g, 0, -hh + 4, 1, -hh, '#4f9b3f', 2.6);
+  obPath(g, [-1, -hh + 6, 5, -hh + 2, 2, -hh + 9], '#4f9b3f');
+  g.restore();
+}
+
+/* ================= BR ================= */
+function drawBRdrum(g, w, h) {
+  const hw = w / 2, hh = h / 2;
+  obSt(g, 0, -hh + 2, 0, hh - 2, 'rgba(240,192,90,.45)', 4);
+  obRR(g, -hw + 4, -hh + 4, w - 8, h - 10, 5, obGrad(g, -hw, 0, hw, 0, [[0, '#b8291f'], [0.5, '#ff5a4d'], [1, '#8f1b12']]));
+  obEl(g, 0, -hh + 7, hw - 4, 5.4, 0, '#fdf6e8');
+  obEl(g, 0, hh - 7, hw - 4, 5.4, 0, '#e8c8a8');
+  obRR(g, -hw + 4, -hh + 3, w - 8, 2.6, 1, '#f0c05a');
+  obRR(g, -hw + 4, hh - 8, w - 8, 2.6, 1, '#f0c05a');
+  obSt(g, -10, -hh - 1, 8, -hh + 6, '#e8dcc4', 2.4);
+  obSt(g, 10, -hh + 1, 2, -hh + 7, '#e8dcc4', 2.4);
+  obEl(g, -6, 0, 4, 6, 0, 'rgba(255,255,255,.16)');
+}
+
+function drawBRacai(g, w, h) {
+  const hw = w / 2, hh = h / 2;
+  obPath(g, [-hw + 1, -6, hw - 1, -6, hw - 7, hh - 1, -hw + 7, hh - 1], '#f7fbff');
+  obPath(g, [-hw + 3, -4, hw - 3, -4, hw - 8, hh - 3, -hw + 8, hh - 3], '#e8eef5');
+  obEl(g, 0, -6, hw - 5, 4, 0, '#5b2a86');
+  obEl(g, 0, -7, hw - 8, 3, 0, '#7a3fa8');
+  for (let i = 0; i < 5; i++) obEl(g, -10 + i * 5, -7 + (i % 2), 1.6, 1.2, 0, '#d8c8a0');
+  obEl(g, 8, -8, 4.4, 2.4, 0.3, '#ffe14d');
+  obEl(g, -9, -9, 3.4, 2, -0.3, '#ffe14d');
+  obRR(g, -3, hh - 7, 6, 5, 2, '#c9d2dc');
+}
+
+function drawBRjaguar(g, w, h) {
+  const hw = w / 2, hh = h / 2;
+  obPath(g, [-hw + 3, hh - 10, hw - 6, hh - 14, hw - 4, hh - 4, -hw + 6, hh - 4], '#e0a94a');
+  obRR(g, -14, hh - 14, 8, 12, 3, '#d99b3c');
+  obRR(g, 6, hh - 14, 8, 12, 3, '#d99b3c');
+  obEl(g, 0, 0, 22, 11, 0, obGrad(g, 0, -11, 0, 11, [[0, '#f0c05a'], [1, '#c98b2b']]));
+  obEl(g, -hw + 11, -2, 9.5, 9, 0, '#e0a94a');
+  obEl(g, -hw + 4, -8, 4, 3, 0.3, '#d99b3c');
+  obEl(g, -hw + 9, -4, 1.8, 1.8, 0, '#20242c');
+  obEl(g, -hw + 2, 0, 2.4, 1.8, 0, '#f7e8d0');
+  obEl(g, -hw + 1, 0, 1.2, 1, 0, '#3a2a1e');
+  for (let i = 0; i < 5; i++) {
+    const x = -8 + i * 7, y = -3 + (i % 3) * 4;
+    obEl(g, x, y, 1.6, 1.2, 0, 'rgba(60,35,10,.55)');
+    obEl(g, x + 1.4, y + 1, 1.6, 1.2, 0, 'rgba(60,35,10,.5)');
+  }
+  obPath(g, [hw - 6, 2, hw + 1, -4, hw - 2, 6], '#e0a94a');
+  obEl(g, 4, -6, 12, 3, 0, 'rgba(255,255,255,.18)');
+}
+
+function drawBRmacaw(g, w, h) {
+  const hw = w / 2, hh = h / 2;
+  obPath(g, [-4, -2, -hw + 2, -hh + 2, -hw + 8, 4, 0, 6], '#ffc72c');
+  obPath(g, [4, -2, hw - 2, -hh + 4, hw - 8, 6, 0, 7], '#2f9eef');
+  obPath(g, [-2, 2, -hw + 8, hh - 2, -hw + 3, hh - 6, 2, 6], '#2f6fd0');
+  obEl(g, 0, 2, 8.5, 12, 0.1, '#e0362c');
+  obEl(g, -1, 0, 4, 7, 0.1, '#ff6b52');
+  obEl(g, 0, -hh + 8, 7, 6.6, 0, '#f2f5f8');
+  obPath(g, [-6, -hh + 10, -12, -hh + 13, -5, -hh + 14], '#20242c');
+  obEl(g, -1, -hh + 7, 1.7, 1.7, 0, '#20242c');
+  obPath(g, [0, hh - 2, 6, hh + 2, -2, hh + 2], '#2f6fd0');
+  obSt(g, 0, -hh + 15, 0, hh - 4, 'rgba(150,20,20,.3)', 1.4);
+}
+
+/* ================= TR ================= */
+function drawTRkebab(g, w, h) {
+  const hh = h / 2;
+  obSt(g, 0, -hh, 0, hh, '#c9a26b', 3);
+  obEl(g, 0, -hh + 2, 4, 2.6, 0, '#e8c05a');
+  [[-16, 7.5], [-2, 8], [12, 7.5]].forEach(function (c, i) {
+    obEl(g, 0, c[0], c[1], c[1] * 0.86, 0, obGrad(g, -7, c[0] - 7, 7, c[0] + 7, [[0, '#b5651d'], [1, '#6d3413']]));
+    obEl(g, -2, c[0] - 2, 3.6, 2.6, 0.3, 'rgba(255,210,160,.35)');
+    obSt(g, -5, c[0] + 1, -1, c[0] + 4, 'rgba(40,20,10,.5)', 1.4);
+    obEl(g, 3, c[0] - 3, 2, 1.4, 0, '#4f9b3f');
+  });
+  obSteam(g, -hh + 12, 8, 'rgba(255,220,180,.3)');
+}
+
+function drawTRtea(g, w, h) {
+  const hh = h / 2;
+  obEl(g, 0, hh - 3, 14, 3.4, 0, '#f2e8d4');
+  obSt(g, -2, hh - 4, 3, hh - 1, 'rgba(200,180,150,.6)', 1.6);
+  obPath(g, [-6.4, -hh + 4, 6.4, -hh + 4, 7.2, 2, 3.4, hh - 7, -3.4, hh - 7, -7.2, 2], 'rgba(240,250,255,.32)');
+  obPath(g, [-5.4, -hh + 6, 5.4, -hh + 6, 6.2, 2, 3, hh - 9, -3, hh - 9, -6.2, 2], obGrad(g, 0, -hh, 0, hh, [[0, '#ffa23c'], [1, '#8f3a1a']]));
+  obEl(g, 0, -hh + 6, 5.2, 1.6, 0, '#ffb865');
+  obEl(g, -2.4, 0, 1.4, 4, 0, 'rgba(255,240,220,.35)');
+  obEl(g, 0, hh - 8, 2.6, 1.2, 0, '#c8231c');
+}
+
+function drawTRpot(g, w, h) {
+  const hw = w / 2, hh = h / 2;
+  g.beginPath(); g.arc(-hw + 6, -2, 6, -1.2, 1.2); g.strokeStyle = '#2f6f8f'; g.lineWidth = 3; g.stroke();
+  g.beginPath(); g.arc(hw - 6, -2, 6, 1.9, 4.3); g.strokeStyle = '#2f6f8f'; g.lineWidth = 3; g.stroke();
+  obEl(g, 0, 2, 15, 17, 0, obGrad(g, -15, -14, 15, 16, [[0, '#4f9fc0'], [1, '#1f4f6f']]));
+  obRR(g, -6, -hh, 12, 9, 3, '#2f6f8f');
+  obRR(g, -7, -hh, 14, 4, 2, '#4f9fc0');
+  obRR(g, -13, -4, 26, 7, 3, '#f2e8d4');
+  for (let i = 0; i < 4; i++) obEl(g, -9 + i * 6, -0.5, 1.4, 1.4, 0, '#1f4f6f');
+  obEl(g, -5, 6, 3, 8, 0, 'rgba(255,255,255,.18)');
+  obRR(g, -9, 10, 18, 3, 1, '#f0c05a');
+}
+
+function drawTRcarpet(g, w, h) {
+  const hw = w / 2, hh = h / 2;
+  g.beginPath();
+  g.moveTo(-hw + 4, -8);
+  g.quadraticCurveTo(0, -hh - 2, hw - 4, -8);
+  g.quadraticCurveTo(hw - 2, 0, hw - 6, hh - 2);
+  g.quadraticCurveTo(0, hh + 2, -hw + 6, hh - 2);
+  g.quadraticCurveTo(-hw + 2, 0, -hw + 4, -8);
+  g.closePath();
+  g.fillStyle = obGrad(g, 0, -hh, 0, hh, [[0, '#e0362c'], [0.5, '#b8291f'], [1, '#8f1b12']]); g.fill();
+  obSt(g, -hw + 8, -6, hw - 8, -6, '#f0c05a', 1.6);
+  obSt(g, -hw + 9, hh - 4, hw - 9, hh - 4, '#f0c05a', 1.6);
+  for (let i = 0; i < 4; i++) {
+    const x = -hw + 13 + i * 12;
+    obPath(g, [x, -6, x + 4, 1, x, 7, x - 4, 1], '#f0c05a');
+    obEl(g, x, 1, 1.6, 1.6, 0, '#2f6f8f');
+  }
+  for (let i = 0; i < 4; i++) {
+    obSt(g, -hw + 8 + i * 5, hh - 2, -hw + 7 + i * 5, hh + 3, '#f0c05a', 1.4);
+    obSt(g, hw - 12 + i * 5, hh - 2, hw - 13 + i * 5, hh + 3, '#f0c05a', 1.4);
+  }
+}
+
+/* ================= RU ================= */
+function drawRUdoll(g, w, h) {
+  const hh = h / 2;
+  obPath(g, [-9, -hh + 15, 9, -hh + 15, 15, hh - 2, -15, hh - 2], obGrad(g, -15, 0, 15, 0, [[0, '#ff5a4d'], [0.5, '#e0362c'], [1, '#a5211a']]) );
+  obEl(g, 0, -hh + 10, 9, 9, 0, '#fdf6e8');
+  obPath(g, [-9, -hh + 12, 9, -hh + 12, 7, -hh + 6, -7, -hh + 6], '#f0c05a');
+  obEl(g, -3.4, -hh + 11, 1.5, 1.8, 0, '#20242c');
+  obEl(g, 3.4, -hh + 11, 1.5, 1.8, 0, '#20242c');
+  obEl(g, -5.4, -hh + 15, 2, 1.4, 0, 'rgba(255,120,140,.55)');
+  obEl(g, 5.4, -hh + 15, 2, 1.4, 0, 'rgba(255,120,140,.55)');
+  obEl(g, 0, 2, 6, 5.4, 0, '#fdf6e8');
+  for (let i = 0; i < 5; i++) {
+    const a = i / 5 * TAU;
+    obEl(g, Math.cos(a) * 6, 2 + Math.sin(a) * 5, 2, 2, 0, '#ff5a85');
+  }
+  obEl(g, 0, 2, 2.4, 2.4, 0, '#ffe071');
+  obRR(g, -14, hh - 5, 28, 3, 1.5, '#f0c05a');
+}
+
+function drawRUbalalaika(g, w, h) {
+  const hh = h / 2;
+  obPath(g, [-15, hh - 2, 15, hh - 2, 0, -4], obGrad(g, -15, 0, 15, hh, [[0, '#e0a55a'], [1, '#a35a26']]));
+  obPath(g, [-11, hh - 4, 11, hh - 4, 0, 2], '#f0c98a');
+  obEl(g, 0, hh - 8, 5.4, 4, 0, '#3a2210');
+  obRR(g, -3, -hh, 6, 24, 2, '#5a3517');
+  obRR(g, -5.4, -hh - 1, 10.8, 6, 2, '#3a2210');
+  obEl(g, -1, -hh - 3, 2, 1.4, 0, '#e8c05a');
+  for (let i = -1; i <= 1; i++) obSt(g, i * 1.8, -hh + 4, i * 1.8, hh - 8, 'rgba(255,245,220,.7)', 0.9);
+  obEl(g, -6, hh - 8, 4, 2, 0, 'rgba(255,255,255,.18)');
+}
+
+function drawRUborscht(g, w, h) {
+  const hw = w / 2, hh = h / 2;
+  g.beginPath(); g.arc(-hw + 5, -2, 5.4, -1.2, 1.2); g.strokeStyle = '#8f99a6'; g.lineWidth = 3; g.stroke();
+  g.beginPath(); g.arc(hw - 5, -2, 5.4, 1.9, 4.3); g.strokeStyle = '#8f99a6'; g.lineWidth = 3; g.stroke();
+  obRR(g, -hw + 4, -7, w - 8, h - 6, 6, obGrad(g, 0, -7, 0, hh, [[0, '#c9d2dc'], [1, '#8f99a6']]));
+  obEl(g, 0, -7, hw - 8, 4.6, 0, '#c8231c');
+  obEl(g, 0, -8, hw - 11, 3.4, 0, '#e0362c');
+  obSt(g, -6, -8, 2, -6, '#fdf6e8', 2);
+  obSt(g, 2, -6, 8, -9, '#fdf6e8', 2);
+  obEl(g, 6, -8, 2, 1.4, 0, '#4f9b3f');
+  obRR(g, -hw + 10, hh - 9, w - 20, 3, 1, 'rgba(80,90,100,.4)');
+  obSteam(g, -hh + 10, 10, 'rgba(255,220,200,.34)');
+}
+
+function drawRUsputnik(g, w, h) {
+  const hw = w / 2, hh = h / 2;
+  obSt(g, -8, -2, -hw, -hh + 3, '#c9d2dc', 1.6);
+  obSt(g, 8, -2, hw, -hh + 3, '#c9d2dc', 1.6);
+  obSt(g, 0, 8, 0, hh, '#c9d2dc', 1.6);
+  obSt(g, -4, 6, -8, hh - 2, '#c9d2dc', 1.4);
+  obSt(g, 4, 6, 8, hh - 2, '#c9d2dc', 1.4);
+  obEl(g, 0, 0, 10, 10, 0, obRad(g, -3, -4, 1, 11, '#e8eef5', '#9aa4b2'));
+  obRR(g, -9, -2, 6, 4, 1, 'rgba(60,80,110,.5)');
+  obRR(g, 3, 1, 6, 3.4, 1, 'rgba(60,80,110,.45)');
+  obEl(g, 0, 0, 2.4, 2.4, 0, '#3ef2ff');
+  obEl(g, -3.4, -4, 2.6, 1.6, 0.4, 'rgba(255,255,255,.55)');
+}
+
+/* ================= GLB ================= */
+function drawGLglobe(g, w, h) {
+  const hh = h / 2;
+  obEl(g, 0, -hh + 6, 5, 2.4, 0, '#8d95a1');
+  obEl(g, 0, 0, 20, 20, 0, obRad(g, -5, -6, 2, 21, '#5cb8f0', '#14508c'));
+  obEl(g, -7, -6, 7, 5, 0.4, '#4fbf6a');
+  obEl(g, 6, 3, 6, 7, -0.3, '#4fbf6a');
+  obEl(g, 2, -11, 5, 3, 0.2, '#4fbf6a');
+  obEl(g, -12, 8, 4, 3, 0.3, '#4fbf6a');
+  g.beginPath(); g.ellipse(0, 0, 20, 20, 0, 0, TAU); g.strokeStyle = 'rgba(210,235,255,.5)'; g.lineWidth = 1.2; g.stroke();
+  g.beginPath(); g.ellipse(0, 0, 8, 20, 0, 0, TAU); g.stroke();
+  g.beginPath(); g.moveTo(-20, 0); g.lineTo(20, 0); g.stroke();
+  obEl(g, -8, -8, 4, 2.4, 0.5, 'rgba(255,255,255,.35)');
+  obRR(g, -8, hh - 8, 16, 5, 2, '#8d95a1');
+}
+
+function drawGLcase(g, w, h) {
+  const hw = w / 2, hh = h / 2;
+  obRR(g, -7, -hh, 14, 5, 2, '#5a3517');
+  obRR(g, -hw + 3, -hh + 4, w - 6, h - 8, 4, obGrad(g, -hw, 0, hw, 0, [[0, '#d8a45e'], [0.5, '#b9843f'], [1, '#8f6a2f']]));
+  obRR(g, -hw + 3, -hh + 4, w - 6, 5, 2, '#e0b070');
+  obSt(g, -8, -hh + 4, -8, hh - 5, '#5a3517', 3.4);
+  obSt(g, 8, -hh + 4, 8, hh - 5, '#5a3517', 3.4);
+  obRR(g, -hw + 6, 2, 9, 6, 1.5, '#f2f5f8');
+  obRR(g, -hw + 7, 3, 7, 2, 0.6, '#3ef2ff');
+  obRR(g, -hw + 6, 9, 9, 5, 1.5, '#f6e8d4');
+  obEl(g, hw - 8, hh - 8, 3.4, 3.4, 0, '#3ef2ff');
+  obRR(g, -hw + 3, hh - 5, w - 6, 3, 1.5, '#6b4a33');
+}
+
+function drawGLpassport(g, w, h) {
+  const hw = w / 2, hh = h / 2;
+  obRR(g, -hw + 3, -hh + 2, w - 6, h - 4, 3, obGrad(g, 0, -hh, 0, hh, [[0, '#3f5fa8'], [1, '#21356b']]));
+  obRR(g, -hw + 5, -hh + 3, w - 10, 2, 1, 'rgba(255,255,255,.2)');
+  obEl(g, 0, -2, 6, 6, 0, 'rgba(240,192,90,.85)');
+  obEl(g, 0, -2, 4.4, 4.4, 0, '#21356b');
+  obEl(g, 0, -2, 2, 2, 0, 'rgba(240,192,90,.85)');
+  obSt(g, -8, 7, 8, 7, 'rgba(240,192,90,.6)', 1.2);
+  obSt(g, -6, 10, 6, 10, 'rgba(240,192,90,.45)', 1.2);
+  obRR(g, hw - 6, -hh + 2, 4, h - 4, 2, '#16264f');
+}
+
+function drawGLplane(g, w, h) {
+  const hw = w / 2, hh = h / 2;
+  obPath(g, [-hw + 2, 2, hw - 8, -4, hw - 2, 0, hw - 10, 6, -hw + 6, 8], '#f2f5f8');
+  obPath(g, [-hw + 6, -2, -hw + 14, -hh + 1, -hw + 20, -hh + 2, -hw + 12, 2], '#dfe6ee');
+  obPath(g, [-hw + 6, 5, -hw + 13, hh - 1, -hw + 19, hh - 2, -hw + 13, 3], '#dfe6ee');
+  obPath(g, [hw - 12, -3, hw - 4, -hh + 3, hw - 1, -hh + 3, hw - 6, -1], '#dfe6ee');
+  obEl(g, hw - 8, 1, 2, 2, 0, '#20303f');
+  obRR(g, -14, -1, 8, 2, 1, '#3ef2ff');
+  obSt(g, -hw - 1, 4, -hw - 9, 4, 'rgba(220,240,255,.4)', 2);
+  obSt(g, -hw - 1, -1, -hw - 7, -1, 'rgba(220,240,255,.3)', 2);
+}
+
+/* ---------- country hazard table ---------- */
+const OBSDEF = {};
+function defObs(key, w, h, draw, fly) {
+  OBSDEF[key] = { w: w, h: h, draw: draw, base: fly ? -1 : 0, fly: !!fly };
+}
+defObs('kr_tteok', 66, 34, drawKRtteok);
+defObs('kr_pigeon', 44, 30, drawKRpigeon, true);
+defObs('kr_gate', 58, 50, drawKRgate);
+defObs('kr_scooter', 70, 46, drawKRscooter);
+defObs('us_taxi', 74, 44, drawUStaxi);
+defObs('us_hydrant', 34, 46, drawUShydrant);
+defObs('us_hotdog', 68, 52, drawUShotdog);
+defObs('us_donut', 46, 58, drawUSdonut);
+defObs('us_drone', 48, 30, drawUSdrone, true);
+defObs('jp_shinkansen', 88, 40, drawJPshinkansen);
+defObs('jp_takoyaki', 62, 30, drawJPtakoyaki);
+defObs('jp_sumo', 56, 58, drawJPsumo);
+defObs('jp_torii', 66, 58, drawJPtorii);
+defObs('jp_shuriken', 34, 34, drawJPshuriken, true);
+defObs('cn_panda', 52, 54, drawCNpanda);
+defObs('cn_dumpling', 58, 34, drawCNdumpling);
+defObs('cn_lantern', 40, 46, drawCNlantern, true);
+defObs('cn_rickshaw', 70, 46, drawCNrickshaw);
+defObs('cn_wall', 62, 50, drawCNwall);
+defObs('tw_bubbletea', 38, 56, drawTWbubbletea);
+defObs('tw_scooter', 64, 44, drawTWscooter);
+defObs('tw_skewer', 32, 46, drawTWskewer);
+defObs('tw_lantern', 42, 44, drawTWlantern, true);
+defObs('sg_merlion', 54, 56, drawSGmerlion);
+defObs('sg_chili', 60, 34, drawSGchili);
+defObs('sg_hawker', 66, 48, drawSGhawker);
+defObs('sg_cable', 56, 34, drawSGcable, true);
+defObs('ph_jeepney', 80, 46, drawPHjeepney);
+defObs('ph_mango', 46, 34, drawPHmango);
+defObs('ph_lechon', 56, 40, drawPHlechon);
+defObs('ph_coco', 30, 30, drawPHcoco, true);
+defObs('vn_pho', 66, 44, drawVNpho);
+defObs('vn_banhmi', 46, 36, drawVNbanhmi);
+defObs('vn_basket', 48, 40, drawVNbasket);
+defObs('vn_hat', 50, 28, drawVNhat, true);
+defObs('th_tuktuk', 70, 44, drawTHtuktuk);
+defObs('th_wok', 60, 32, drawTHwok);
+defObs('th_elephant', 62, 56, drawTHelephant);
+defObs('th_balloon', 30, 32, drawTHballoon, true);
+defObs('id_satay', 32, 46, drawIDSatay);
+defObs('id_becak', 64, 44, drawIDbecak);
+defObs('id_rock', 50, 38, drawIDrock);
+defObs('id_kite', 46, 36, drawIDkite, true);
+defObs('in_auto', 72, 48, drawINauto);
+defObs('in_chili', 30, 36, drawINchili);
+defObs('in_pillar', 40, 60, drawINpillar);
+defObs('in_cricket', 28, 28, drawINcricket, true);
+defObs('au_roo', 50, 54, drawAUroo);
+defObs('au_pie', 42, 34, drawAUpie);
+defObs('au_boomer', 44, 24, drawAUboomerang, true);
+defObs('au_surf', 34, 52, drawAUsurf);
+defObs('gb_bus', 84, 54, drawGBbus);
+defObs('gb_tea', 42, 38, drawGBtea);
+defObs('gb_phone', 40, 58, drawGBphone);
+defObs('gb_football', 30, 30, drawGBfootball, true);
+defObs('de_pretzel', 46, 38, drawDEpretzel);
+defObs('de_wurst', 54, 28, drawDEwurst);
+defObs('de_beer', 36, 50, drawDEbeer);
+defObs('de_car', 76, 40, drawDEcar);
+defObs('de_zeppelin', 56, 26, drawDEzeppelin, true);
+defObs('fr_baguette', 70, 30, drawFRbaguette);
+defObs('fr_eiffel', 46, 60, drawFReiffel);
+defObs('fr_vespa', 58, 42, drawFRvespa);
+defObs('fr_croissant', 44, 28, drawFRcroissant, true);
+defObs('es_bull', 58, 46, drawESbull);
+defObs('es_paella', 64, 28, drawESpaella);
+defObs('es_ham', 32, 44, drawESham);
+defObs('es_tomato', 30, 28, drawEStomato, true);
+defObs('it_pizza', 56, 30, drawITpizza);
+defObs('it_gondola', 78, 34, drawITgondola);
+defObs('it_tower', 40, 62, drawITtower);
+defObs('it_meatball', 30, 30, drawITmeatball, true);
+defObs('nl_bike', 64, 44, drawNLbike);
+defObs('nl_tulip', 32, 44, drawNLtulip);
+defObs('nl_wafel', 44, 26, drawNLwafel);
+defObs('nl_mill', 46, 30, drawNLmill, true);
+defObs('ca_syrup', 34, 48, drawCAsyrup);
+defObs('ca_poutine', 50, 30, drawCApoutine);
+defObs('ca_moose', 60, 56, drawCAmoose);
+defObs('ca_puck', 30, 24, drawCApuck, true);
+defObs('mx_taco', 50, 32, drawMXtaco);
+defObs('mx_guitar', 40, 52, drawMXguitar);
+defObs('mx_cactus', 34, 54, drawMXcactus);
+defObs('mx_jalapeno', 26, 30, drawMXjalapeno, true);
+defObs('br_drum', 48, 44, drawBRdrum);
+defObs('br_acai', 46, 30, drawBRacai);
+defObs('br_jaguar', 66, 40, drawBRjaguar);
+defObs('br_macaw', 46, 34, drawBRmacaw, true);
+defObs('tr_kebab', 32, 52, drawTRkebab);
+defObs('tr_tea', 30, 42, drawTRtea);
+defObs('tr_pot', 44, 46, drawTRpot);
+defObs('tr_carpet', 56, 26, drawTRcarpet, true);
+defObs('ru_doll', 40, 54, drawRUdoll);
+defObs('ru_balalaika', 44, 50, drawRUbalalaika);
+defObs('ru_borscht', 54, 34, drawRUborscht);
+defObs('ru_sputnik', 40, 34, drawRUsputnik, true);
+defObs('gl_globe', 46, 46, drawGLglobe);
+defObs('gl_case', 44, 40, drawGLcase);
+defObs('gl_passport', 40, 30, drawGLpassport);
+defObs('gl_plane', 54, 26, drawGLplane, true);
+
+const COUNTRY_OBS = {
+  KR: ['kr_tteok', 'kr_gate', 'kr_scooter', 'kr_pigeon'],
+  US: ['us_taxi', 'us_hydrant', 'us_hotdog', 'us_donut', 'us_drone'],
+  JP: ['jp_shinkansen', 'jp_takoyaki', 'jp_sumo', 'jp_torii', 'jp_shuriken'],
+  CN: ['cn_panda', 'cn_dumpling', 'cn_rickshaw', 'cn_wall', 'cn_lantern'],
+  TW: ['tw_bubbletea', 'tw_scooter', 'tw_skewer', 'tw_lantern'],
+  SG: ['sg_merlion', 'sg_chili', 'sg_hawker', 'sg_cable'],
+  PH: ['ph_jeepney', 'ph_mango', 'ph_lechon', 'ph_coco'],
+  VN: ['vn_pho', 'vn_banhmi', 'vn_basket', 'vn_hat'],
+  TH: ['th_tuktuk', 'th_wok', 'th_elephant', 'th_balloon'],
+  ID: ['id_satay', 'id_becak', 'id_rock', 'id_kite'],
+  IN: ['in_auto', 'in_chili', 'in_pillar', 'in_cricket'],
+  AU: ['au_roo', 'au_pie', 'au_surf', 'au_boomer'],
+  GB: ['gb_bus', 'gb_tea', 'gb_phone', 'gb_football'],
+  DE: ['de_pretzel', 'de_wurst', 'de_beer', 'de_car', 'de_zeppelin'],
+  FR: ['fr_baguette', 'fr_eiffel', 'fr_vespa', 'fr_croissant'],
+  ES: ['es_bull', 'es_paella', 'es_ham', 'es_tomato'],
+  IT: ['it_pizza', 'it_gondola', 'it_tower', 'it_meatball'],
+  NL: ['nl_bike', 'nl_tulip', 'nl_wafel', 'nl_mill'],
+  CA: ['ca_syrup', 'ca_poutine', 'ca_moose', 'ca_puck'],
+  MX: ['mx_taco', 'mx_guitar', 'mx_cactus', 'mx_jalapeno'],
+  BR: ['br_drum', 'br_acai', 'br_jaguar', 'br_macaw'],
+  TR: ['tr_kebab', 'tr_tea', 'tr_pot', 'tr_carpet'],
+  RU: ['ru_doll', 'ru_balalaika', 'ru_borscht', 'ru_sputnik'],
+  GLB: ['gl_globe', 'gl_case', 'gl_passport', 'gl_plane']
+};
+const OBS_NAMES = {
+  kr_tteok: ['매운 떡볶이 불판', 'Spicy Tteokbokki Griddle'],
+  kr_pigeon: ['서울 비둘기', 'Seoul Pigeon'],
+  kr_gate: ['지하철 개찰구', 'Subway Turnstile'],
+  kr_scooter: ['배달 오토바이', 'Delivery Scooter'],
+  us_taxi: ['옐로캡 택시', 'Yellow Cab'],
+  us_hydrant: ['소화전', 'Fire Hydrant'],
+  us_hotdog: ['핫도그 카트', 'Hot Dog Cart'],
+  us_donut: ['도넛 타워', 'Donut Tower'],
+  us_drone: ['배달 드론', 'Delivery Drone'],
+  jp_shinkansen: ['신칸센', 'Shinkansen'],
+  jp_takoyaki: ['타코야키 철판', 'Takoyaki Griddle'],
+  jp_sumo: ['스모 선수', 'Sumo Wrestler'],
+  jp_torii: ['도리이', 'Torii Gate'],
+  jp_shuriken: ['닌자 표창', 'Ninja Shuriken'],
+  cn_panda: ['판다', 'Giant Panda'],
+  cn_dumpling: ['딤섬 찜기', 'Dim Sum Steamer'],
+  cn_lantern: ['홍등', 'Red Lantern'],
+  cn_rickshaw: ['인력거', 'Rickshaw'],
+  cn_wall: ['만리장성 블록', 'Great Wall Block'],
+  tw_bubbletea: ['버블티', 'Bubble Tea'],
+  tw_scooter: ['타이베이 스쿠터', 'Taipei Scooter'],
+  tw_skewer: ['야시장 꼬치', 'Night Market Skewer'],
+  tw_lantern: ['천등', 'Sky Lantern'],
+  sg_merlion: ['멀라이언', 'Merlion'],
+  sg_chili: ['칠리 크랩', 'Chili Crab'],
+  sg_hawker: ['호커 카트', 'Hawker Cart'],
+  sg_cable: ['케이블카', 'Cable Car'],
+  ph_jeepney: ['지프니', 'Jeepney'],
+  ph_mango: ['망고 바구니', 'Mango Basket'],
+  ph_lechon: ['레촌', 'Lechon'],
+  ph_coco: ['떨어지는 코코넛', 'Falling Coconut'],
+  vn_pho: ['쌀국수 수레', 'Pho Cart'],
+  vn_banhmi: ['반미', 'Banh Mi'],
+  vn_basket: ['쌀 바구니', 'Rice Basket'],
+  vn_hat: ['농 라 접시', 'Conical Hat Saucer'],
+  th_tuktuk: ['뚝뚝', 'Tuk-Tuk'],
+  th_wok: ['팟타이 팬', 'Pad Thai Wok'],
+  th_elephant: ['코끼리', 'Elephant'],
+  th_balloon: ['물풍선', 'Water Balloon'],
+  id_satay: ['사테 꼬치', 'Satay Skewer'],
+  id_becak: ['벡삭', 'Becak'],
+  id_rock: ['화산 바위', 'Volcano Rock'],
+  id_kite: ['전통 연', 'Kite'],
+  in_auto: ['오토릭샤', 'Auto Rickshaw'],
+  in_chili: ['매운 칠리', 'Fiery Chili'],
+  in_pillar: ['타지 돌기둥', 'Taj Pillar'],
+  in_cricket: ['크리켓 공', 'Cricket Ball'],
+  au_roo: ['캥거루', 'Kangaroo'],
+  au_pie: ['미트파이', 'Meat Pie'],
+  au_boomer: ['부메랑', 'Boomerang'],
+  au_surf: ['서프보드', 'Surfboard'],
+  gb_bus: ['2층 버스', 'Double-Decker Bus'],
+  gb_tea: ['홍차 한 잔', 'Cup of Tea'],
+  gb_phone: ['빨간 전화부스', 'Red Phone Box'],
+  gb_football: ['축구공', 'Football'],
+  de_pretzel: ['프레첼', 'Pretzel'],
+  de_wurst: ['브라트부르스트', 'Bratwurst'],
+  de_beer: ['맥주잔', 'Beer Stein'],
+  de_car: ['아우토반 카', 'Autobahn Car'],
+  de_zeppelin: ['체펠린 비행선', 'Zeppelin'],
+  fr_baguette: ['바게트 바리케이드', 'Baguette Barricade'],
+  fr_eiffel: ['에펠 미니콘', 'Mini Eiffel Tower'],
+  fr_vespa: ['베스파', 'Vespa'],
+  fr_croissant: ['크루아상', 'Croissant'],
+  es_bull: ['투우 소', 'Toro Bull'],
+  es_paella: ['파에야 팬', 'Paella Pan'],
+  es_ham: ['하몽', 'Jamón'],
+  es_tomato: ['날아오는 토마토', 'Flying Tomato'],
+  it_pizza: ['피자', 'Pizza'],
+  it_gondola: ['곤돌라', 'Gondola'],
+  it_tower: ['피사 탑', 'Leaning Tower'],
+  it_meatball: ['미트볼', 'Meatball'],
+  nl_bike: ['네덜란드 자전거', 'Dutch Bike'],
+  nl_tulip: ['튤립', 'Tulip'],
+  nl_wafel: ['스트룹와플', 'Stroopwafel'],
+  nl_mill: ['풍차 날개', 'Windmill Blade'],
+  ca_syrup: ['메이플 시럽', 'Maple Syrup'],
+  ca_poutine: ['푸틴', 'Poutine'],
+  ca_moose: ['무스', 'Moose'],
+  ca_puck: ['하키 퍽', 'Hockey Puck'],
+  mx_taco: ['타코', 'Taco'],
+  mx_guitar: ['마리아치 기타', 'Mariachi Guitar'],
+  mx_cactus: ['선인장', 'Cactus'],
+  mx_jalapeno: ['할라피뇨', 'Jalapeño'],
+  br_drum: ['삼바 드럼', 'Samba Drum'],
+  br_acai: ['아사이 볼', 'Açaí Bowl'],
+  br_jaguar: ['재규어', 'Jaguar'],
+  br_macaw: ['앵무새', 'Macaw'],
+  tr_kebab: ['케밥 꼬치', 'Kebab Skewer'],
+  tr_tea: ['터키 차', 'Turkish Tea'],
+  tr_pot: ['바자르 항아리', 'Bazaar Pot'],
+  tr_carpet: ['마법 융단', 'Flying Carpet'],
+  ru_doll: ['마트료시카', 'Matryoshka'],
+  ru_balalaika: ['발랄라이카', 'Balalaika'],
+  ru_borscht: ['보르시 냄비', 'Borscht Pot'],
+  ru_sputnik: ['스푸트니크', 'Sputnik'],
+  gl_globe: ['지구본', 'Globe'],
+  gl_case: ['여행 가방', 'Suitcase'],
+  gl_passport: ['여권', 'Passport'],
+  gl_plane: ['비행기', 'Airplane']
+};
+
+/* hazard names in the languages each country's board is played in */
+const OBS_L10N = {
+  ja: {
+    jp_shinkansen: '新幹線', jp_takoyaki: 'たこ焼き鉄板', jp_sumo: '力士', jp_torii: '鳥居', jp_shuriken: '手裏剣'
+  },
+  zh: {
+    cn_panda: '大熊猫', cn_dumpling: '蒸笼点心', cn_lantern: '红灯笼', cn_rickshaw: '人力车', cn_wall: '长城',
+    tw_bubbletea: '珍珠奶茶', tw_scooter: '台北机车', tw_skewer: '夜市串烧', tw_lantern: '天灯'
+  },
+  es: {
+    es_bull: 'Toro bravo', es_paella: 'Paella', es_ham: 'Jamón', es_tomato: 'Tomate volador',
+    mx_taco: 'Taco', mx_guitar: 'Guitarra mariachi', mx_cactus: 'Cactus', mx_jalapeno: 'Jalapeño'
+  },
+  fr: {
+    fr_baguette: 'Barricade de baguettes', fr_eiffel: 'Tour Eiffel mini', fr_vespa: 'Vespa', fr_croissant: 'Croissant'
+  },
+  de: {
+    de_pretzel: 'Brezel', de_wurst: 'Bratwurst', de_beer: 'Bierkrug', de_car: 'Auto', de_zeppelin: 'Zeppelin'
+  },
+  pt: {
+    br_drum: 'Tambor de samba', br_acai: 'Tigela de açaí', br_jaguar: 'Onça-pintada', br_macaw: 'Arara'
+  }
+};
+function obsName(key) {
+  const loc = OBS_L10N[currentLang];
+  if (loc && loc[key]) return loc[key];
+  const n = OBS_NAMES[key];
+  if (!n) return '';
+  return currentLang === 'ko' ? n[0] : n[1];
+}
+function countryObs() { return COUNTRY_OBS[country] || COUNTRY_OBS.GLB; }
+
 /* ---------- goodies (themed by country) ---------- */
 function drawCheeseWedge(g, r) {
   const grd = g.createLinearGradient(-r, -r, r, r);
@@ -5717,7 +7497,7 @@ const G = {
   magnetT: 0, x2T: 0, slowT: 0, shield: 0, shieldT: 0,
   gauge: 0, transT: 0, transForm: 'zilla', nextForm: 0, wasGround: true,
   eventClock: 0, spawnT: 0, itemT: 0, rainSpawnT: 0, lastEvent: '',
-  deadT: 0, overShown: false, shake: 0, flash: 0,
+  deadT: 0, overShown: false, shake: 0, flash: 0, seenObs: {},
   revivedThisRun: false, reviveT: 0, reviveEnd: 0, reviveStage: '', submitted: 0
 };
 
@@ -5730,6 +7510,7 @@ const OBSD = {
   flytoaster: { w: 54, h: 46, draw: drawToaster, base: -1, fly: true },
   fork: { w: 26, h: 56, draw: drawFork, base: -1, fly: true }
 };
+Object.keys(OBSDEF).forEach(function (k) { OBSD[k] = OBSDEF[k]; });
 
 function surfaceY() { return G.gravDir === 1 ? floorY : ceilY; }
 function inward() { return G.gravDir === 1 ? -1 : 1; }
@@ -5758,6 +7539,31 @@ function updateParts(dt) {
     if (!p.txt) { p.vy += 900 * dt; p.rot += p.vr * dt; }
   }
 }
+function drawObsTag(o) {
+  if (!(o.nameT > 0)) return;
+  const nm = obsName(o.kind);
+  if (!nm) return;
+  const a = clamp(Math.min(o.nameT, 3 - o.nameT) / 0.4, 0, 1);
+  if (a <= 0.02) return;
+  ctx.save();
+  ctx.globalAlpha = a;
+  ctx.font = 'bold 10px "Barlow Condensed", Arial, sans-serif';
+  const tw = ctx.measureText(nm).width;
+  const bx = clamp(o.x, tw / 2 + 12, W - tw / 2 - 12);
+  const by = Math.max(42, o.y - o.h / 2 - 13);
+  rr(ctx, bx - tw / 2 - 6, by - 8, tw + 12, 15, 7);
+  ctx.fillStyle = 'rgba(10,6,16,.74)';
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(255,199,44,.5)';
+  ctx.lineWidth = 1;
+  ctx.stroke();
+  ctx.fillStyle = '#fff4da';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(nm, bx, by - 0.5);
+  ctx.restore();
+}
+
 function drawParts() {
   G.parts.forEach(p => {
     const a = clamp(p.life / p.max, 0, 1);
@@ -5784,21 +7590,28 @@ function drawParts() {
 
 /* ---------------- spawning ---------------- */
 function spawnObstacle() {
-  const kinds = ['grater', 'microwave', 'pan', 'trap', 'toaster'];
-  if (G.score > 70) { kinds.push('flytoaster', 'flytoaster', 'fork'); }
-  if (G.turboT > 0) { kinds.push('toaster', 'flytoaster'); }
+  const set = countryObs();
+  const ground = [], air = [];
+  set.forEach(function (k) { if (OBSD[k]) (OBSD[k].fly ? air : ground).push(k); });
+  const gPool = ground.length ? ground : ['grater', 'microwave', 'pan'];
+  const kinds = gPool.slice();
+  if (G.score > 70 && air.length) { for (let i = 0; i < 2; i++) kinds.push(air[i % air.length]); }
+  if (G.turboT > 0) { kinds.push(pick(gPool)); if (air.length) kinds.push(air[0]); }
   const kind = pick(kinds);
   const d = OBSD[kind];
   const base = d.fly ? rnd(98, 152) : 0;
   const y = surfaceY() + inward() * (base + d.h / 2);
+  const first = !G.seenObs[kind];
+  if (first) G.seenObs[kind] = 1;
   G.obs.push({
     kind, x: W + d.w / 2 + 24, y, w: d.w, h: d.h,
-    fly: !!d.fly, base, t: Math.random() * 10, dead: false
+    fly: !!d.fly, base, t: Math.random() * 10, dead: false, nameT: first ? 3 : 0
   });
   G.spawnT = d.fly
     ? rnd(1.15, 1.85) * (330 / G.speed)
     : rnd(0.86, 1.42) * (330 / G.speed);
-  G.spawnT = Math.max(G.spawnT, 0.52);
+  /* wider props (buses, bullet trains) keep a little more room behind them */
+  G.spawnT = Math.max(G.spawnT, 0.52 + Math.max(0, d.w - 54) * 0.004);
 }
 
 function spawnItem() {
@@ -5889,7 +7702,7 @@ function resetRun() {
   G.magnetT = 0; G.x2T = 0; G.slowT = 0; G.shield = 0; G.shieldT = 0;
   G.gauge = 0; G.transT = 0; G.transForm = 'zilla'; G.nextForm = Math.random() < 0.5 ? 0 : 1; G.wasGround = true;
   G.eventClock = 0; G.spawnT = 0.9; G.itemT = 1.7; G.rainSpawnT = 0; G.lastEvent = '';
-  G.deadT = 0; G.overShown = false; G.shake = 0; G.flash = 0;
+  G.deadT = 0; G.overShown = false; G.shake = 0; G.flash = 0; G.seenObs = {};
   G.revivedThisRun = false; G.reviveT = 0; G.reviveEnd = 0; G.reviveStage = ''; G.submitted = 0;
   app.dataset.flip = '0';
   cat.x = catHomeX; cat.y = floorY - CAT_HH; cat.vy = 0; cat.onGround = true; cat.jumps = 0;
@@ -6246,6 +8059,7 @@ function update(dt) {
     const o = G.obs[i];
     o.x -= G.speed * slowK * dt;
     o.t += dt;
+    if (o.nameT > 0) o.nameT = Math.max(0, o.nameT - dt);
     if (o.x < -90) { G.obs.splice(i, 1); continue; }
     /* laser cat burns everything in front of its eyes */
     if (laser && o.x + o.w / 2 > cat.x + 8 && Math.abs(o.y - (cat.y - 22)) < o.h / 2 + 48) {
@@ -6394,6 +8208,7 @@ function render() {
   /* obstacles */
   G.obs.forEach(o => {
     const bob = o.fly ? Math.sin(o.t * 5.5) * 3.5 : 0;
+    drawObsTag(o);
     ctx.save();
     ctx.translate(o.x, o.y + bob);
     ctx.shadowColor = 'rgba(255,150,90,.55)';
